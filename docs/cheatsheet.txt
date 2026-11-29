@@ -102,6 +102,9 @@ func change_state(new_state: BuddyState) -> void:
 #bilder von Buddy
 var idle_texture: Texture2D
 var blinking_texture: Texture2D = preload("res://assets/textures/buddy_blinzeln.png")
+var happy_texture: Texture2D = preload("res://assets/textures/buddy_happy.png")
+
+
 
 #aktuellen Zustand von Buddy
 func update_buddy() -> void:
@@ -115,6 +118,7 @@ func update_buddy() -> void:
 			print("Buddy blinzelt")
 
 		BuddyState.HAPPY:
+			texture = happy_texture
 			print("Buddy ist glücklich")
 
 		BuddyState.THINKING:
@@ -131,6 +135,8 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 	if input_event is InputEventMouseButton:
 		if input_event.button_index == MOUSE_BUTTON_LEFT and input_event.pressed:
 			if get_rect().has_point(to_local(input_event.position)):
+				change_state(BuddyState.HAPPY)
+				update_buddy()
 				DisplayServer.window_start_drag()		#Übergibt das Verschieben des Fensters an Windows
 
 #start von buddy
@@ -170,4 +176,11 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 		if blink_timer >= next_blink_time:
 			change_state(BuddyState.BLINKING)
 			blink_timer = 0.0
+			update_buddy()
+
+	#mausloslassen standart buddy bild
+	elif current_state == BuddyState.HAPPY:
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			change_state(BuddyState.IDLE)
+			blink_timer = 0.0			#warte zeit von vornelaufen lassen
 			update_buddy()
