@@ -77,16 +77,42 @@ extends Sprite2D		#Verwendet paperclip_buddy.png als Grundlage für das Script
 
 #zustände von Buddy
 enum BuddyState{		#enum = erstellt eine Auflistung verschiedener Werte
-    IDLE,
-    BLINKING,
-    HAPPY,
-    THINKING,
-    SLEEPING,
-    REACTING
+	IDLE,
+	BLINKING,
+	HAPPY,
+	THINKING,
+	SLEEPING,
+	REACTING
 }
 #speichert den aktuellen Zustand von Buddy
 var current_state: BuddyState = BuddyState.IDLE
 
+#ändert den aktuellen Zustand von Buddy
+func change_state(new_state: BuddyState) -> void:
+	current_state = new_state
+
+#aktuellen Zustand von Buddy
+func update_buddy() -> void:
+	match current_state:
+		BuddyState.IDLE:
+			print("Buddy ist im Normalzustand")
+
+		BuddyState.BLINKING:
+			print("Buddy blinzelt")
+
+		BuddyState.HAPPY:
+			print("Buddy ist glücklich")
+
+		BuddyState.THINKING:
+			print("Buddy denkt nach")
+
+		BuddyState.SLEEPING:
+			print("Buddy schläft")
+
+		BuddyState.REACTING:
+			print("Buddy reagiert")
+
+#Fenster Verschieben
 func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gibt void = keine rückgabe
 	if input_event is InputEventMouseButton:
 		if input_event.button_index == MOUSE_BUTTON_LEFT and input_event.pressed:
@@ -98,3 +124,7 @@ func _ready() -> void:
 	get_window().min_size = Vector2i(256, 256)  #Kleinste erlaubte Fenstergröße
 	get_window().size = Vector2i(256, 256)      #Fenstergröße auf 20 × 20 Pixel
 	position = Vector2(128, 128)
+
+	change_state(BuddyState.HAPPY)
+	update_buddy()
+	print(current_state)
