@@ -55,11 +55,37 @@ project_folder = Path(__file__).parent
     - __file__	Speicherort der aktuellen Python-Datei
     - .parent	Übergeordneter Ordner
 
+Zustandbuddy :
+idle – Normalzustand   idle = Normalzustand, weil es in der Programmierung bedeutet, dass ein Objekt gerade keine besondere Aktion ausführt
+blinking – Blinzeln
+happy – Glücklich
+thinking – Nachdenken
+sleeping – Schlafen
+reeacting – Reagieren
 
+Bedingungne:
+Zufälliger Zeitpunkt erreicht alle paar sek =	Blinzeln
+100 Tastendrücke = Glücklich werden
+30 Minuten keine Aktivität	= Müde werden
+60 Minuten keine Aktivität	= Einschlafen
+Buddy wird angeklickt	Reagieren
 
 DesktopBuddy.exe :
 
+#GDScript sprache
 extends Sprite2D		#Verwendet paperclip_buddy.png als Grundlage für das Script
+
+#zustände von Buddy
+enum BuddyState{		#enum = erstellt eine Auflistung verschiedener Werte
+    IDLE,
+    BLINKING,
+    HAPPY,
+    THINKING,
+    SLEEPING,
+    REACTING
+}
+#speichert den aktuellen Zustand von Buddy
+var current_state: BuddyState = BuddyState.IDLE
 
 func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gibt void = keine rückgabe
 	if input_event is InputEventMouseButton:
