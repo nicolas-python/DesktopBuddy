@@ -1,0 +1,161 @@
+#GDScript sprache
+extends Sprite2D		#Verwendet paperclip_buddy.png als Grundlage für das Script
+
+#zustände von Buddy
+enum BuddyState{		#enum = erstellt eine Auflistung verschiedener Werte
+	IDLE,
+	BLINKING,
+	HAPPY,
+	THINKING,
+	SLEEPING,
+	REACTING
+}
+#speichert den aktuellen Zustand von Buddy
+var current_state: BuddyState = BuddyState.IDLE
+
+#blinzeln timer
+var blink_timer: float = 0.0	#vergangene Zeit seit dem letzten Timer-Start
+var next_blink_time: float = 0.0	#zufällig festgelegte Zeit bis zum nächsten Blinzeln
+var blink_duration: float = 0.2    #Dauer des Blinzelns sekunden
+
+#Kommunikation mit Python für tastatureingaben
+var activity_receiver: PacketPeerUDP = PacketPeerUDP.new()  #PacketPeerUDP = Godot-Klasse zum Senden und Empfangen von UDP-Nachrichten
+var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen UDP-Empfänger
+
+#tastatureingabenS
+var keyboard_press_count: int = 0 #Tasteneingabe
+var required_keyboard_presses: int = 100 #nötigte Tastendrücker
+
+#Dauer des glücklichen Zustands
+var happy_timer: float = 0.0 #vergangene Zeit
+var happy_duration: float = 2.0 #dauer in Sekunden
+var happy_from_keyboard: bool = false # Glücklicher Zustand durch Tastatureingaben ausgelöst
+
+#ändert den aktuellen Zustand von Buddy   zusand ändern = parameter übergeben 
+func change_state(new_state: BuddyState) -> void:
+	current_state = new_state
+	
+#bilder von Buddy
+var idle_texture: Texture2D
+var blinking_texture: Texture2D = preload("res://assets/textures/buddy_blinzeln.png")
+var happy_texture: Texture2D = preload("res://assets/textures/buddy_happy.png")
+
+
+
+#aktuellen Zustand von Buddy
+func update_buddy() -> void:
+	match current_state:
+		BuddyState.IDLE:
+			texture = idle_texture
+			print("Buddy ist im Normalzustand")
+
+		BuddyState.BLINKING:
+			texture = blinking_texture
+			print("Buddy blinzelt")
+
+		BuddyState.HAPPY:
+			texture = happy_texture
+			print("Buddy ist glücklich")
+
+		BuddyState.THINKING:
+			print("Buddy denkt nach")
+
+		BuddyState.SLEEPING:
+			print("Buddy schläft")
+
+		BuddyState.REACTING:
+			print("Buddy reagiert")
+			
+#zählt Tastendrücke
+func count_keyboard_press() -> void:
+	keyboard_press_count = keyboard_press_count + 1
+	print(keyboard_press_count)
+	
+	if keyboard_press_count >= required_keyboard_presses and current_state != BuddyState.HAPPY:
+		keyboard_press_count = 0
+		happy_timer = 0.0
+		happy_from_keyboard = true
+		change_state(BuddyState.HAPPY)
+		update_buddy()	
+	
+#Fenster Verschieben	
+func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gibt void = keine rückgabe
+	if input_event is InputEventMouseButton:
+		if input_event.button_index == MOUSE_BUTTON_LEFT and input_event.pressed:
+			if get_rect().has_point(to_local(input_event.position)):
+				happy_from_keyboard = false 	#Mausinteraktion als Auslöser festlegen
+				change_state(BuddyState.HAPPY)
+				update_buddy()
+				DisplayServer.window_start_drag()		#Übergibt das Verschieben des Fensters an Windows
+	
+#start von buddy 
+func _ready() -> void:
+	idle_texture = texture
+	get_window().mode = Window.MODE_WINDOWED
+	get_window().min_size = Vector2i(256, 256)  #Kleinste erlaubte Fenstergröße
+	get_window().size = Vector2i(256, 256)      #Fenstergröße auf 20 × 20 Pixel
+	position = Vector2(128, 128)
+	
+	#blinzeln
+	randomize()
+	next_blink_time = randf_range(3.0, 7.0)   #zufällige Zeit zwischen 3 und 7 Sekunden für unregelmäßiges Blinzeln
+	
+	#tastatureingabe 
+	#UDP-Empfänger starten (UDP = User Datagram Protocol, ermöglicht den schnellen Austausch von Nachrichten zwischen den Programmen)
+	activity_receiver.bind(activity_port, "127.0.0.1")
+
+#wird während des laufenden Spiels ständig ausgeführt
+func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
+
+	#Nachrichten von Python empfangen
+	while activity_receiver.get_available_packet_count() > 0:
+		var received_message: String = activity_receiver.get_packet().get_string_from_utf8()	#get_string_from_utf8()= Wandelt die empfangenen Bytes in Text um
+		
+		if received_message == "activity":
+			count_keyboard_press()
+
+	#wenn Buddy gerade blinzelt
+	if current_state == BuddyState.BLINKING:
+		blink_timer = blink_timer + delta
+
+		#prüfen ob das Blinzeln beendet werden soll
+		if blink_timer >= blink_duration:
+			change_state(BuddyState.IDLE)
+			blink_timer = 0.0
+
+			#neuen Zeitpunkt festlegen
+			next_blink_time = randf_range(3.0, 7.0)
+
+			update_buddy()
+
+	#wenn Buddy im Normalzustand ist
+	elif current_state == BuddyState.IDLE:
+		blink_timer = blink_timer + delta
+
+		# Prüfen, ob Buddy blinzeln soll
+		if blink_timer >= next_blink_time:
+			change_state(BuddyState.BLINKING)
+			blink_timer = 0.0
+			update_buddy()
+			
+	#wenn Buddy glücklich ist
+	elif current_state == BuddyState.HAPPY:
+
+		#glücklich durch Tastatureingaben
+		if happy_from_keyboard:
+			happy_timer = happy_timer + delta
+
+			#prüfen ob der glückliche Zustand beendet werden soll
+			if happy_timer >= happy_duration:
+				happy_timer = 0.0
+				happy_from_keyboard = false
+				change_state(BuddyState.IDLE)
+				blink_timer = 0.0
+				update_buddy()
+
+	#glücklich durch Mausinteraktion
+		else:
+			if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+				change_state(BuddyState.IDLE)
+				blink_timer = 0.0
+				update_buddy()
