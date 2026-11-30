@@ -74,7 +74,9 @@ Zufälliger Zeitpunkt erreicht alle paar sek =	Blinzeln
 60 Minuten keine Aktivität	= Einschlafen
 Buddy wird angeklickt	Reagieren
 
-DesktopBuddy.exe :
+-----------------------------------------------------------------------------------------------------------------
+                                                DesktopBuddy.exe :
+----------------------------------------------------------------------------------------------------------------------
 #GDScript sprache
 extends Sprite2D		#Verwendet paperclip_buddy.png als Grundlage für das Script
 
@@ -99,9 +101,9 @@ var blink_duration: float = 0.2    #Dauer des Blinzelns sekunden
 var activity_receiver: PacketPeerUDP = PacketPeerUDP.new()  #PacketPeerUDP = Godot-Klasse zum Senden und Empfangen von UDP-Nachrichten
 var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen UDP-Empfänger
 
-#tastatureingaben
-var keyboard_press_count: int = 0 # Tasteneingabe
-var required_keyboard_presses: int = 2 #nötigte Tastendrücker
+#tastatureingabenS
+var keyboard_press_count: int = 0 #Tasteneingabe
+var required_keyboard_presses: int = 100 #nötigte Tastendrücker
 
 #Dauer des glücklichen Zustands
 var happy_timer: float = 0.0 #vergangene Zeit
@@ -148,7 +150,7 @@ func count_keyboard_press() -> void:
 	keyboard_press_count = keyboard_press_count + 1
 	print(keyboard_press_count)
 
-	if keyboard_press_count >= required_keyboard_presses:
+	if keyboard_press_count >= required_keyboard_presses and current_state != BuddyState.HAPPY:
 		keyboard_press_count = 0
 		happy_timer = 0.0
 		happy_from_keyboard = true
@@ -165,10 +167,6 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 				update_buddy()
 				DisplayServer.window_start_drag()		#Übergibt das Verschieben des Fensters an Windows
 
-	#tastatureingaben erkennen
-	if input_event is InputEventKey:
-		if input_event.pressed and not input_event.echo:
-			count_keyboard_press()
 #start von buddy
 func _ready() -> void:
 	idle_texture = texture
