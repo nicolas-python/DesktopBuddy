@@ -35,6 +35,9 @@ def send_activity(message):
 
 #Benutzeraktivität
 previous_input_time = get_last_input_time()  #Speichert den Zeitpunkt der vorherigen Benutzeraktivität
+last_activity_time = time.monotonic()        #time.monotonic() = Liefert einen fortlaufenden Zeitwert zur Messung von Zeitabständen
+sleep_duration = 10                          #Benötigte Inaktivität bis zum Schlafen in Sekunden
+is_sleeping = False                          #Speichert ob Buddy gerade schläft
 
 #Auf Benutzereingaben warten
 while True:
@@ -42,7 +45,18 @@ while True:
 
     if current_input_time != previous_input_time:
         previous_input_time = current_input_time  #Vorherigen Zeitpunkt aktualisieren
+        last_activity_time = time.monotonic()      #Zeitpunkt der letzten erkannten Aktivität aktualisieren
+
+        if is_sleeping:
+            send_activity("wake_up")  #Aufwachsignal an Godot senden
+            is_sleeping = False       #Schlafzustand zurücksetzen
 
         send_activity("activity")  #Sendet das Aktivitätssignal an Godot
+
+    #Inaktivität überprüfen
+    if not is_sleeping:
+        if time.monotonic() - last_activity_time >= sleep_duration:
+            send_activity("sleep")  #Schlafsignal an Godot senden
+            is_sleeping = True      #Schlafzustand speichern
 
     time.sleep(0.05)  #Wartet 0,05 Sekunden bis zur nächsten Abfrage
