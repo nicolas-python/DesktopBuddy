@@ -1,3 +1,12 @@
 #exportierte Godot-Dateien
 /build/*.pck
 /build/*.console.exe
+
+#PyCharm
+.idea/
+
+#Godot-Cache
+.godot/
+
+#Python-Cache
+__pycache__/
