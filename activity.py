@@ -36,8 +36,8 @@ def send_activity(message):
 #Benutzeraktivität
 previous_input_time = get_last_input_time()  #Speichert den Zeitpunkt der vorherigen Benutzeraktivität
 last_activity_time = time.monotonic()        #time.monotonic() = Liefert einen fortlaufenden Zeitwert zur Messung von Zeitabständen
-tired_duration = 10                          #Benötigte Inaktivität bis zur Müdigkeit in Sekunden
-sleep_duration = 15                          #Benötigte Inaktivität bis zum Schlafen in Sekunden
+tired_duration = 900                         #Benötigte Inaktivität bis zur Müdigkeit in Sekunden (15min)
+sleep_duration = 1800                        #Benötigte Inaktivität bis zum Schlafen in Sekunden (30min)
 is_tired = False                             #Speichert ob Buddy gerade müde ist
 is_sleeping = False                          #Speichert ob Buddy gerade schläft
 

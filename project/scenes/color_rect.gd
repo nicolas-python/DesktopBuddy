@@ -35,7 +35,7 @@ var happy_from_keyboard: bool = false # Glücklicher Zustand durch Tastatureinga
 
 #Dauer des Aufwachens
 var waking_up_timer: float = 0.0 #vergangene Zeit seit Beginn des Aufwachens
-var waking_up_duration: float = 2.0 #Dauer des Aufwachens in Sekunden
+var waking_up_duration: float = 5.0 #Dauer des Aufwachens in Sekunden
 
 #ändert den aktuellen Zustand von Buddy   zusand ändern = parameter übergeben 
 func change_state(new_state: BuddyState) -> void:
