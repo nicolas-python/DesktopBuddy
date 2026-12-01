@@ -7,6 +7,7 @@ enum BuddyState{		#enum = erstellt eine Auflistung verschiedener Werte
 	BLINKING,
 	HAPPY,
 	THINKING,
+	TIRED,
 	SLEEPING,
 	WAKINGUP,
 	REACTING
@@ -44,6 +45,7 @@ func change_state(new_state: BuddyState) -> void:
 var idle_texture: Texture2D
 var blinking_texture: Texture2D = preload("res://assets/textures/buddy_blinzeln.png")
 var happy_texture: Texture2D = preload("res://assets/textures/buddy_happy.png")
+var tired_texture: Texture2D = preload("res://assets/textures/buddy_tired.png")
 var sleeping_texture: Texture2D = preload("res://assets/textures/buddy_slepping.png")
 var waking_up_texture: Texture2D = preload("res://assets/textures/buddy_waking_up.png")
 
@@ -65,6 +67,10 @@ func update_buddy() -> void:
 
 		BuddyState.THINKING:
 			print("Buddy denkt nach")
+
+		BuddyState.TIRED:
+			texture = tired_texture
+			print("Buddy wird müde")
 
 		BuddyState.SLEEPING:
 			texture = sleeping_texture
@@ -123,10 +129,19 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 		var received_message: String = activity_receiver.get_packet().get_string_from_utf8()	#get_string_from_utf8()= Wandelt die empfangenen Bytes in Text um
 		
 		if received_message == "activity":
+			if current_state == BuddyState.TIRED:
+				change_state(BuddyState.IDLE)
+				blink_timer = 0.0
+				update_buddy()
+
 			count_keyboard_press()
 			
 		elif received_message == "sleep":
 			change_state(BuddyState.SLEEPING)
+			update_buddy()
+
+		elif received_message == "tired":
+			change_state(BuddyState.TIRED)
 			update_buddy()
 
 		elif received_message == "wake_up":
