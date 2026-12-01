@@ -105,6 +105,19 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 				update_buddy()
 				DisplayServer.window_start_drag()		#Übergibt das Verschieben des Fensters an Windows
 	
+		elif input_event.button_index == MOUSE_BUTTON_RIGHT and input_event.pressed:
+			if get_rect().has_point(to_local(input_event.position)):		#get_rect()	= Ermittelt den rechteckigen Bereich des Sprite2D in den lokalen Koordinaten ; has_point() = Überprüft, ob sich ein bestimmter Punkt innerhalb dieses Rechtecks befindet
+				$PopupMenu.position = DisplayServer.mouse_get_position() #Menü an der aktuellen Mausposition platzieren
+				$PopupMenu.popup() #Öffnet das Rechtsklick-Menü
+
+#Auswahl im Rechtsklick-Menü
+func handle_menu_selection(menu_item_id: int) -> void:
+	match menu_item_id:
+		0:
+			print("Einstellungen öffnen")
+		1:
+			get_tree().quit() #Beendet die Godot-Anwendung
+
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -120,6 +133,9 @@ func _ready() -> void:
 	#tastatureingabe 
 	#UDP-Empfänger starten (UDP = User Datagram Protocol, ermöglicht den schnellen Austausch von Nachrichten zwischen den Programmen)
 	activity_receiver.bind(activity_port, "127.0.0.1")
+	
+	#Rechtsklick-Menü
+	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
 
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist

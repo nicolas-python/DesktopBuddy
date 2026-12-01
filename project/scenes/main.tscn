@@ -10,3 +10,16 @@ position = Vector2(128, 128)
 scale = Vector2(0.18, 0.18)
 texture = ExtResource("2_0wfyh")
 script = ExtResource("1_o5qli")
+
+[node name="PopupMenu" type="PopupMenu" parent="Sprite2D" unique_id=1567407737]
+oversampling_override = 1.0
+size = Vector2i(797, 302)
+visible = true
+theme_override_constants/v_separation = 10
+theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_separator_size = 80
+item_count = 2
+item_0/text = "Einstellungen"
+item_0/id = 0
+item_1/text = "Buddy beenden"
+item_1/id = 1

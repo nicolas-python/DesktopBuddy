@@ -43,15 +43,41 @@ GDScript:
 
 
 ## Godot Engine
-ColorRect : in Rechteck, dessen Farbe und Größe man selbst bestimmen kan
-
+Node : Ein einzelner Baustein in Godot, der eine bestimmte Aufgabe erfüllt
+Scene : Eine Sammlung von einem oder mehreren Nodes, die gemeinsam eine Einheit bilden. Szenen können gespeichert und in anderen Szenen wiederverwendet werden
+Scene Tree : Eine hierarchische Baumstruktur, welche die Nodes und ihre Beziehungen zueinander darstellt
+Root Node : Der oberste Node einer Szene, dem weitere Nodes untergeordnet werden können
+    Parent Node : Ein übergeordneter Node
+    Child Node : Ein untergeordneter Node
+.tscn : Dateiformat zum Speichern von Szenen in Godot
 Transform -> Size = größe ändern
+
+### Node-Typen
+ColorRect : Ein Rechteck, dessen Farbe und Größe man selbst bestimmen kann
+Sprite2D : Ein Node zur Darstellung von 2D-Bildern und Texturen, dessen Position, Größe und Rotation verändert werden können
+PopupMenu : Ein vorgefertigtes aufklappbares Menü, dem verschiedene auswählbare Menüeinträge mit eigenen Funktionen hinzugefügt werden können
+
+### Godot-Befehle
+
 randomize() = Zufallszahlen bei jedem Programmstart eine andere Zufallsfolge
-#randf_range = Wähle eine zufällige Zahl innerhalb eines Bereichs
+randf_range() = Erzeugt eine zufällige Kommazahl innerhalb eines festgelegten Bereichs
 _process() = Godot führt die Funktion automatisch immer wieder aus solange das Programm läuft
-delta =Von Godot bereitgestellte Variable,Enthält die vergangene Zeit seit dem letzten Aufruf von _process()
-
-
+delta = Von Godot bereitgestellter Parameter, enthält die vergangene Zeit in Sekunden seit dem letzten Aufruf von _process()
+_ready() = Wird automatisch aufgerufen, sobald der Node und seine untergeordneten Nodes bereit sind
+_input() = Wird automatisch bei empfangenen Eingabeereignissen aufgerufen
+preload() = Lädt eine Ressource bereits beim Laden des Scripts
+DisplayServer = Ermöglicht den Zugriff auf Fenster-, Bildschirm- und weitere Systemfunktionen
+window_start_drag() = Startet das native Verschieben eines Fensters
+$NodeName = Kurzschreibweise für den Zugriff auf einen Node
+get_node() = Ermöglicht den Zugriff auf einen Node
+get_rect() = Ermittelt den rechteckigen Bereich eines Sprite2D
+has_point() = Überprüft ob sich ein Punkt innerhalb eines Rechtecks befindet
+to_local() = Wandelt eine Position in lokale Koordinaten um
+position = Eigenschaft zum Speichern oder Festlegen einer Position
+mouse_get_position() = Ermittelt die aktuelle Mausposition auf dem Bildschirm
+popup() = Öffnet ein Popup-Fenster
+button_index = Gibt an welche Maustaste verwendet wurde
+pressed = Gibt an ob eine Taste gedrückt wurde
 
 
 project_folder = Path(__file__).parent
@@ -114,7 +140,7 @@ var happy_from_keyboard: bool = false # Glücklicher Zustand durch Tastatureinga
 
 #Dauer des Aufwachens
 var waking_up_timer: float = 0.0 #vergangene Zeit seit Beginn des Aufwachens
-var waking_up_duration: float = 2.0 #Dauer des Aufwachens in Sekunden
+var waking_up_duration: float = 5.0 #Dauer des Aufwachens in Sekunden
 
 #ändert den aktuellen Zustand von Buddy   zusand ändern = parameter übergeben
 func change_state(new_state: BuddyState) -> void:
@@ -184,6 +210,19 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 				update_buddy()
 				DisplayServer.window_start_drag()		#Übergibt das Verschieben des Fensters an Windows
 
+		elif input_event.button_index == MOUSE_BUTTON_RIGHT and input_event.pressed:
+			if get_rect().has_point(to_local(input_event.position)):		#get_rect()	= Ermittelt den rechteckigen Bereich des Sprite2D in den lokalen Koordinaten ; has_point() = Überprüft, ob sich ein bestimmter Punkt innerhalb dieses Rechtecks befindet
+				$PopupMenu.position = DisplayServer.mouse_get_position() #Menü an der aktuellen Mausposition platzieren
+				$PopupMenu.popup() #Öffnet das Rechtsklick-Menü
+
+#Auswahl im Rechtsklick-Menü
+func handle_menu_selection(menu_item_id: int) -> void:
+	match menu_item_id:
+		0:
+			print("Einstellungen öffnen")
+		1:
+			get_tree().quit() #Beendet die Godot-Anwendung
+
 #start von buddy
 func _ready() -> void:
 	idle_texture = texture
@@ -199,6 +238,9 @@ func _ready() -> void:
 	#tastatureingabe
 	#UDP-Empfänger starten (UDP = User Datagram Protocol, ermöglicht den schnellen Austausch von Nachrichten zwischen den Programmen)
 	activity_receiver.bind(activity_port, "127.0.0.1")
+
+	#Rechtsklick-Menü
+	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
 
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
