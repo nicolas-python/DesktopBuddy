@@ -8,6 +8,7 @@ enum BuddyState{		#enum = erstellt eine Auflistung verschiedener Werte
 	HAPPY,
 	THINKING,
 	SLEEPING,
+	WAKINGUP,
 	REACTING
 }
 #speichert den aktuellen Zustand von Buddy
@@ -22,7 +23,7 @@ var blink_duration: float = 0.2    #Dauer des Blinzelns sekunden
 var activity_receiver: PacketPeerUDP = PacketPeerUDP.new()  #PacketPeerUDP = Godot-Klasse zum Senden und Empfangen von UDP-Nachrichten
 var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen UDP-Empfänger
 
-#tastatureingabenS
+#tastatureingaben
 var keyboard_press_count: int = 0 #Tasteneingabe
 var required_keyboard_presses: int = 100 #nötigte Tastendrücker
 
@@ -30,6 +31,10 @@ var required_keyboard_presses: int = 100 #nötigte Tastendrücker
 var happy_timer: float = 0.0 #vergangene Zeit
 var happy_duration: float = 2.0 #dauer in Sekunden
 var happy_from_keyboard: bool = false # Glücklicher Zustand durch Tastatureingaben ausgelöst
+
+#Dauer des Aufwachens
+var waking_up_timer: float = 0.0 #vergangene Zeit seit Beginn des Aufwachens
+var waking_up_duration: float = 2.0 #Dauer des Aufwachens in Sekunden
 
 #ändert den aktuellen Zustand von Buddy   zusand ändern = parameter übergeben 
 func change_state(new_state: BuddyState) -> void:
@@ -39,7 +44,8 @@ func change_state(new_state: BuddyState) -> void:
 var idle_texture: Texture2D
 var blinking_texture: Texture2D = preload("res://assets/textures/buddy_blinzeln.png")
 var happy_texture: Texture2D = preload("res://assets/textures/buddy_happy.png")
-
+var sleeping_texture: Texture2D = preload("res://assets/textures/buddy_slepping.png")
+var waking_up_texture: Texture2D = preload("res://assets/textures/buddy_waking_up.png")
 
 
 #aktuellen Zustand von Buddy
@@ -61,7 +67,12 @@ func update_buddy() -> void:
 			print("Buddy denkt nach")
 
 		BuddyState.SLEEPING:
+			texture = sleeping_texture
 			print("Buddy schläft")
+
+		BuddyState.WAKINGUP:
+			texture = waking_up_texture
+			print("Buddy wacht auf")
 
 		BuddyState.REACTING:
 			print("Buddy reagiert")
@@ -71,7 +82,7 @@ func count_keyboard_press() -> void:
 	keyboard_press_count = keyboard_press_count + 1
 	print(keyboard_press_count)
 	
-	if keyboard_press_count >= required_keyboard_presses and current_state != BuddyState.HAPPY:
+	if keyboard_press_count >= required_keyboard_presses and (current_state == BuddyState.IDLE or current_state == BuddyState.BLINKING):
 		keyboard_press_count = 0
 		happy_timer = 0.0
 		happy_from_keyboard = true
@@ -113,6 +124,15 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 		
 		if received_message == "activity":
 			count_keyboard_press()
+			
+		elif received_message == "sleep":
+			change_state(BuddyState.SLEEPING)
+			update_buddy()
+
+		elif received_message == "wake_up":
+			waking_up_timer = 0.0
+			change_state(BuddyState.WAKINGUP)
+			update_buddy()
 
 	#wenn Buddy gerade blinzelt
 	if current_state == BuddyState.BLINKING:
@@ -159,3 +179,14 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 				change_state(BuddyState.IDLE)
 				blink_timer = 0.0
 				update_buddy()
+
+	#wenn Buddy gerade aufwacht
+	elif current_state == BuddyState.WAKINGUP:
+		waking_up_timer = waking_up_timer + delta
+
+		#prüfen ob das Aufwachen beendet werden soll
+		if waking_up_timer >= waking_up_duration:
+			waking_up_timer = 0.0
+			change_state(BuddyState.IDLE)
+			blink_timer = 0.0
+			update_buddy()
