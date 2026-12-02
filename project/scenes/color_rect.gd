@@ -156,8 +156,12 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 				blink_timer = 0.0
 				update_buddy()
 
+		elif received_message == "keyboard_press":
 			count_keyboard_press()
-			
+
+		elif received_message == "mouse_click":
+			count_keyboard_press()
+
 		elif received_message == "sleep":
 			change_state(BuddyState.SLEEPING)
 			update_buddy()

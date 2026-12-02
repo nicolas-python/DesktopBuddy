@@ -1,6 +1,9 @@
 import socket  #Ermöglicht die Kommunikation zwischen Programmen
 import ctypes  #Ermöglicht den Zugriff auf Windows-Funktionen
 import time    #Ermöglicht zeitgesteuerte Abfragen
+from pynput import keyboard  #pynput = Python-Bibliothek zur globalen Erkennung und Steuerung von Tastatur- und Mausereignissen
+                             #ermöglicht die globale Erkennung von Tastaturereignissen
+from pynput import mouse    #Ermöglicht die globale Erkennung von Mausereignissen
 
 #Verbindungsdaten
 host = "127.0.0.1"  #Lokaler Computer (localhost)
@@ -33,6 +36,24 @@ def send_activity(message):
     connection.sendto(message.encode("utf-8"), (host, port))            #sendto() = Sendet eine Nachricht an eine bestimmte Adresse und einen Port; b"activity" = Nachricht im Byte-Format
                                                                        #encode("utf-8") = Wandelt die Nachricht in das Byte-Format um
 
+#Tastaturerkennung
+pressed_keys = set()  #set() = Speichert die aktuell gedrückten Tasten
+
+#Taste wird gedrückt
+def on_key_press(key):              #key = Die von pynput übergebene Taste
+    if key not in pressed_keys:
+        pressed_keys.add(key)
+        send_activity("keyboard_press")  #Sendet das Tastatursignal an Godot
+
+#Taste wird losgelassen
+def on_key_release(key):
+    pressed_keys.discard(key)  #discard() = Entfernt einen Wert aus der Sammlung
+
+#Mausklickerkennung
+def on_mouse_click(mouse_position_x, mouse_position_y, mouse_button, pressed):  #alle werte übergeben sonst TypeError wegen pynput funktion
+    if pressed:
+        send_activity("mouse_click")
+
 #Benutzeraktivität
 previous_input_time = get_last_input_time()  #Speichert den Zeitpunkt der vorherigen Benutzeraktivität
 last_activity_time = time.monotonic()        #time.monotonic() = Liefert einen fortlaufenden Zeitwert zur Messung von Zeitabständen
@@ -40,6 +61,14 @@ tired_duration = 900                         #Benötigte Inaktivität bis zur M�
 sleep_duration = 1800                        #Benötigte Inaktivität bis zum Schlafen in Sekunden (30min)
 is_tired = False                             #Speichert ob Buddy gerade müde ist
 is_sleeping = False                          #Speichert ob Buddy gerade schläft
+
+#Tastaturzähler starten
+keyboard_listener = keyboard.Listener(on_press=on_key_press, on_release=on_key_release)  #Verbindet Tastaturereingabe mit Funktionen
+keyboard_listener.start()  #Start Tastaturerkennung
+
+#Mauszähler starten
+mouse_listener = mouse.Listener(on_click=on_mouse_click)
+mouse_listener.start()
 
 #Auf Benutzereingaben warten
 while True:
