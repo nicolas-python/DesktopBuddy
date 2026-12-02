@@ -56,6 +56,8 @@ Transform -> Size = größe ändern
 ColorRect : Ein Rechteck, dessen Farbe und Größe man selbst bestimmen kann
 Sprite2D : Ein Node zur Darstellung von 2D-Bildern und Texturen, dessen Position, Größe und Rotation verändert werden können
 PopupMenu : Ein vorgefertigtes aufklappbares Menü, dem verschiedene auswählbare Menüeinträge mit eigenen Funktionen hinzugefügt werden können
+Label : Ein Node zur Darstellung von Texten und Zahlen, dessen Inhalt, Schriftgröße, Schriftfarbe und Position verändert werden können
+
 
 ### Godot-Befehle
 
@@ -90,15 +92,27 @@ idle – Normalzustand   idle = Normalzustand, weil es in der Programmierung bed
 blinking – Blinzeln
 happy – Glücklich
 thinking – Nachdenken
+tired – Müde
 sleeping – Schlafen
-reeacting – Reagieren
+wakingup – Aufwachen
+reacting – Reagieren
 
-Bedingungne:
-Zufälliger Zeitpunkt erreicht alle paar sek =	Blinzeln
-100 Tastendrücke = Glücklich werden
-30 Minuten keine Aktivität	= Müde werden
-60 Minuten keine Aktivität	= Einschlafen
-Buddy wird angeklickt	Reagieren
+Bedingungen:
+Zufälliger Zeitpunkt alle paar Sekunden = Blinzeln
+100 erkannte Aktivitäten = Glücklich werden
+15 Minuten keine Aktivität = Müde werden
+30 Minuten keine Aktivität = Einschlafen
+Erneute Aktivität während des Schlafens = Aufwachen
+
+Buddy nachdenken =
+Buddy wird angeklickt = Reagieren (geplant)
+
+Weitere Funktionen:
+- Rechtsklick-Menü (-+)
+    - Buddy über das Menü beenden (+)
+    - Einstellungsfenster erstellen (geplant)
+
+- Papier hinter Buddy mit einem fortlaufenden Aktivitätszähler beschriften
 
 -----------------------------------------------------------------------------------------------------------------
                                                 DesktopBuddy.exe :
