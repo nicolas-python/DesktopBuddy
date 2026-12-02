@@ -80,7 +80,7 @@ mouse_get_position() = Ermittelt die aktuelle Mausposition auf dem Bildschirm
 popup() = Öffnet ein Popup-Fenster
 button_index = Gibt an welche Maustaste verwendet wurde
 pressed = Gibt an ob eine Taste gedrückt wurde
-
+str() = Wandelt einen Wert in eine Zeichenkette um
 
 project_folder = Path(__file__).parent
     - Path(...)	Macht aus einem Pfad ein Path-Objekt
@@ -146,6 +146,7 @@ var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen
 #tastatureingaben
 var keyboard_press_count: int = 0 #Tasteneingabe
 var required_keyboard_presses: int = 100 #nötigte Tastendrücker
+var total_activity_count: int = 0 #Gesamtanzahl aller erkannten Benutzeraktivitäten
 
 #Dauer des glücklichen Zustands
 var happy_timer: float = 0.0 #vergangene Zeit
@@ -206,6 +207,8 @@ func update_buddy() -> void:
 func count_keyboard_press() -> void:
 	keyboard_press_count = keyboard_press_count + 1
 	print(keyboard_press_count)
+	total_activity_count = total_activity_count + 1
+	$ActivityLabel.text = str(total_activity_count) #str() = Wandelt die Ganzzahl in eine Zeichenkette um
 
 	if keyboard_press_count >= required_keyboard_presses and (current_state == BuddyState.IDLE or current_state == BuddyState.BLINKING):
 		keyboard_press_count = 0
@@ -255,6 +258,9 @@ func _ready() -> void:
 
 	#Rechtsklick-Menü
 	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
+
+	#Aktivitätszähler
+	$ActivityLabel.text = str(total_activity_count)
 
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
@@ -340,4 +346,3 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 			change_state(BuddyState.IDLE)
 			blink_timer = 0.0
 			update_buddy()
-

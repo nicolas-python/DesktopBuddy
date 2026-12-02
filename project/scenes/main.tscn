@@ -25,10 +25,10 @@ item_1/id = 1
 
 [node name="ActivityLabel" type="Label" parent="Sprite2D" unique_id=1205713926]
 anchors_preset = -1
-offset_left = 188.88889
-offset_top = -76.66669
-offset_right = 488.88895
-offset_bottom = 33.333313
+offset_left = 233.65468
+offset_top = -86.09109
+offset_right = 489.85754
+offset_bottom = 37.122627
 rotation = 0.08552113
 theme_override_colors/font_color = Color(0.06666667, 0, 0, 1)
 theme_override_font_sizes/font_size = 80
