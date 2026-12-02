@@ -24,15 +24,15 @@ var blink_duration: float = 0.2    #Dauer des Blinzelns sekunden
 var activity_receiver: PacketPeerUDP = PacketPeerUDP.new()  #PacketPeerUDP = Godot-Klasse zum Senden und Empfangen von UDP-Nachrichten
 var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen UDP-Empfänger
 
-#tastatureingaben
-var keyboard_press_count: int = 0 #Tasteneingabe
-var required_keyboard_presses: int = 100 #nötigte Tastendrücker
+#Benutzereingaben
+var input_count: int = 0 #Tasteneingabe
+var required_inputs: int = 100 #nötigte Tastendrücker
 var total_activity_count: int = 0 #Gesamtanzahl aller erkannten Benutzeraktivitäten
 
 #Dauer des glücklichen Zustands
 var happy_timer: float = 0.0 #vergangene Zeit
 var happy_duration: float = 2.0 #dauer in Sekunden
-var happy_from_keyboard: bool = false # Glücklicher Zustand durch Tastatureingaben ausgelöst
+var happy_from_input: bool = false # Glücklicher Zustand durch Tastatureingaben ausgelöst
 
 #Dauer des Aufwachens
 var waking_up_timer: float = 0.0 #vergangene Zeit seit Beginn des Aufwachens
@@ -85,16 +85,16 @@ func update_buddy() -> void:
 			print("Buddy reagiert")
 			
 #zählt Tastendrücke
-func count_keyboard_press() -> void:
-	keyboard_press_count = keyboard_press_count + 1
-	print(keyboard_press_count)
+func count_input() -> void:
+	input_count = input_count + 1
+	print(input_count)
 	total_activity_count = total_activity_count + 1
 	$ActivityLabel.text = str(total_activity_count) #str() = Wandelt die Ganzzahl in eine Zeichenkette um
 
-	if keyboard_press_count >= required_keyboard_presses and (current_state == BuddyState.IDLE or current_state == BuddyState.BLINKING):
-		keyboard_press_count = 0
+	if input_count >= required_inputs and (current_state == BuddyState.IDLE or current_state == BuddyState.BLINKING):
+		input_count = 0
 		happy_timer = 0.0
-		happy_from_keyboard = true
+		happy_from_input = true
 		change_state(BuddyState.HAPPY)
 		update_buddy()	
 	
@@ -103,7 +103,7 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 	if input_event is InputEventMouseButton:
 		if input_event.button_index == MOUSE_BUTTON_LEFT and input_event.pressed:
 			if get_rect().has_point(to_local(input_event.position)):
-				happy_from_keyboard = false 	#Mausinteraktion als Auslöser festlegen
+				happy_from_input = false    #Mausinteraktion als Auslöser festlegen
 				change_state(BuddyState.HAPPY)
 				update_buddy()
 				DisplayServer.window_start_drag()		#Übergibt das Verschieben des Fensters an Windows
@@ -157,10 +157,10 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 				update_buddy()
 
 		elif received_message == "keyboard_press":
-			count_keyboard_press()
+			count_input()
 
 		elif received_message == "mouse_click":
-			count_keyboard_press()
+			count_input()
 
 		elif received_message == "sleep":
 			change_state(BuddyState.SLEEPING)
@@ -203,13 +203,13 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 	elif current_state == BuddyState.HAPPY:
 
 		#glücklich durch Tastatureingaben
-		if happy_from_keyboard:
+		if happy_from_input:
 			happy_timer = happy_timer + delta
 
 			#prüfen ob der glückliche Zustand beendet werden soll
 			if happy_timer >= happy_duration:
 				happy_timer = 0.0
-				happy_from_keyboard = false
+				happy_from_input = false
 				change_state(BuddyState.IDLE)
 				blink_timer = 0.0
 				update_buddy()
