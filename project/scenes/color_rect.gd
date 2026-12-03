@@ -125,10 +125,23 @@ func handle_menu_selection(menu_item_id: int) -> void:
 #Einstellungsfenster schließen
 func close_settings_window() -> void:
 	$SettingsWindow.hide()
+
+var original_scale: Vector2 #ursprüngliche Skalierung von Buddy
+
+#Größe von Buddy verändern
+func change_buddy_size(selected_size: float) -> void:
+	var size_multiplier: float = selected_size / 100.0 #Berechnet den Größenfaktor anhand der eingegebenen Prozentzahl
+	var window_size: int = int(256 * size_multiplier) #Berechnet die neue Fenstergröße
+
+	get_window().min_size = Vector2i(window_size, window_size) #Verändert die kleinste erlaubte Fenstergröße
+	get_window().size = Vector2i(window_size, window_size) #Verändert die Fenstergröße
+	scale = original_scale * size_multiplier #Verändert die Größe von Buddy
+	position = Vector2(window_size / 2.0, window_size / 2.0) #position buddy
 	
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
+	original_scale = scale #orginale größe Programmstart
 	get_window().mode = Window.MODE_WINDOWED
 	get_window().min_size = Vector2i(256, 256)  #Kleinste erlaubte Fenstergröße
 	get_window().size = Vector2i(256, 256)      #Fenstergröße auf 20 × 20 Pixel
@@ -151,6 +164,9 @@ func _ready() -> void:
 	#Einstellungsfenster schlißen 
 	$SettingsWindow.close_requested.connect(close_settings_window)
 	
+	#Größeneinstellung
+	$SettingsWindow/SizeSpinBox.value_changed.connect(change_buddy_size) #Verbindet die änderung des eingegebenen Wertes mit der Funktion
+
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 
