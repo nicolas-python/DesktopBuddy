@@ -60,6 +60,8 @@ Label : Ein Node zur Darstellung von Texten und Zahlen, dessen Inhalt, Schriftgr
 Window : Ein Node zur Erstellung eines eigenständigen Fensters, dem weitere Nodes wie Buttons, Labels und Eingabefelder untergeordnet werden können
 OptionButton : Ein Node zur Darstellung eines Auswahlmenüs, aus dem der Benutzer einen von mehreren Einträgen auswählen kann
 SpinBox : Ein Node zur Eingabe numerischer Werte, die manuell eingegeben oder über Pfeiltasten verändert werden können. Mindestwert, Maximalwert und Schrittgröße können festgelegt werden
+CheckButton : Ein Node zur Darstellung eines Schalters, mit dem eine Einstellung aktiviert oder deaktiviert werden kann
+
 
 ### Godot-Befehle
 var = Deklariert eine Variable, deren Wert verändert werden kann

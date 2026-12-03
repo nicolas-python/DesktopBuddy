@@ -137,7 +137,11 @@ func change_buddy_size(selected_size: float) -> void:
 	get_window().size = Vector2i(window_size, window_size) #Verändert die Fenstergröße
 	scale = original_scale * size_multiplier #Verändert die Größe von Buddy
 	position = Vector2(window_size / 2.0, window_size / 2.0) #position buddy
-	
+
+#Vordergrundmodus von Buddy verändern
+func change_always_on_top(is_enabled: bool) -> void:
+	get_window().always_on_top = is_enabled
+
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -150,22 +154,25 @@ func _ready() -> void:
 	#blinzeln
 	randomize()
 	next_blink_time = randf_range(3.0, 7.0)   #zufällige Zeit zwischen 3 und 7 Sekunden für unregelmäßiges Blinzeln
-	
+
 	#tastatureingabe 
 	#UDP-Empfänger starten (UDP = User Datagram Protocol, ermöglicht den schnellen Austausch von Nachrichten zwischen den Programmen)
 	activity_receiver.bind(activity_port, "127.0.0.1")
-	
+
 	#Rechtsklick-Menü
 	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
-	
+
 	#Aktivitätszähler
 	$ActivityLabel.text = str(total_activity_count)
-	
+
 	#Einstellungsfenster schlißen 
 	$SettingsWindow.close_requested.connect(close_settings_window)
-	
+
 	#Größeneinstellung
-	$SettingsWindow/SizeSpinBox.value_changed.connect(change_buddy_size) #Verbindet die änderung des eingegebenen Wertes mit der Funktion
+	$SettingsWindow/SizeSpinBox.value_changed.connect(change_buddy_size)
+
+	#Vordergrundeinstellung
+	$SettingsWindow/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
 
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
