@@ -40,36 +40,43 @@ title = "DesktopBuddy – Einstellungen"
 size = Vector2i(250, 250)
 visible = false
 
-[node name="Label" type="Label" parent="Sprite2D/SettingsWindow" unique_id=232798985]
-offset_left = 15.0
-offset_top = 20.0
-offset_right = 150.0
-offset_bottom = 43.0
+[node name="MarginContainer" type="MarginContainer" parent="Sprite2D/SettingsWindow" unique_id=1010094670]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer" unique_id=1653444190]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=226286236]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SizeLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/HBoxContainer" unique_id=232798985]
+layout_mode = 2
 text = "Größe von Buddy"
 
-[node name="SizeSpinBox" type="SpinBox" parent="Sprite2D/SettingsWindow" unique_id=1113720413]
-offset_left = 160.0
-offset_top = 20.0
-offset_right = 250.0
-offset_bottom = 51.0
+[node name="SizeSpinBox" type="SpinBox" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1113720413]
+layout_mode = 2
 min_value = 20.0
 max_value = 200.0
 page = 1.0
 value = 100.0
 suffix = "%"
 
-[node name="AlwaysOnTopCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow" unique_id=163382220]
-offset_left = 15.0
-offset_top = 100.0
-offset_right = 242.0
-offset_bottom = 131.0
+[node name="AlwaysOnTopCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=163382220]
+layout_mode = 2
 button_pressed = true
 text = "Immer im Vordergrund"
 
-[node name="ActivityCounterCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow" unique_id=1956950154]
-offset_left = 15.0
-offset_top = 150.0
-offset_right = 258.0
-offset_bottom = 181.0
+[node name="ActivityCounterCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=1956950154]
+layout_mode = 2
 button_pressed = true
 text = "Aktivitätszähler anzeigen"

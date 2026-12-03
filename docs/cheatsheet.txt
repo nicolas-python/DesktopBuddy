@@ -62,6 +62,11 @@ OptionButton : Ein Node zur Darstellung eines Auswahlmenüs, aus dem der Benutze
 SpinBox : Ein Node zur Eingabe numerischer Werte, die manuell eingegeben oder über Pfeiltasten verändert werden können. Mindestwert, Maximalwert und Schrittgröße können festgelegt werden
 CheckButton : Ein Node zur Darstellung eines Schalters, mit dem eine Einstellung aktiviert oder deaktiviert werden kann
 
+MarginContainer : Ein Node zur automatischen Anordnung untergeordneter Control-Nodes mit festlegbaren Außenabständen
+VBoxContainer : Ein Node zur automatischen vertikalen Anordnung untergeordneter Control-Nodes
+HBoxContainer : Ein Node zur automatischen horizontalen Anordnung untergeordneter Control-Nodes
+    -Separation bestimmt den Abstand zwischen den einzelnen Einstellungen
+
 
 ### Godot-Befehle
 var = Deklariert eine Variable, deren Wert verändert werden kann
@@ -303,13 +308,13 @@ func _ready() -> void:
 	$SettingsWindow.close_requested.connect(close_settings_window)
 
 	#Größeneinstellung
-	$SettingsWindow/SizeSpinBox.value_changed.connect(change_buddy_size)
+	$SettingsWindow/MarginContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
 
 	#Vordergrundeinstellung
-	$SettingsWindow/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
+	$SettingsWindow/MarginContainer/VBoxContainer/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
 
 	#Sichtbarkeit des Aktivitätszählers
-	$SettingsWindow/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
+	$SettingsWindow/MarginContainer/VBoxContainer/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
 
 
 #wird während des laufenden Spiels ständig ausgeführt
@@ -383,7 +388,7 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 				blink_timer = 0.0
 				update_buddy()
 
-	#glücklich durch Mausinteraktion
+	    #glücklich durch Mausinteraktion
 		else:
 			if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 				change_state(BuddyState.IDLE)

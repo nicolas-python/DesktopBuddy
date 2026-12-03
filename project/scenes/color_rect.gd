@@ -176,13 +176,13 @@ func _ready() -> void:
 	$SettingsWindow.close_requested.connect(close_settings_window)
 
 	#Größeneinstellung
-	$SettingsWindow/SizeSpinBox.value_changed.connect(change_buddy_size)
+	$SettingsWindow/MarginContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
 
 	#Vordergrundeinstellung
-	$SettingsWindow/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
+	$SettingsWindow/MarginContainer/VBoxContainer/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
 
 	#Sichtbarkeit des Aktivitätszählers
-	$SettingsWindow/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
+	$SettingsWindow/MarginContainer/VBoxContainer/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
 
 
 #wird während des laufenden Spiels ständig ausgeführt
