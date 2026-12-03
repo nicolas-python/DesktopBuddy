@@ -117,10 +117,15 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 func handle_menu_selection(menu_item_id: int) -> void:
 	match menu_item_id:
 		0:
-			print("Einstellungen öffnen")
+			$SettingsWindow.position = get_window().position + Vector2i(get_window().size.x + 10, 0) #Einstellungsfenster rechts neben Buddy
+			$SettingsWindow.show()
 		1:
 			get_tree().quit() #Beendet die Godot-Anwendung
 
+#Einstellungsfenster schließen
+func close_settings_window() -> void:
+	$SettingsWindow.hide()
+	
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -142,6 +147,9 @@ func _ready() -> void:
 	
 	#Aktivitätszähler
 	$ActivityLabel.text = str(total_activity_count)
+	
+	#Einstellungsfenster schlißen 
+	$SettingsWindow.close_requested.connect(close_settings_window)
 	
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist

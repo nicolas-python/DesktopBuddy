@@ -33,3 +33,9 @@ rotation = 0.08552113
 theme_override_colors/font_color = Color(0.06666667, 0, 0, 1)
 theme_override_font_sizes/font_size = 80
 text = "12345"
+
+[node name="SettingsWindow" type="Window" parent="Sprite2D" unique_id=599782943]
+oversampling_override = 1.0
+title = "DesktopBuddy – Einstellungen"
+size = Vector2i(250, 250)
+visible = false
