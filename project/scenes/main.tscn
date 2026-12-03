@@ -65,3 +65,11 @@ offset_right = 242.0
 offset_bottom = 131.0
 button_pressed = true
 text = "Immer im Vordergrund"
+
+[node name="ActivityCounterCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow" unique_id=1956950154]
+offset_left = 15.0
+offset_top = 150.0
+offset_right = 258.0
+offset_bottom = 181.0
+button_pressed = true
+text = "Aktivitätszähler anzeigen"

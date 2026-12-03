@@ -142,6 +142,13 @@ func change_buddy_size(selected_size: float) -> void:
 func change_always_on_top(is_enabled: bool) -> void:
 	get_window().always_on_top = is_enabled
 
+#Aktivitätszählers sichbarkeit verändern
+func change_activity_counter_visibility(is_enabled: bool) -> void:
+	if is_enabled:
+		$ActivityLabel.show()
+	else:
+		$ActivityLabel.hide()
+
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -173,6 +180,10 @@ func _ready() -> void:
 
 	#Vordergrundeinstellung
 	$SettingsWindow/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
+
+	#Sichtbarkeit des Aktivitätszählers
+	$SettingsWindow/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
+
 
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
