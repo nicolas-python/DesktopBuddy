@@ -203,28 +203,28 @@ func _ready() -> void:
 	$SettingsWindow.close_requested.connect(close_settings_window)
 
 	#Größeneinstellung
-	$SettingsWindow/MarginContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
 
 	#Vordergrundeinstellung
-	$SettingsWindow/MarginContainer/VBoxContainer/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/AlwaysOnTopCheckButton.toggled.connect(change_always_on_top)
 
 	#Sichtbarkeit des Aktivitätszählers
-	$SettingsWindow/MarginContainer/VBoxContainer/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
 
 	#Benötigte Eingaben
-	$SettingsWindow/MarginContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.value_changed.connect(change_required_inputs)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.value_changed.connect(change_required_inputs)
 
 	#Dauer des glücklichen Zustands
-	$SettingsWindow/MarginContainer/VBoxContainer/HappyDurationContainer/HappyDurationSpinBox.value_changed.connect(change_happy_duration) 
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyDurationContainer/HappyDurationSpinBox.value_changed.connect(change_happy_duration) 
 
 	#Inaktivitätsdauer bis zum müden Zustand
-	$SettingsWindow/MarginContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.value_changed.connect(change_tired_duration) 
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.value_changed.connect(change_tired_duration) 
 
 	#Inaktivitätsdauer bis zum Schlafzustand
-	$SettingsWindow/MarginContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.value_changed.connect(change_sleep_duration)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.value_changed.connect(change_sleep_duration)
 
 	#Dauer des Aufwachens
-	$SettingsWindow/MarginContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.value_changed.connect(change_waking_up_duration)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.value_changed.connect(change_waking_up_duration)
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 
