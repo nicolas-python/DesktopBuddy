@@ -132,6 +132,21 @@ max_value = 240.0
 value = 30.0
 suffix = "min"
 
+[node name="WakingUpDurationContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=408940391]
+layout_mode = 2
+
+[node name="WakingUpDurationLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/WakingUpDurationContainer" unique_id=514538170]
+layout_mode = 2
+text = "Dauer des Aufwachens
+(in Sek)"
+
+[node name="WakingUpDurationSpinBox" type="SpinBox" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/WakingUpDurationContainer" unique_id=748849273]
+layout_mode = 2
+min_value = 1.0
+max_value = 60.0
+value = 5.0
+suffix = "S"
+
 [node name="AlwaysOnTopCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=163382220]
 layout_mode = 2
 button_pressed = true

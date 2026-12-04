@@ -156,6 +156,9 @@ var blink_duration: float = 0.2    #Dauer des Blinzelns sekunden
 #Kommunikation mit Python für tastatureingaben
 var activity_receiver: PacketPeerUDP = PacketPeerUDP.new()  #PacketPeerUDP = Godot-Klasse zum Senden und Empfangen von UDP-Nachrichten
 var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen UDP-Empfänger
+#Kommunikation mit Python für Einstellungen
+var settings_sender: PacketPeerUDP = PacketPeerUDP.new() #Erstellt eine UDP-Schnittstelle(User Datagram Protocol) zum Senden der Einstellungen
+var settings_port: int = 5001
 
 #Benutzereingaben
 var input_count: int = 0 #Tasteneingabe
@@ -282,6 +285,29 @@ func change_activity_counter_visibility(is_enabled: bool) -> void:
 	else:
 		$ActivityLabel.hide()
 
+#Benötigte Eingaben bis zum glücklichen Zustand verändern
+func change_required_inputs(selected_inputs: float) -> void:
+	required_inputs = int(selected_inputs)
+
+#Dauer des glücklichen Zustands verändern
+func change_happy_duration(selected_duration: float) -> void:
+	happy_duration = selected_duration
+
+#Inaktivitätsdauer bis zum müden Zustand verändern
+func change_tired_duration(selected_duration: float) -> void:
+	var tired_duration: int = int(selected_duration * 60) #umrechnen Minuten in Sekunden
+	settings_sender.put_packet(("tired_duration:" + str(tired_duration)).to_utf8_buffer()) #connect_to_host() = Legt die Zieladresse und den Zielport fest;put_packet()	Sendet ein UDP-Datenpaket
+
+#Inaktivitätsdauer bis zum Schlafzustand verändern
+func change_sleep_duration(selected_duration: float) -> void:
+	var sleep_duration: int = int(selected_duration * 60)
+	settings_sender.put_packet(("sleep_duration:" + str(sleep_duration)).to_utf8_buffer())
+
+#Dauer des Aufwachens verändern
+func change_waking_up_duration(selected_duration: float) -> void:
+	waking_up_duration = selected_duration
+
+
 #start von buddy
 func _ready() -> void:
 	idle_texture = texture
@@ -298,6 +324,7 @@ func _ready() -> void:
 	#tastatureingabe
 	#UDP-Empfänger starten (UDP = User Datagram Protocol, ermöglicht den schnellen Austausch von Nachrichten zwischen den Programmen)
 	activity_receiver.bind(activity_port, "127.0.0.1")
+	settings_sender.connect_to_host("127.0.0.1", settings_port) #UDP-Sender für Einstellungen,Legt die Zieladresse und den Zielport für ausgehende Nachrichten fest
 
 	#Rechtsklick-Menü
 	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
@@ -317,8 +344,21 @@ func _ready() -> void:
 	#Sichtbarkeit des Aktivitätszählers
 	$SettingsWindow/MarginContainer/VBoxContainer/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
 
+	#Benötigte Eingaben
+	$SettingsWindow/MarginContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.value_changed.connect(change_required_inputs)
 
-#wird während des laufenden Spiels ständig ausgeführt
+	#Dauer des glücklichen Zustands
+	$SettingsWindow/MarginContainer/VBoxContainer/HappyDurationContainer/HappyDurationSpinBox.value_changed.connect(change_happy_duration)
+
+	#Inaktivitätsdauer bis zum müden Zustand
+	$SettingsWindow/MarginContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.value_changed.connect(change_tired_duration)
+
+	#Inaktivitätsdauer bis zum Schlafzustand
+	$SettingsWindow/MarginContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.value_changed.connect(change_sleep_duration)
+
+	#Dauer des Aufwachens
+	$SettingsWindow/MarginContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.value_changed.connect(change_waking_up_duration)
+
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 
 	#Nachrichten von Python empfangen
@@ -389,7 +429,7 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 				blink_timer = 0.0
 				update_buddy()
 
-	    #glücklich durch Mausinteraktion
+	#glücklich durch Mausinteraktion
 		else:
 			if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 				change_state(BuddyState.IDLE)

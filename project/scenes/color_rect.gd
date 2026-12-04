@@ -170,6 +170,10 @@ func change_sleep_duration(selected_duration: float) -> void:
 	var sleep_duration: int = int(selected_duration * 60)
 	settings_sender.put_packet(("sleep_duration:" + str(sleep_duration)).to_utf8_buffer())
 
+#Dauer des Aufwachens verändern
+func change_waking_up_duration(selected_duration: float) -> void:
+	waking_up_duration = selected_duration 
+
 
 #start von buddy 
 func _ready() -> void:
@@ -218,6 +222,9 @@ func _ready() -> void:
 
 	#Inaktivitätsdauer bis zum Schlafzustand
 	$SettingsWindow/MarginContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.value_changed.connect(change_sleep_duration)
+
+	#Dauer des Aufwachens
+	$SettingsWindow/MarginContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.value_changed.connect(change_waking_up_duration)
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 
