@@ -8,9 +8,15 @@ from pynput import mouse    #Ermöglicht die globale Erkennung von Mausereigniss
 #Verbindungsdaten
 host = "127.0.0.1"  #Lokaler Computer (localhost)
 port = 5000         #Port für die Kommunikation mit Godot
+settings_port = 5001  #Port zum Empfangen der Einstellungen von Godot
 
 #Socket erstellen
 connection = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)       #socket.socket() = Erstellt eine Kommunikationsschnittstelle; AF_INET = Verwendet IPv4-Adressen; SOCK_DGRAM = Verwendet das UDP-Protokoll
+
+#Socket zum Empfangen der Einstellungen erstellen
+settings_connection = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+settings_connection.bind((host, settings_port)) #bind()=Legt fest, unter welcher Adresse und welchem Port Nachrichten empfangen werden
+settings_connection.setblocking(False) #setblocking(False)= Verhindert das das Programm beim Warten auf eine Nachricht stehen bleibt
 
 #Struktur für die letzte Benutzeraktivität unter Windows
 class LastInputInfo(ctypes.Structure):      #ctypes.Structure = Ermöglicht die Verwendung von Windows-Datenstrukturen
@@ -35,6 +41,22 @@ def get_last_input_time():
 def send_activity(message):
     connection.sendto(message.encode("utf-8"), (host, port))            #sendto() = Sendet eine Nachricht an eine bestimmte Adresse und einen Port; b"activity" = Nachricht im Byte-Format
                                                                        #encode("utf-8") = Wandelt die Nachricht in das Byte-Format um
+#Einstellungen von Godot empfangen
+def receive_settings():
+    global tired_duration
+
+    try:
+        received_data, sender_address = settings_connection.recvfrom(1024)  #recvfrom() = Empfängt eine UDP-Nachricht und die Adresse des Absenders; 1024 = Maximale Anzahl der zu empfangenden Bytes
+        received_message = received_data.decode("utf-8") #Wandelt die empfangenen Bytes in Text um
+
+        if received_message.startswith("tired_duration:"):
+            tired_duration = int(received_message.split(":")[1])
+            print("Neue Inaktivitätsdauer bis müde:", tired_duration)
+
+    except BlockingIOError: #wird ausgelöst wenn keine Nachricht zum Empfangen vorhanden ist
+        pass
+    except ValueError: #Fängt ungültige numerische Werte ab
+        pass
 
 #Tastaturerkennung
 pressed_keys = set()  #set() = Speichert die aktuell gedrückten Tasten
@@ -72,6 +94,7 @@ mouse_listener.start()
 
 #Auf Benutzereingaben warten
 while True:
+    receive_settings()  # Überprüft ob neue Einstellungen von Godot empfangen wurden
     current_input_time = get_last_input_time()  #Aktuellen Zeitpunkt der letzten Benutzeraktivität abfragen
 
     if current_input_time != previous_input_time:

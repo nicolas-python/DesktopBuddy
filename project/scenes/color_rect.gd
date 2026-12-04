@@ -23,6 +23,9 @@ var blink_duration: float = 0.2    #Dauer des Blinzelns sekunden
 #Kommunikation mit Python für tastatureingaben
 var activity_receiver: PacketPeerUDP = PacketPeerUDP.new()  #PacketPeerUDP = Godot-Klasse zum Senden und Empfangen von UDP-Nachrichten
 var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen UDP-Empfänger
+#Kommunikation mit Python für Einstellungen
+var settings_sender: PacketPeerUDP = PacketPeerUDP.new() #Erstellt eine UDP-Schnittstelle(User Datagram Protocol) zum Senden der Einstellungen
+var settings_port: int = 5001
 
 #Benutzereingaben
 var input_count: int = 0 #Tasteneingabe
@@ -157,6 +160,11 @@ func change_required_inputs(selected_inputs: float) -> void:
 func change_happy_duration(selected_duration: float) -> void:
 	happy_duration = selected_duration
 
+#Inaktivitätsdauer bis zum müden Zustand verändern
+func change_tired_duration(selected_duration: float) -> void:
+	var tired_duration: int = int(selected_duration * 60) #umrechnen Minuten in Sekunden
+	settings_sender.put_packet(("tired_duration:" + str(tired_duration)).to_utf8_buffer()) #connect_to_host() = Legt die Zieladresse und den Zielport fest;put_packet()	Sendet ein UDP-Datenpaket
+
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -173,7 +181,8 @@ func _ready() -> void:
 	#tastatureingabe 
 	#UDP-Empfänger starten (UDP = User Datagram Protocol, ermöglicht den schnellen Austausch von Nachrichten zwischen den Programmen)
 	activity_receiver.bind(activity_port, "127.0.0.1")
-
+	settings_sender.connect_to_host("127.0.0.1", settings_port) #UDP-Sender für Einstellungen,Legt die Zieladresse und den Zielport für ausgehende Nachrichten fest
+	
 	#Rechtsklick-Menü
 	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
 
@@ -198,7 +207,8 @@ func _ready() -> void:
 	#Dauer des glücklichen Zustands
 	$SettingsWindow/MarginContainer/VBoxContainer/HappyDurationContainer/HappyDurationSpinBox.value_changed.connect(change_happy_duration) 
 
-
+	#Inaktivitätsdauer bis zum müden Zustand
+	$SettingsWindow/MarginContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.value_changed.connect(change_tired_duration) 
 
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist

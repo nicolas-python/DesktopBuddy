@@ -51,6 +51,7 @@ Root Node : Der oberste Node einer Szene, dem weitere Nodes untergeordnet werden
     Child Node : Ein untergeordneter Node
 .tscn : Dateiformat zum Speichern von Szenen in Godot
 Transform -> Size = größe ändern
+UDP (User Datagram Protocol) = Netzwerkprotokoll zum schnellen Austausch von Nachrichten zwischen Programmen oder Computern ohne vorherigen Verbindungsaufbau und ohne garantierte Zustellung
 
 ### Node-Typen
 ColorRect : Ein Rechteck, dessen Farbe und Größe man selbst bestimmen kann

@@ -102,6 +102,21 @@ max_value = 60.0
 value = 2.0
 suffix = "S"
 
+[node name="TiredDurationContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=1273345330]
+layout_mode = 2
+
+[node name="TiredDurationLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/TiredDurationContainer" unique_id=687157581]
+layout_mode = 2
+text = "Inaktivität bis müde
+(in Min)"
+
+[node name="TiredDurationSpinBox" type="SpinBox" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/TiredDurationContainer" unique_id=1802240859]
+layout_mode = 2
+min_value = 1.0
+max_value = 120.0
+value = 15.0
+suffix = "min"
+
 [node name="AlwaysOnTopCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=163382220]
 layout_mode = 2
 button_pressed = true
