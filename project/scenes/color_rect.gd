@@ -165,6 +165,12 @@ func change_tired_duration(selected_duration: float) -> void:
 	var tired_duration: int = int(selected_duration * 60) #umrechnen Minuten in Sekunden
 	settings_sender.put_packet(("tired_duration:" + str(tired_duration)).to_utf8_buffer()) #connect_to_host() = Legt die Zieladresse und den Zielport fest;put_packet()	Sendet ein UDP-Datenpaket
 
+#Inaktivitätsdauer bis zum Schlafzustand verändern
+func change_sleep_duration(selected_duration: float) -> void:
+	var sleep_duration: int = int(selected_duration * 60)
+	settings_sender.put_packet(("sleep_duration:" + str(sleep_duration)).to_utf8_buffer())
+
+
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -210,6 +216,8 @@ func _ready() -> void:
 	#Inaktivitätsdauer bis zum müden Zustand
 	$SettingsWindow/MarginContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.value_changed.connect(change_tired_duration) 
 
+	#Inaktivitätsdauer bis zum Schlafzustand
+	$SettingsWindow/MarginContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.value_changed.connect(change_sleep_duration)
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 

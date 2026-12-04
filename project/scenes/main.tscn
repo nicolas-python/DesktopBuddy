@@ -117,6 +117,21 @@ max_value = 120.0
 value = 15.0
 suffix = "min"
 
+[node name="SleepDurationContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=351322471]
+layout_mode = 2
+
+[node name="SleepDurationLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/SleepDurationContainer" unique_id=1417811387]
+layout_mode = 2
+text = "Inaktivität bis Schlaf
+(in Min)"
+
+[node name="SleepDurationSpinBox" type="SpinBox" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/SleepDurationContainer" unique_id=991922575]
+layout_mode = 2
+min_value = 1.0
+max_value = 240.0
+value = 30.0
+suffix = "min"
+
 [node name="AlwaysOnTopCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=163382220]
 layout_mode = 2
 button_pressed = true

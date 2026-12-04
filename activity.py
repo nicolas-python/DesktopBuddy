@@ -43,7 +43,7 @@ def send_activity(message):
                                                                        #encode("utf-8") = Wandelt die Nachricht in das Byte-Format um
 #Einstellungen von Godot empfangen
 def receive_settings():
-    global tired_duration
+    global tired_duration, sleep_duration
 
     try:
         received_data, sender_address = settings_connection.recvfrom(1024)  #recvfrom() = Empfängt eine UDP-Nachricht und die Adresse des Absenders; 1024 = Maximale Anzahl der zu empfangenden Bytes
@@ -52,6 +52,10 @@ def receive_settings():
         if received_message.startswith("tired_duration:"):
             tired_duration = int(received_message.split(":")[1])
             print("Neue Inaktivitätsdauer bis müde:", tired_duration)
+
+        elif received_message.startswith("sleep_duration:"):
+            sleep_duration = int(received_message.split(":")[1])
+            print("Neue Inaktivitätsdauer bis Schlaf:", sleep_duration)
 
     except BlockingIOError: #wird ausgelöst wenn keine Nachricht zum Empfangen vorhanden ist
         pass
