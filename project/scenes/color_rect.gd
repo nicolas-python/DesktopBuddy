@@ -149,6 +149,10 @@ func change_activity_counter_visibility(is_enabled: bool) -> void:
 	else:
 		$ActivityLabel.hide()
 
+#Benötigte Eingaben bis zum glücklichen Zustand verändern
+func change_required_inputs(selected_inputs: float) -> void:
+	required_inputs = int(selected_inputs)
+	
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -184,6 +188,8 @@ func _ready() -> void:
 	#Sichtbarkeit des Aktivitätszählers
 	$SettingsWindow/MarginContainer/VBoxContainer/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
 
+	#Benötigte Eingaben
+	$SettingsWindow/MarginContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.value_changed.connect(change_required_inputs) #Verbindet die Änderung des eingegebenen Wertes mit der Funktion
 
 #wird während des laufenden Spiels ständig ausgeführt
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
