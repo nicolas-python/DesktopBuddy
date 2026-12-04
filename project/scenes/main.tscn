@@ -87,6 +87,21 @@ max_value = 10000.0
 page = 1.0
 value = 100.0
 
+[node name="HappyDurationContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=1252431723]
+layout_mode = 2
+
+[node name="HappyDurationLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/HappyDurationContainer" unique_id=264951162]
+layout_mode = 2
+text = "Dauer des Glücklichseins
+(in Sek)"
+
+[node name="HappyDurationSpinBox" type="SpinBox" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer/HappyDurationContainer" unique_id=1344268457]
+layout_mode = 2
+min_value = 1.0
+max_value = 60.0
+value = 2.0
+suffix = "S"
+
 [node name="AlwaysOnTopCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/VBoxContainer" unique_id=163382220]
 layout_mode = 2
 button_pressed = true

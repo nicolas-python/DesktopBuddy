@@ -152,7 +152,11 @@ func change_activity_counter_visibility(is_enabled: bool) -> void:
 #Benötigte Eingaben bis zum glücklichen Zustand verändern
 func change_required_inputs(selected_inputs: float) -> void:
 	required_inputs = int(selected_inputs)
-	
+
+#Dauer des glücklichen Zustands verändern
+func change_happy_duration(selected_duration: float) -> void:
+	happy_duration = selected_duration
+
 #start von buddy 
 func _ready() -> void:
 	idle_texture = texture
@@ -189,9 +193,14 @@ func _ready() -> void:
 	$SettingsWindow/MarginContainer/VBoxContainer/ActivityCounterCheckButton.toggled.connect(change_activity_counter_visibility)
 
 	#Benötigte Eingaben
-	$SettingsWindow/MarginContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.value_changed.connect(change_required_inputs) #Verbindet die Änderung des eingegebenen Wertes mit der Funktion
+	$SettingsWindow/MarginContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.value_changed.connect(change_required_inputs)
 
-#wird während des laufenden Spiels ständig ausgeführt
+	#Dauer des glücklichen Zustands
+	$SettingsWindow/MarginContainer/VBoxContainer/HappyDurationContainer/HappyDurationSpinBox.value_changed.connect(change_happy_duration) 
+
+
+
+
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 
 	#Nachrichten von Python empfangen
