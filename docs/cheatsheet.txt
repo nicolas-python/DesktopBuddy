@@ -41,7 +41,63 @@ GDScript:
     - Ähnelt in der Schreibweise Python
     - Steuert Bewegungen, Funktionen und Reaktionen
 
+
+## Windows PowerShell
+cd = In einen angegebenen Ordner wechseln
+cd .. = Einen Ordner zurückgehen
+ls = Inhalt des aktuellen Ordners anzeigen
+cls = Konsolenausgabe leeren
+Strg + C = Laufendes Konsolenprogramm unterbrechen
+.\ = Datei aus dem aktuellen Ordner aufrufen
+
+py --version = Installierte Python-Version anzeigen
+py -m pip install = Python-Bibliothek installieren
+py -m pip show = Informationen zu einer installierten Bibliothek anzeigen
+py -m pip uninstall = Python-Bibliothek deinstallieren
+
+Get-Process -Name activity = Laufende Prozesse mit dem Namen activity anzeigen
+-ErrorAction SilentlyContinue = Fehlermeldung unterdrücken, wenn kein Prozess gefunden wird
+Stop-Process -Id = Prozess anhand seiner Prozess-ID beenden
+
+## PyInstaller
 PyInstaller = Werkzeug zum Verpacken von Python-Programmen einschließlich der benötigten Bibliotheken und der Python-Laufzeitumgebung in eigenständig ausführbare Programme
+
+py -m pip install pyinstaller = PyInstaller installieren
+py -m PyInstaller --version = Installierte PyInstaller-Version anzeigen
+
+--onefile = Programm und Abhängigkeiten in einer einzelnen EXE-Datei verpacken
+--workpath = Speicherort für temporäre Build-Dateien festlegen
+--distpath = Speicherort der fertigen EXE festlegen
+--name = Dateinamen der fertigen EXE festlegen
+
+.spec = Konfigurationsdatei für die Erstellung einer EXE mit PyInstaller
+dist = Standardordner für fertig erstellte Programme
+
+
+### DesktopBuddy als EXE erstellen
+1. PyInstaller installieren:
+py -m pip install pyinstaller
+
+2. Benötigte Bibliothek überprüfen:
+py -m pip show pynput
+
+3. activity.exe erstellen:
+py -m PyInstaller --onefile --workpath pyinstaller_build activity.py
+
+4. activity.exe testen:
+.\dist\activity.exe
+
+5. Launcher.exe erstellen:
+py -m PyInstaller --onefile --workpath pyinstaller_build --distpath . --name Launcher desktopbuddy.py
+
+6. Launcher.exe testen:
+.\Launcher.exe
+
+7. Nach dem Beenden auf verbliebene Prozesse überprüfen:
+Get-Process -Name activity -ErrorAction SilentlyContinue
+
+Keine Ausgabe = Kein Prozess mit diesem Namen gefunden
+
 
 ## Godot Engine
 Node : Ein einzelner Baustein in Godot, der eine bestimmte Aufgabe erfüllt
