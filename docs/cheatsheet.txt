@@ -99,6 +99,13 @@ pressed = Gibt an ob eine Taste gedrückt wurde
 str() = Wandelt einen Wert in eine Zeichenkette um
 match = Vergleicht einen Wert mit mehreren möglichen Werten und führt den passenden Codeblock aus
 value_changed = Signal, das bei einer Änderung des numerischen Wertes ausgelöst wird
+get_value() = Liest einen gespeicherten Wert anhand eines Abschnitts und Schlüssels aus und verwendet bei Bedarf einen festgelegten Standardwert
+set_value_no_signal() = Verändert den numerischen Wert ohne das Signal value_changed auszulösen
+
+
+
+
+
 
 project_folder = Path(__file__).parent
     - Path(...)	Macht aus einem Pfad ein Path-Objekt

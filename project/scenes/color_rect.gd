@@ -44,6 +44,7 @@ var waking_up_duration: float = 5.0 #Dauer des Aufwachens in Sekunden
 #Dauerhafte Speicherung der Einstellungen
 var settings_file: ConfigFile = ConfigFile.new()
 const settings_file_path: String = "user://settings.cfg" #Speicherpfad der Konfigurationsdatei
+var is_loading_settings: bool = false	#Speichert ob gerade Einstellungen geladen werden
 
 #ändert den aktuellen Zustand von Buddy   zusand ändern = parameter übergeben 
 func change_state(new_state: BuddyState) -> void:
@@ -189,6 +190,9 @@ func change_waking_up_duration(selected_duration: float) -> void:
 
 #Benutzerdefinierte Einstellungen speichern
 func save_settings() -> void:
+	if is_loading_settings:
+		return
+
 	settings_file.set_value("settings", "required_inputs", required_inputs) #set_value() braucht 3 parameter = "settings"=Abschnitt innerhalb der Konfigurationsdatei;"required_inputs"= Name der zu speichernden Einstellung;required_inputs	Aktueller Wert unserer Variable
 	settings_file.set_value("settings", "buddy_size", $SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value)
 	settings_file.set_value("settings", "happy_duration", happy_duration)
@@ -203,6 +207,58 @@ func save_settings() -> void:
 		print("Einstellungen erfolgreich gespeichert")
 	else:
 		print("Einstellungen konnten nicht gespeichert werden")
+
+#Benutzerdefinierte Einstellungen laden
+func load_settings() -> void:
+	var load_result: Error = settings_file.load(settings_file_path)
+
+	if load_result == OK:
+		is_loading_settings = true
+		print("Einstellungen erfolgreich geladen")
+
+		#Größe von Buddy
+		var saved_buddy_size: float = settings_file.get_value("settings", "buddy_size", 100.0)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.set_value_no_signal(saved_buddy_size)		#set_value_no_signal=Verhindert das Auslösen von value_changed und damit den doppelten Aufruf der Änderungsfunktion
+		change_buddy_size(saved_buddy_size)
+
+		#Benötigte Eingaben bis zum glücklichen Zustand
+		var saved_required_inputs: float = settings_file.get_value("settings", "required_inputs", 100)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.set_value_no_signal(saved_required_inputs)
+		change_required_inputs(saved_required_inputs)
+
+		#Dauer des glücklichen Zustands
+		var saved_happy_duration: float = settings_file.get_value("settings", "happy_duration", 2.0)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyDurationContainer/HappyDurationSpinBox.set_value_no_signal(saved_happy_duration)
+		change_happy_duration(saved_happy_duration)
+
+		#Inaktivitätsdauer bis zum müden Zustand
+		var saved_tired_duration: float = settings_file.get_value("settings", "tired_duration", 15.0)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.set_value_no_signal(saved_tired_duration)
+		change_tired_duration(saved_tired_duration)
+
+		#Inaktivitätsdauer bis zum Schlafzustand
+		var saved_sleep_duration: float = settings_file.get_value("settings", "sleep_duration", 30.0)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.set_value_no_signal(saved_sleep_duration)
+		change_sleep_duration(saved_sleep_duration)
+
+		#Dauer des Aufwachens
+		var saved_waking_up_duration: float = settings_file.get_value("settings", "waking_up_duration", 5.0)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.set_value_no_signal(saved_waking_up_duration)
+		change_waking_up_duration(saved_waking_up_duration)
+
+		#Vordergrundmodus
+		var saved_always_on_top: bool = settings_file.get_value("settings", "always_on_top", true)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/AlwaysOnTopCheckButton.set_pressed_no_signal(saved_always_on_top)
+		change_always_on_top(saved_always_on_top)
+
+		#Sichtbarkeit des Aktivitätszählers
+		var saved_activity_counter_visible: bool = settings_file.get_value("settings", "activity_counter_visible", true)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterCheckButton.set_pressed_no_signal(saved_activity_counter_visible)
+		change_activity_counter_visibility(saved_activity_counter_visible)
+
+		is_loading_settings = false
+	else:
+		print("Keine Einstellungen geladen")
 
 #start von buddy 
 func _ready() -> void:
@@ -254,6 +310,8 @@ func _ready() -> void:
 
 	#Dauer des Aufwachens
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.value_changed.connect(change_waking_up_duration)
+
+	load_settings()
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 
