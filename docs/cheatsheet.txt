@@ -161,9 +161,10 @@ match = Vergleicht einen Wert mit mehreren möglichen Werten und führt den pass
 value_changed = Signal, das bei einer Änderung des numerischen Wertes ausgelöst wird
 get_value() = Liest einen gespeicherten Wert anhand eines Abschnitts und Schlüssels aus und verwendet bei Bedarf einen festgelegten Standardwert
 set_value_no_signal() = Verändert den numerischen Wert ohne das Signal value_changed auszulösen
-
-
-
+DirAccess = Godot-Klasse zur Verwaltung von Dateien und Ordnern
+remove_absolute() = Löscht eine Datei oder einen leeren Ordner anhand des vollständigen Dateipfads
+FileAccess = Godot-Klasse zum Lesen, Schreiben und Überprüfen von Dateien
+file_exists() = Überprüft, ob eine Datei existiert und gibt true oder false zurück
 
 
 

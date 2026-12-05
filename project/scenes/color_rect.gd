@@ -192,18 +192,50 @@ func change_waking_up_duration(selected_duration: float) -> void:
 func change_autostart(is_enabled: bool) -> void:
 	var autostart_folder: String = OS.get_environment("APPDATA") + "/Microsoft/Windows/Start Menu/Programs/Startup"	#APPDATA = Pfad zum benutzerspezifischen Anwendungsdatenordner von Windows
 									#OS=Godot-Klasse für den Zugriff auf Betriebssystemfunktionen;get_environment() = Liest den Wert einer Umgebungsvariable des Betriebssystems aus
-	
 	var autostart_file: String = autostart_folder + "/DesktopBuddy.lnk" #.lnk ist die Dateiendung für Windows-Verknüpfungen.
+	var launcher_path: String = OS.get_executable_path().get_base_dir().get_base_dir() + "/Launcher.exe"
+	print(launcher_path)
 	print(autostart_file)
 	
 	if is_enabled:
-		print("Autostart aktiviert")
+		if not FileAccess.file_exists(launcher_path):			#FileAccess= Überprüft, ob eine Datei existiert;file_exists() = Überprüft, ob eine Datei unter dem angegebenen Dateipfad existiert(Gibt true oder false zurück)
+			print("Launcher.exe wurde nicht gefunden")
+			return
+
+		var powershell_command: String = "$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut('" + autostart_file.replace("'", "''") + "'); "	#New-Object= Erstellt ein neues PowerShell-Objek;WScript.Shell= Ermöglicht den Zugriff auf bestimmte Windows-Funktionen;CreateShortcut()= Erstellt ein Verknüpfungsobjekt
+		powershell_command += "$shortcut.TargetPath = '" + launcher_path.replace("'", "''") + "'; "		#replace("'", "''") = Ersetzt einfache Anführungszeichen durch zwei einfache Anführungszeichen, damit PowerShell den Dateipfad korrekt verarbeitet
+		powershell_command += "$shortcut.Save()"
+
+		var execution_result: int = OS.execute("powershell.exe", ["-NoProfile", "-Command", powershell_command])	#OS.execute()=Führt ein externes Programm aus und wartet auf dessen Beendigung;-NoProfile= Startet PowerShell ohne persönliche Profileinstellungen
+
+		if execution_result == 0 and FileAccess.file_exists(autostart_file):
+			print("Autostart aktiviert")
+		else:
+			print("Autostart konnte nicht aktiviert werden")
 	else:
-		print("Autostart deaktiviert")
+		if FileAccess.file_exists(autostart_file):
+			var remove_result: Error = DirAccess.remove_absolute(autostart_file)	#DirAccess = Godot-Klasse zur Verwaltung von Dateien und Ordnern;remove_absolute() = Löscht eine Datei anhand ihres vollständigen Dateipfads
+
+			if remove_result == OK:
+				print("Autostart deaktiviert")
+			else:
+				print("Autostart konnte nicht deaktiviert werden")
+		else:
+			print("Autostart ist bereits deaktiviert")
+
+#Windows-Autostartstatus überprüfen
+func load_autostart() -> void:
+	var autostart_folder: String = OS.get_environment("APPDATA") + "/Microsoft/Windows/Start Menu/Programs/Startup"
+	var autostart_file: String = autostart_folder + "/DesktopBuddy.lnk"
+	var autostart_enabled: bool = FileAccess.file_exists(autostart_file)
+
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/AutostartCheckButton.set_pressed_no_signal(autostart_enabled)
 
 #Standardeinstellungen wiederherstellen
 func reset_settings(is_enabled: bool) -> void:
 	if is_enabled:
+		change_autostart(false)
+		load_autostart()
 		is_loading_settings = true
 
 		#Größe von Buddy
@@ -374,6 +406,7 @@ func _ready() -> void:
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ResetSettingsCheckButton.toggled.connect(reset_settings)
 
 	load_settings()
+	load_autostart()
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 
