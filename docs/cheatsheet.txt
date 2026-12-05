@@ -41,6 +41,7 @@ GDScript:
     - Ähnelt in der Schreibweise Python
     - Steuert Bewegungen, Funktionen und Reaktionen
 
+PyInstaller = Werkzeug zum Verpacken von Python-Programmen einschließlich der benötigten Bibliotheken und der Python-Laufzeitumgebung in eigenständig ausführbare Programme
 
 ## Godot Engine
 Node : Ein einzelner Baustein in Godot, der eine bestimmte Aufgabe erfüllt

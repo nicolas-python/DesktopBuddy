@@ -3,20 +3,24 @@ import sys                          #Ermöglicht den Zugriff auf die aktuelle Py
 from pathlib import Path            #ist ein Python-Modul zur Arbeit mit Dateipfaden
 
 #speicherort der aktuellen Python-Datei ermitteln
-project_folder = Path(__file__).parent              #path = dateipfade erstellen und bearbeiten
+if getattr(sys, "frozen", False):           #getattr() = Liest ein Attribut eines Objekts aus und verwendet einen Standardwert, falls dieses Attribut nicht existiert;sys.frozen = Wird von PyInstaller gesetzt, wenn das Programm als verpackte EXE ausgeführt wird
+    project_folder = Path(sys.executable).parent    #sys.executable = Enthält den Pfad zur ausgeführten EXE beziehungsweise zum Python-Interpreter
+else:
+    project_folder = Path(__file__).parent              #path = dateipfade erstellen und bearbeiten
 
 #Pfad zur Godot-Anwendung
 godot_application = project_folder / "build" / "DesktopBuddy.exe"   #erstellt den vollständigen Pfad zur exportierten Godot-Anwendung im build-Ordner
 #Pfad zur Aktivitätserkennung
-keyboard_application = project_folder / "activity.py"
+keyboard_application = project_folder / "dist" / "activity.exe"
 
 #starten
 godot_process = subprocess.Popen([str(godot_application)])  #startet das angegebene Programm
-keyboard_process = subprocess.Popen([sys.executable, str(keyboard_application)])  #startet die Aktivitätserkennung mit Python(Tastatureingabe)
+keyboard_process = subprocess.Popen([str(keyboard_application)])  #startet die Aktivitätserkennung als eigenständige EXE(Tastenerkennung)
 
 #Auf das Beenden von Buddy warten
 try:
     godot_process.wait()            #Wartet bis Buddy geschlossen wird
 finally:
-    keyboard_process.terminate()    #Beendet die Aktivitätserkennung
-
+    subprocess.run(["taskkill", "/PID", str(keyboard_process.pid), "/T", "/F"])    #Beendet die Aktivitätserkennung einschließlich ihrer untergeordneten Prozesse
+    #subprocess.run() = Führt einen Befehl aus und wartet auf dessen Beendigung;/PID = Gibt an, welcher Prozess anhand seiner Prozess-ID beendet werden soll;/T = Beendet auch die untergeordneten Prozesse
+    #taskkill = Windows-Befehl zum Beenden von Prozessen;keyboard_process.pid = Prozess-ID unserer gestarteten Aktivitätserkennung;/F = Erzwingt das Beenden der Prozesse
