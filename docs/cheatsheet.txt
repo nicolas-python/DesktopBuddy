@@ -72,6 +72,10 @@ HBoxContainer : Ein Node zur automatischen horizontalen Anordnung untergeordnete
 ### Godot-Befehle
 var = Deklariert eine Variable, deren Wert verändert werden kann
 const = Deklariert eine Konstante, deren Wert nicht neu zugewiesen werden kann
+ConfigFile = Godot-Klasse zum Speichern und Laden von Konfigurationsdaten
+user:// = Speicherpfad für benutzerspezifische Anwendungsdaten
+set_value() = Speichert einen Wert unter einem festgelegten Abschnitt und Schlüssel innerhalb eines Konfigurationsobjekts
+save() = Speichert die Konfigurationsdaten unter einem angegebenen Dateipfad
 
 randomize() = Zufallszahlen bei jedem Programmstart eine andere Zufallsfolge
 randf_range() = Erzeugt eine zufällige Kommazahl innerhalb eines festgelegten Bereichs
@@ -174,6 +178,10 @@ var happy_from_input: bool = false # Glücklicher Zustand durch Tastatureingaben
 var waking_up_timer: float = 0.0 #vergangene Zeit seit Beginn des Aufwachens
 var waking_up_duration: float = 5.0 #Dauer des Aufwachens in Sekunden
 
+#Dauerhafte Speicherung der Einstellungen
+var settings_file: ConfigFile = ConfigFile.new()
+const settings_file_path: String = "user://settings.cfg" #Speicherpfad der Konfigurationsdatei
+
 #ändert den aktuellen Zustand von Buddy   zusand ändern = parameter übergeben
 func change_state(new_state: BuddyState) -> void:
 	current_state = new_state
@@ -273,10 +281,12 @@ func change_buddy_size(selected_size: float) -> void:
 	get_window().size = Vector2i(window_size, window_size) #Verändert die Fenstergröße
 	scale = original_scale * size_multiplier #Verändert die Größe von Buddy
 	position = Vector2(window_size / 2.0, window_size / 2.0) #position buddy
+	save_settings()
 
 #Vordergrundmodus von Buddy verändern
 func change_always_on_top(is_enabled: bool) -> void:
 	get_window().always_on_top = is_enabled
+	save_settings()
 
 #Aktivitätszählers sichbarkeit verändern
 func change_activity_counter_visibility(is_enabled: bool) -> void:
@@ -285,28 +295,51 @@ func change_activity_counter_visibility(is_enabled: bool) -> void:
 	else:
 		$ActivityLabel.hide()
 
+	save_settings()
+
 #Benötigte Eingaben bis zum glücklichen Zustand verändern
 func change_required_inputs(selected_inputs: float) -> void:
 	required_inputs = int(selected_inputs)
+	save_settings()
 
 #Dauer des glücklichen Zustands verändern
 func change_happy_duration(selected_duration: float) -> void:
 	happy_duration = selected_duration
+	save_settings()
 
 #Inaktivitätsdauer bis zum müden Zustand verändern
 func change_tired_duration(selected_duration: float) -> void:
 	var tired_duration: int = int(selected_duration * 60) #umrechnen Minuten in Sekunden
 	settings_sender.put_packet(("tired_duration:" + str(tired_duration)).to_utf8_buffer()) #connect_to_host() = Legt die Zieladresse und den Zielport fest;put_packet()	Sendet ein UDP-Datenpaket
+	save_settings()
 
 #Inaktivitätsdauer bis zum Schlafzustand verändern
 func change_sleep_duration(selected_duration: float) -> void:
 	var sleep_duration: int = int(selected_duration * 60)
 	settings_sender.put_packet(("sleep_duration:" + str(sleep_duration)).to_utf8_buffer())
+	save_settings()
 
 #Dauer des Aufwachens verändern
 func change_waking_up_duration(selected_duration: float) -> void:
 	waking_up_duration = selected_duration
+	save_settings()
 
+#Benutzerdefinierte Einstellungen speichern
+func save_settings() -> void:
+	settings_file.set_value("settings", "required_inputs", required_inputs) #set_value() braucht 3 parameter = "settings"=Abschnitt innerhalb der Konfigurationsdatei;"required_inputs"= Name der zu speichernden Einstellung;required_inputs	Aktueller Wert unserer Variable
+	settings_file.set_value("settings", "buddy_size", $SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value)
+	settings_file.set_value("settings", "happy_duration", happy_duration)
+	settings_file.set_value("settings", "tired_duration", $SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.value)
+	settings_file.set_value("settings", "sleep_duration", $SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.value)
+	settings_file.set_value("settings", "waking_up_duration", waking_up_duration)
+	settings_file.set_value("settings", "always_on_top", get_window().always_on_top)
+	settings_file.set_value("settings", "activity_counter_visible", $ActivityLabel.visible)
+
+	var save_result: Error = settings_file.save(settings_file_path)
+	if save_result == OK:
+		print("Einstellungen erfolgreich gespeichert")
+	else:
+		print("Einstellungen konnten nicht gespeichert werden")
 
 #start von buddy
 func _ready() -> void:
