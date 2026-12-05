@@ -76,6 +76,9 @@ ConfigFile = Godot-Klasse zum Speichern und Laden von Konfigurationsdaten
 user:// = Speicherpfad für benutzerspezifische Anwendungsdaten
 set_value() = Speichert einen Wert unter einem festgelegten Abschnitt und Schlüssel innerhalb eines Konfigurationsobjekts
 save() = Speichert die Konfigurationsdaten unter einem angegebenen Dateipfad
+OS = Godot-Klasse zum Zugriff auf Betriebssystemfunktionen
+get_environment() = Liest den Wert einer Umgebungsvariable des Betriebssystems aus
+APPDATA = Umgebungsvariable zum benutzerspezifischen AppData-Roaming-Ordner unter Windows
 
 randomize() = Zufallszahlen bei jedem Programmstart eine andere Zufallsfolge
 randf_range() = Erzeugt eine zufällige Kommazahl innerhalb eines festgelegten Bereichs

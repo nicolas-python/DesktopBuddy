@@ -177,3 +177,8 @@ text = "Aktivitätszähler anzeigen"
 [node name="ResetSettingsCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=327183193]
 layout_mode = 2
 text = "Standardeinstellungen wiederherstellen"
+
+[node name="AutostartCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1186648543]
+layout_mode = 2
+text = "Mit Windows starten
+(Autostart)"

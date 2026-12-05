@@ -188,6 +188,19 @@ func change_waking_up_duration(selected_duration: float) -> void:
 	waking_up_duration = selected_duration 
 	save_settings()
 
+#Windows-Autostart verändern
+func change_autostart(is_enabled: bool) -> void:
+	var autostart_folder: String = OS.get_environment("APPDATA") + "/Microsoft/Windows/Start Menu/Programs/Startup"	#APPDATA = Pfad zum benutzerspezifischen Anwendungsdatenordner von Windows
+									#OS=Godot-Klasse für den Zugriff auf Betriebssystemfunktionen;get_environment() = Liest den Wert einer Umgebungsvariable des Betriebssystems aus
+	
+	var autostart_file: String = autostart_folder + "/DesktopBuddy.lnk" #.lnk ist die Dateiendung für Windows-Verknüpfungen.
+	print(autostart_file)
+	
+	if is_enabled:
+		print("Autostart aktiviert")
+	else:
+		print("Autostart deaktiviert")
+
 #Standardeinstellungen wiederherstellen
 func reset_settings(is_enabled: bool) -> void:
 	if is_enabled:
@@ -353,6 +366,9 @@ func _ready() -> void:
 
 	#Dauer des Aufwachens
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.value_changed.connect(change_waking_up_duration)
+
+	#Windows-Autostart
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/AutostartCheckButton.toggled.connect(change_autostart)
 
 	#Standardeinstellungen wiederherstellen
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ResetSettingsCheckButton.toggled.connect(reset_settings)
