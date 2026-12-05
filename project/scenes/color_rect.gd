@@ -188,6 +188,49 @@ func change_waking_up_duration(selected_duration: float) -> void:
 	waking_up_duration = selected_duration 
 	save_settings()
 
+#Standardeinstellungen wiederherstellen
+func reset_settings(is_enabled: bool) -> void:
+	if is_enabled:
+		is_loading_settings = true
+
+		#Größe von Buddy
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.set_value_no_signal(100.0)
+		change_buddy_size(100.0)
+
+		#Eingaben bis zum glücklichen Zustand
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/RequiredInputsContainer/RequiredInputsSpinBox.set_value_no_signal(100)
+		change_required_inputs(100)
+
+		#Dauer des glücklichen Zustands
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyDurationContainer/HappyDurationSpinBox.set_value_no_signal(2.0)
+		change_happy_duration(2.0)
+
+		#Inaktivitätsdauer bis müden Zustand
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredDurationContainer/TiredDurationSpinBox.set_value_no_signal(15.0)
+		change_tired_duration(15.0)
+
+		#Inaktivitätsdauer bis Schlafzustand
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepDurationContainer/SleepDurationSpinBox.set_value_no_signal(30.0)
+		change_sleep_duration(30.0)
+
+		#Dauer des Aufwachens
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.set_value_no_signal(5.0)
+		change_waking_up_duration(5.0)
+
+		#Vordergrund
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/AlwaysOnTopCheckButton.set_pressed_no_signal(true)
+		change_always_on_top(true)
+
+		#Sichtbarkeit des Aktivitätszählers
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterCheckButton.set_pressed_no_signal(true)
+		change_activity_counter_visibility(true)
+
+		is_loading_settings = false
+		save_settings()
+
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ResetSettingsCheckButton.set_pressed_no_signal(false)
+		print("Standardeinstellungen wiederhergestellt")
+
 #Benutzerdefinierte Einstellungen speichern
 func save_settings() -> void:
 	if is_loading_settings:
@@ -310,6 +353,9 @@ func _ready() -> void:
 
 	#Dauer des Aufwachens
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpDurationContainer/WakingUpDurationSpinBox.value_changed.connect(change_waking_up_duration)
+
+	#Standardeinstellungen wiederherstellen
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ResetSettingsCheckButton.toggled.connect(reset_settings)
 
 	load_settings()
 
