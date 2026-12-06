@@ -547,3 +547,229 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 			change_state(BuddyState.IDLE)
 			blink_timer = 0.0
 			update_buddy()
+
+
+-------------------------------------------------
+## Fehleranalyse – Antivirus-Erkennung und fehlgeschlagener Launcher-Start
+------------------------------------------------
+## Problembeschreibung
+
+Nach der Implementierung der Windows-Autostart-Funktion erkennt Avira die Launcher.exe als mögliche Bedrohung und verschiebt diese in die Quarantäne
+Erkennung: `Drop.Win64.Startup.10410`
+
+Ziel:
+Ursache der Antivirus-Erkennung untersuchen, die Ursache des fehlgeschlagenen Programmstarts ermitteln und einen zuverlässigen Programmstart ermöglichen
+ohne den Virenschutz zu deaktivieren
+
+## 1. Überprüfung der Dateien
+Überprüfung der SHA256-Prüfsummen der ursprünglichen Launcher.exe und der kopierten Launcher.exe im Release-Ordner
+
+PowerShell:
+Get-FileHash .\Launcher.exe
+Get-FileHash .\Deskopbuddy_Release\Launcher.exe
+
+
+Get-FileHash = Berechnet einen eindeutigen Prüfwert anhand des Dateiinhalts
+
+**Ergebnis:**
+Beide Dateien besitzen dieselbe SHA256-Prüfsumme. Eine Veränderung des Dateiinhalts beim Kopieren kann ausgeschlossen werden
+
+
+## 2. Überprüfung des Systems
+Windows neu gestartet
+Vollständigen Virenscan mit Avira durchgeführt
+Autostart-Ordner über `shell:startup` überprüft
+Programmstart über PyCharm überprüft
+
+**Ergebnis:**
+Keine weiteren Bedrohungen gefunden. Autostart-Ordner leer. Programmstart über PyCharm funktioniert
+
+## 3. Überprüfung des Quellcodes
+
+**desktopbuddy.py:**
+
+Ermittlung der Dateipfade
+Starten der Godot-Anwendung
+Starten der Aktivitätserkennung
+Beenden der Aktivitätserkennung beim Schließen von Buddy
+
+**activity.py:**
+Globale Tastatur- und Mauserkennung
+Ermittlung der letzten Benutzeraktivität
+Lokale UDP-Kommunikation über 127.0.0.1
+Keine dauerhafte Speicherung konkreter Tastatureingaben
+Keine Übertragung konkreter Tastatureingaben über das Internet
+
+**GDScript:**
+Erstellung einer Autostart-Verknüpfung über PowerShell
+Entfernung der Autostart-Verknüpfung
+Überprüfung des Autostartstatus beim Programmstart
+`set_pressed_no_signal()` verhindert das automatische Auslösen der Autostart-Funktion beim Laden des Status
+
+**Ergebnis:**
+Kein konkreter Programmierfehler gefunden, der nachweislich für die Antivirus-Erkennung verantwortlich ist
+
+
+## 4. Überprüfung des UAC-Schildes
+Auf dem Symbol der Launcher.exe befindet sich ein gelb-blaues Schild
+UAC = User Account Control (Windows-Benutzerkontensteuerung)
+
+Überprüfung:
+Rechtsklick auf Launcher.exe -> Eigenschaften -> Kompatibilität -> Programm als Administrator ausführen
+Zusätzlich wurden die Kompatibilitätseinstellungen für alle Benutzer überprüft
+
+**Ergebnis:**
+Beide Einstellungen sind deaktiviert
+
+## 5. Überprüfung der PyInstaller-Konfiguration
+Die Datei `Launcher.spec` enthält die Konfiguration, mit der PyInstaller die Launcher.exe erstellt
+Überprüft wurde, ob die EXE ausdrücklich Administratorrechte anfordert
+`uac_admin=True` = Anforderung von Administratorrechten
+
+**Ergebnis:**
+Keine ausdrückliche Anforderung von Administratorrechten vorhanden
+
+
+## 6. Überprüfung des EXE-Manifests
+Manifest = In einer Anwendung hinterlegte Konfiguration, die unter anderem Informationen über benötigte Benutzerrechte enthält
+Mögliche Berechtigungsstufen:
+- `asInvoker` = Verwendet die Berechtigungen des aufrufenden Prozesses
+- `highestAvailable` = Verwendet die höchstmöglichen verfügbaren Berechtigungen
+- `requireAdministrator` = Benötigt Administratorrechte
+
+PowerShell öffnen und in den Projektordner wechseln:
+cd C:\Users\User\PycharmProjects\DesktopBuddy
+
+Existenz der Datei überprüfen:
+Get-Item .\Launcher.exe
+
+EXE-Inhalt auslesen:
+$launcher_content = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes((Resolve-Path .\Launcher.exe).Path))
+
+`Resolve-Path` = Ermittelt den vollständigen Dateipfad
+`ReadAllBytes()` = Liest den vollständigen Dateiinhalt als Bytes
+`ASCII.GetString()` = Wandelt die Bytes in eine Zeichenkette um
+
+Nach der Berechtigungsstufe suchen:
+[regex]::Matches($launcher_content, 'requestedExecutionLevel[^>]*>') | ForEach-Object { $_.Value }
+
+`[regex]::Matches()` = Sucht nach einem bestimmten Textmuster
+`ForEach-Object` = Durchläuft alle gefundenen Ergebnisse
+`$_.Value` = Gibt den Inhalt des aktuellen Suchergebnisses aus
+
+Ausgabe:
+xml
+requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+
+
+**Ergebnis:**
+Der gefundene Manifest-Eintrag fordert keine zusätzlichen Administratorrechte an. Die Textsuche ersetzt jedoch keine vollständige Manifestanalyse
+
+## 7. Überprüfung der digitalen Signatur
+Digitale Signatur = Ermöglicht die Überprüfung der Identität des Herausgebers und der Integrität einer signierten Datei
+PowerShell:
+Get-AuthenticodeSignature .\Launcher.exe | Format-List Status, StatusMessage
+
+`Get-AuthenticodeSignature` = Überprüft die digitale Signatur einer Datei
+`Format-List` = Gibt die ausgewählten Eigenschaften als Liste aus
+`Status` = Status der digitalen Signatur
+`StatusMessage` = Beschreibung des aktuellen Status
+
+Ausgabe:
+Status : NotSigned
+
+**Ergebnis:**
+Die Launcher.exe besitzt keine digitale Signatur.
+Dies ist bei selbst erstellten Entwicklungsprogrammen nicht ungewöhnlich und kein automatischer Nachweis für Schadsoftware
+
+
+## 8. Überprüfung der Windows-Ereignisanzeige
+Windows-Taste + R drücken und `eventvwr.msc` eingeben
+Windows-Protokolle -> Anwendung -> Aktuelles Protokoll filtern
+Ereignisebenen:
+Kritisch
+Fehler
+Warnung
+
+Anschließend über Strg + F nach Launcher.exe suchen
+
+**Ergebnis:**
+Bei der Suche wurde kein entsprechender Eintrag gefunden
+Ein durch Windows protokollierter Anwendungsabsturz konnte dadurch nicht festgestellt werden
+Die genaue Ursache der Antivirus-Erkennung bleibt weiterhin ungeklärt
+
+
+## 9. Überprüfung der Avira-Protokolldateien
+Windows-Taste + R drücken und `%ProgramData%\Avira` eingeben
+Überprüfung der vorhandenen Protokolldateien
+
+**Ergebnis:**
+Keine Protokolldateien zum Zeitpunkt der ursprünglichen Antivirus-Erkennung gefunden
+Eine genauere Bestimmung der Erkennungsursache anhand der untersuchten Protokolldateien war nicht möglich
+
+
+## 10. Vergleich des Programmstarts
+Programmstart aus dem ursprünglichen Projektordner und dem Release-Ordner verglichen
+
+**Ergebnis:**
+DesktopBuddy/Launcher.exe = Programmstart funktioniert
+DesktopBuddy/Deskopbuddy_Release/Launcher.exe = Programmstart funktioniert nicht
+
+Die Launcher-Dateien besaßen bei der vorherigen Überprüfung dieselbe SHA256-Prüfsumme
+Die unterschiedliche Ausführung deutet darauf hin, dass neben dem Launcher selbst auch die Begleitdateien oder der Ausführungskontext berücksichtigt werden müssen
+Die genaue Ursache ist weiterhin nicht bestätigt
+
+
+## 11. Überprüfung der Release-Ordnerstruktur
+
+PowerShell:
+tree .\Deskopbuddy_Release /F
+
+`tree` = Zeigt die Ordnerstruktur an
+`/F` = Zeigt zusätzlich die enthaltenen Dateien an
+
+**Ergebnis:**
+Die benötigten Dateien Build/DesktopBuddy.exe und dist/activity.exe fehlen im Release-Ordner
+Der Launcher kann die benötigten Anwendungen deshalb nicht starten
+Ein konkretes Problem mit der Release-Ordnerstruktur wurde festgestellt. Die Ursache der fehlenden Dateien ist noch ungeklärt
+
+
+
+## 12. Wiederherstellung der vollständigen Release-Ordnerstruktur
+Alle benötigten Programmdateien wurden erneut aus dem ursprünglichen Projektordner in den Release-Ordner kopiert
+
+**Ergebnis:**
+Der Launcher funktioniert wieder sowohl im ursprünglichen Projektordner als auch im Release-Ordner
+Es wurden keine Änderungen am Quellcode vorgenommen
+Die fehlenden EXE-Dateien waren ein konkreter Grund für den fehlgeschlagenen Programmstart
+Warum die Dateien ursprünglich fehlten und weshalb Avira den Launcher als Bedrohung erkannt hat, konnte noch nicht eindeutig festgestellt werden
+
+
+## 13. Abschließende Fehlerbewertung
+
+### Bestätigte Fehlerursache
+Die benötigten Dateien Build/DesktopBuddy.exe und
+dist/activity.exe fehlten im Release-Ordner.
+Dadurch konnte der Launcher die benötigten Anwendungen
+nicht starten.
+
+### Fehlerbehebung
+Wiederherstellung der vollständigen Release-Ordnerstruktur
+durch erneutes Kopieren der benötigten Programmdateien.
+Keine Änderungen am Quellcode erforderlich.
+
+### Ungeklärte Punkte
+Ursache der ursprünglichen Antivirus-Erkennung
+Ursache der fehlenden EXE-Dateien
+Möglicher Zusammenhang zwischen beiden Problemen
+
+### Aktueller Status
+Programmstart im Projektordner funktioniert
+Programmstart im Release-Ordner funktioniert
+Windows-Autostart funktioniert
+Antivirus-Erkennung bisher nicht erneut aufgetreten
+
+### Abschluss
+Der fehlgeschlagene Programmstart wurde erfolgreich behoben
+Die ursprüngliche Antivirus-Erkennung konnte nicht
+erneut reproduziert werden
