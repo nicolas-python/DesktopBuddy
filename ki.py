@@ -7,22 +7,43 @@ headers = {
     "Content-Type": "application/json"
 }
 
-request_data = {
-    "model": "kilo-auto/free",
-    "messages": [
-        {
-            "role": "user",
-            "content": "Hallo, kannst du mich verstehen?"
-        }
-    ]
-}
+while True:
+    #Benutzereingabe
+    user_message = input("Du: ")
 
-response = requests.post(
-    api_url,
-    headers=headers,
-    json=request_data,
-    timeout=30
-)
+    if user_message.lower() == "exit":
+        break
 
-print(response.status_code)
-print(response.json())
+    request_data = {
+        "model": "kilo-auto/free",
+        "messages": [
+            {
+                "role": "user",
+                "content": user_message  #Übergibt die Benutzereingabe als Nachricht an die KI
+            }
+        ]
+    }
+
+    #HTTP-Anfrage senden
+    response = requests.post(
+        api_url,
+        headers=headers,
+        json=request_data,
+        timeout=30
+    )
+
+    request_data = {
+        "model": "kilo-auto/free",
+        "messages": [
+            {
+                "role": "user",
+                "content": "Hallo, kannst du mich verstehen?"
+            }
+        ]
+    }
+
+    #KI-Antwort auslesen
+    response_data = response.json()     #response = Enthält die empfangene HTTP-Antwort,.json() = Wandelt den JSON-Inhalt der HTTP-Antwort in eine Python-Datenstruktur um
+    answer = response_data["choices"][0]["message"]["content"]   #choices = Liste der generierten Antworten; message = Vollständige Nachricht der KI; content = Eigentlicher Antworttext der KI
+
+    print("Buddy:", answer)
