@@ -10,3 +10,6 @@
 
 #Python-Cache
 __pycache__/
+
+#API
+.env

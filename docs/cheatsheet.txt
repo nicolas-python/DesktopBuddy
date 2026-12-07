@@ -42,6 +42,45 @@ GDScript:
     - Steuert Bewegungen, Funktionen und Reaktionen
 
 
+KI Anbindung
+Anforderungen:  Vorschläge:    OpenAI      Google Gemini       Groq       OpenRouter      Chatgbt
+Kostenlose API-Nutzung          Nein	        Ja	            Ja	          Ja	        Nein
+Keine automatische
+kostenpflichtige Nutzung        -	            Ja	            Ja	          Ja
+Schnelle Antwortzeiten          -	         Schnell	   Sehr schnell  Modellabhängig
+Kostenlose Anfragen pro Tag     -         Modellabhängig     ca1.000	      50
+
+
+RPM = Requests per Minute (Anfragen pro Minute)
+RPD = Requests per Day (Anfragen pro Tag)
+TPM = Tokens per Minute (Tokens pro Minute)
+TPD = Tokens per Day (Tokens pro Tag)
+
+Quellen zur KI-Anbindung
+OpenAI
+- API-Dokumentation: https://platform.openai.com/docs
+- Kosten: https://platform.openai.com/pricing/
+
+Google Gemini (Laut Bedingungen nicht vorgesehen nicht fur DesktopBuddy vorgesehen)
+- API-Dokumentation: https://ai.google.dev/gemini-api/docs
+- Kosten: https://ai.google.dev/gemini-api/docs/pricing
+- Nutzungslimits: https://ai.google.dev/gemini-api/docs/rate-limits
+
+Groq (Anmeldung fehlgeschlagen)
+- API-Dokumentation: https://console.groq.com/docs/quickstart
+- Nutzungslimits: https://console.groq.com/docs/rate-limits
+- Verfügbare Modelle: https://console.groq.com/docs/models
+- API-Schlüssel: https://console.groq.com/keys
+
+OpenRouter
+- API-Dokumentation: https://openrouter.ai/docs
+- Kosten: https://openrouter.ai/pricing
+- Kostenlose Modelle: https://openrouter.ai/collections/free-models/
+
+ChatGPT
+- API-Abrechnung: https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform
+
+
 ## Windows PowerShell
 cd = In einen angegebenen Ordner wechseln
 cd .. = Einen Ordner zurückgehen
