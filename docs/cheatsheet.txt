@@ -43,12 +43,12 @@ GDScript:
 
 
 KI Anbindung
-Anforderungen:  Vorschläge:    OpenAI      Google Gemini       Groq       OpenRouter      Chatgbt
-Kostenlose API-Nutzung          Nein	        Ja	            Ja	          Ja	        Nein
+Anforderungen:  Vorschläge:    OpenAI      Google Gemini       Groq       OpenRouter      Chatgbt       KI Anbindung
+Kostenlose API-Nutzung          Nein	        Ja	            Ja	          Ja	        Nein            Ja
 Keine automatische
-kostenpflichtige Nutzung        -	            Ja	            Ja	          Ja
-Schnelle Antwortzeiten          -	         Schnell	   Sehr schnell  Modellabhängig
-Kostenlose Anfragen pro Tag     -         Modellabhängig     ca1.000	      50
+kostenpflichtige Nutzung        -	            Ja	            Ja	          Ja                     Ja, bei anonymer Nutzung kostenloser Modelle
+Schnelle Antwortzeiten          -	         Schnell	   Sehr schnell  Modellabhängig                Modellabhängig
+Kostenlose Anfragen pro Tag     -         Modellabhängig     ca1.000	      50                     ca4.800/tag 200/stunde
 
 
 RPM = Requests per Minute (Anfragen pro Minute)
@@ -57,6 +57,14 @@ TPM = Tokens per Minute (Tokens pro Minute)
 TPD = Tokens per Day (Tokens pro Tag)
 
 Quellen zur KI-Anbindung
+
+Kilo Gateway (API-Kommunikation erfolgreich getestet – HTTP 200, keine Kosten)
+- API-Dokumentation: https://kilo.ai/docs/gateway/
+- Authentifizierung: https://kilo.ai/docs/gateway/authentication
+- Kosten und Nutzungslimits: https://kilo.ai/docs/gateway/usage-and-billing
+- Verfügbare Modelle: https://kilo.ai/docs/gateway/models-and-providers
+- API-Endpunkt: https://api.kilo.ai/api/gateway/chat/completions
+
 OpenAI
 - API-Dokumentation: https://platform.openai.com/docs
 - Kosten: https://platform.openai.com/pricing/
@@ -72,14 +80,13 @@ Groq (Anmeldung fehlgeschlagen)
 - Verfügbare Modelle: https://console.groq.com/docs/models
 - API-Schlüssel: https://console.groq.com/keys
 
-OpenRouter
+OpenRouter(HTTP-Fehler 404 – sämtliche KI-Modelle durch Guardrail-Einschränkungen blockiert, Ursache ungeklärt)
 - API-Dokumentation: https://openrouter.ai/docs
 - Kosten: https://openrouter.ai/pricing
 - Kostenlose Modelle: https://openrouter.ai/collections/free-models/
 
 ChatGPT
 - API-Abrechnung: https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform
-
 
 ## Windows PowerShell
 cd = In einen angegebenen Ordner wechseln
