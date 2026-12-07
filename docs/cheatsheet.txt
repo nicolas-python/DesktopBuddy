@@ -171,6 +171,8 @@ VBoxContainer : Ein Node zur automatischen vertikalen Anordnung untergeordneter 
 HBoxContainer : Ein Node zur automatischen horizontalen Anordnung untergeordneter Control-Nodes
     -Separation bestimmt den Abstand zwischen den einzelnen Einstellungen
 NinePatchRect = Ein UI-Element, mit dem sich Texturen skalieren lassen, ohne dass die festgelegten Randbereiche verzerrt werden. Dadurch kan man beispielsweise eine Sprechblase vergrößern, während ihre Ecken und Kanten ihre ursprüngliche Form behalten(Sprechblase)
+LineEdit = Godot-Node zur Eingabe und Bearbeitung von einzeiligem Text, beispielsweise für Suchfelder, Benutzernamen oder Chatnachrichten
+
 
 ### Godot-Befehle
 var = Deklariert eine Variable, deren Wert verändert werden kann

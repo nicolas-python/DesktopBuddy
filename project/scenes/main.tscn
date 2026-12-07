@@ -4,6 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://bhqc0t8mkj284" path="res://assets/textures/paperclip_buddy.png" id="2_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://hwk8n180ew4x" path="res://assets/textures/Sprechblase.png" id="3_sugp2"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
+bg_color = Color(0.8352941, 0.8352941, 0.8352941, 1)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0.8352941, 0.8352941, 0.8352941, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1lj4"]
+bg_color = Color(0.8352941, 0.8352941, 0.8352941, 1)
+
 [node name="Node2D" type="Node2D" unique_id=431213520]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1953561600]
@@ -189,12 +204,13 @@ transparent_bg = true
 oversampling_override = 1.0
 position = Vector2i(100, -200)
 size = Vector2i(400, 400)
-visible = false
 borderless = true
 always_on_top = true
 transparent = true
+max_size = Vector2i(0, 0)
 
 [node name="Sprechblase" type="NinePatchRect" parent="ChatWindow" unique_id=1908403034]
+modulate = Color(0.8352941, 0.8352941, 0.8352941, 1)
 anchors_preset = -1
 anchor_left = -0.79700005
 anchor_top = -0.75200003
@@ -202,7 +218,54 @@ anchor_right = -0.79700005
 anchor_bottom = -0.75200003
 offset_left = 318.80002
 offset_top = 300.80002
-offset_right = 717.80005
-offset_bottom = 552.80005
+offset_right = 718.80005
+offset_bottom = 550.80005
 mouse_filter = 0
 texture = ExtResource("3_sugp2")
+
+[node name="MarginContainer" type="MarginContainer" parent="ChatWindow/Sprechblase" unique_id=1643270622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 45
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ChatWindow/Sprechblase/MarginContainer" unique_id=1234516112]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChatMessag" type="RichTextLabel" parent="ChatWindow/Sprechblase/MarginContainer/VBoxContainer" unique_id=1511285271]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0.2, 0.6, 1)
+theme_override_colors/table_odd_row_bg = Color(0, 0.2, 0.6, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_13qdw")
+bbcode_enabled = true
+text = "	Hallo, ich bin Clippy!"
+fit_content = true
+scroll_following = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ChatWindow/Sprechblase/MarginContainer/VBoxContainer" unique_id=1889513189]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LineEdit" type="LineEdit" parent="ChatWindow/Sprechblase/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1174558302]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.2, 0.6, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0.2, 0.6, 1)
+theme_override_colors/caret_color = Color(0, 0.2, 0.6, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_xrivr")
+placeholder_text = "Was willst du Clippy Fragen ?"
+
+[node name="SendButton" type="Button" parent="ChatWindow/Sprechblase/MarginContainer/VBoxContainer/HBoxContainer" unique_id=998981038]
+custom_minimum_size = Vector2(40, 35)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2901961, 0.4627451, 0.65882355, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_b1lj4")
+text = "➤"
