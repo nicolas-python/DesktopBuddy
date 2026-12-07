@@ -121,6 +121,18 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 				$PopupMenu.position = DisplayServer.mouse_get_position() #Menü an der aktuellen Mausposition platzieren
 				$PopupMenu.popup() #Öffnet das Rechtsklick-Menü
 
+		elif input_event.button_index == MOUSE_BUTTON_MIDDLE and input_event.pressed:
+			if get_rect().has_point(to_local(input_event.position)):
+				if $"../ChatWindow".visible:		#../=eine Ebene im Szenenbaum nach oben gehen
+					$"../ChatWindow".hide()
+				else:
+					update_chat_position()
+					$"../ChatWindow".show()
+
+#Position der Sprechblase aktualisieren
+func update_chat_position() -> void:
+	$"../ChatWindow".position = get_window().position + Vector2i(100, -200)
+
 #Auswahl im Rechtsklick-Menü
 func handle_menu_selection(menu_item_id: int) -> void:
 	match menu_item_id:
@@ -409,6 +421,9 @@ func _ready() -> void:
 	load_autostart()
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
+	#Sprechblase an Buddy binden
+	if $"../ChatWindow".visible:
+		update_chat_position()
 
 	#Nachrichten von Python empfangen
 	while activity_receiver.get_available_packet_count() > 0:

@@ -170,7 +170,7 @@ MarginContainer : Ein Node zur automatischen Anordnung untergeordneter Control-N
 VBoxContainer : Ein Node zur automatischen vertikalen Anordnung untergeordneter Control-Nodes
 HBoxContainer : Ein Node zur automatischen horizontalen Anordnung untergeordneter Control-Nodes
     -Separation bestimmt den Abstand zwischen den einzelnen Einstellungen
-
+NinePatchRect = Ein UI-Element, mit dem sich Texturen skalieren lassen, ohne dass die festgelegten Randbereiche verzerrt werden. Dadurch kan man beispielsweise eine Sprechblase vergrößern, während ihre Ecken und Kanten ihre ursprüngliche Form behalten(Sprechblase)
 
 ### Godot-Befehle
 var = Deklariert eine Variable, deren Wert verändert werden kann
