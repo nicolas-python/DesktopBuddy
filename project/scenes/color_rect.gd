@@ -31,6 +31,7 @@ var settings_port: int = 5001
 var chat_connection: StreamPeerTCP = StreamPeerTCP.new() #StreamPeerTCP = Godot-Klasse zum Senden und Empfangen von TCP-Daten
 var chat_port: int = 5002
 var reconnect_timer: float = 0.0 #Vergangene Zeit bis zum nächsten Verbindungsversuch
+var received_response_bytes: PackedByteArray = PackedByteArray() #Speichert empfangene Bytes bis zur vollständigen Antwort
 
 #Benutzereingaben
 var input_count: int = 0 #Tasteneingabe
@@ -162,6 +163,32 @@ func send_chat_message() -> void:
 #Chat mit Enter-Taste senden
 func send_chat_message_with_enter(submitted_text: String) -> void:
 	send_chat_message()
+
+#Antwort von Python empfangen und anzeigen
+func receive_chat_message() -> void:
+	if chat_connection.get_status() != StreamPeerTCP.STATUS_CONNECTED:		#StreamPeerTCP = eine Godot-Klasse, die eine TCP-Verbindung herstellen und verwalten kann
+		return
+
+	var available_bytes: int = chat_connection.get_available_bytes()  #Anzahl der verfügbaren Bytes
+
+	if available_bytes > 0:
+		print("Antwort von Python empfangen")
+		var received_data: Array = chat_connection.get_data(available_bytes)  #Empfängt die verfügbaren Daten
+
+		if received_data[0] == OK:
+			received_response_bytes.append_array(received_data[1])  #Speichert die empfangenen Bytes
+
+			var message_end: int = received_response_bytes.find(10)  #Sucht nach dem abschließenden Zeilenumbruch
+
+			while message_end != -1:
+				var received_message: String = received_response_bytes.slice(0, message_end).get_string_from_utf8()  #umwandeln (Bytes in Text)
+				var answer = JSON.parse_string(received_message)  #umwandeln (JSON normalen Text)
+				print("Empfangene KI-Antwort: ", answer)
+				#antwort in sprechblase anzeigen/ersetzen
+				$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages".text = str(answer)
+
+				received_response_bytes = received_response_bytes.slice(message_end + 1)   #Löscht die bereits angezeigte Nachricht aus dem Zwischenspeicher, damit sie nicht doppelt angezeigt wird
+				message_end = received_response_bytes.find(10)  #Sucht nach weiteren vollständigen Nachrichten
 
 #Auswahl im Rechtsklick-Menü
 func handle_menu_selection(menu_item_id: int) -> void:
@@ -399,7 +426,7 @@ func _ready() -> void:
 	get_window().size = Vector2i(256, 256)      #Fenstergröße auf 20 × 20 Pixel
 	position = Vector2(128, 128)
 	$"../ChatWindow".hide() #Blendet das Chatfenster beim Programmstart aus
-
+	
 	#blinzeln
 	randomize()
 	next_blink_time = randf_range(3.0, 7.0)   #zufällige Zeit zwischen 3 und 7 Sekunden für unregelmäßiges Blinzeln
@@ -460,8 +487,8 @@ func _ready() -> void:
 	load_autostart()
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
-	#TCP-Verbindung aktualisieren
-	chat_connection.poll() #poll()=Fragt den aktuellen Zustand der TCP-Verbindung ab und aktualisiert ihn
+	chat_connection.poll() #TCP-Verbindung aktualisieren;poll()=Fragt den aktuellen Zustand der TCP-Verbindung ab und aktualisiert ihn
+	receive_chat_message() #überprüft, ob eine Antwort von Python angekommen ist
 
 	#TCP-Verbindung erneut herstellen
 	if chat_connection.get_status() == StreamPeerTCP.STATUS_NONE or chat_connection.get_status() == StreamPeerTCP.STATUS_ERROR:

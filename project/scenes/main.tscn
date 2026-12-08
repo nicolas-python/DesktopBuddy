@@ -239,14 +239,14 @@ theme_override_constants/margin_bottom = 60
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ChatMessag" type="RichTextLabel" parent="ChatWindow/Sprechblase/MarginContainer/VBoxContainer" unique_id=1511285271]
+[node name="ChatMessages" type="RichTextLabel" parent="ChatWindow/Sprechblase/MarginContainer/VBoxContainer" unique_id=1511285271]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 0.2, 0.6, 1)
 theme_override_colors/table_odd_row_bg = Color(0, 0.2, 0.6, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_13qdw")
 bbcode_enabled = true
-text = "	Hallo, ich bin Clippy!"
+text = "Hallo, ich bin Clippy!"
 fit_content = true
 scroll_following = true
 

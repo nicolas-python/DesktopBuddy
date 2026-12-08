@@ -1,6 +1,6 @@
 import requests                     #Ermöglicht das Senden und Empfangen von HTTP-Anfragen
 import socket                       #Ermöglicht die Kommunikation zwischen Programmen
-
+import json                         #Ermöglicht das Umwandeln von Daten in das JSON-Format
 
 api_url = "https://api.kilo.ai/api/gateway/chat/completions"
 
@@ -33,8 +33,12 @@ while True:
         "model": "kilo-auto/free",
         "messages": [
             {
+                "role": "system",
+                "content": "Du bist Buddy, ein freundlicher Desktop-Assistent. Antworte immer auf Deutsch"
+            },
+            {
                 "role": "user",
-                "content": user_message  #Übergibt die Benutzereingabe als Nachricht an die KI
+                "content": user_message         #Übergibt die Benutzereingabe als Nachricht an die KI
             }
         ]
     }
@@ -50,5 +54,6 @@ while True:
     #KI-Antwort auslesen
     response_data = response.json()     #response = Enthält die empfangene HTTP-Antwort,.json() = Wandelt den JSON-Inhalt der HTTP-Antwort in eine Python-Datenstruktur um
     answer = response_data["choices"][0]["message"]["content"]   #choices = Liste der generierten Antworten; message = Vollständige Nachricht der KI; content = Eigentlicher Antworttext der KI
-
+    connection.sendall((json.dumps(answer) + "\n").encode("utf-8"))
+    print("Antwort an Godot gesendet", flush=True)
     print("Buddy:", answer)
