@@ -1,4 +1,6 @@
 import requests                     #Ermöglicht das Senden und Empfangen von HTTP-Anfragen
+import socket                       #Ermöglicht die Kommunikation zwischen Programmen
+
 
 api_url = "https://api.kilo.ai/api/gateway/chat/completions"
 
@@ -7,12 +9,25 @@ headers = {
     "Content-Type": "application/json"
 }
 
-while True:
-    #Benutzereingabe
-    user_message = input("Du: ")
+#Verbindungsdaten
+host = "127.0.0.1"
+port = 5002
 
-    if user_message.lower() == "exit":
+#TCP-Server erstellen(TCP (Transmission Control Protocol) = Netzwerkprotokoll zur zuverlässigen und geordneten Übertragung von Daten zwischen Programmen)
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)    #AF_INET = IPv4; SOCK_STREAM = TCP-Protokoll;SOCK_STREAM	Verwendet das TCP-Protokol
+server.bind((host, port))
+server.listen(1)                    #Wartet auf eingehende Verbindungen mit einer Warteschlange von 1
+
+print("KI-Server wartet auf Godot ...")
+connection, address = server.accept()
+
+
+while True:
+    user_message = connection.recv(4096).decode("utf-8").strip()    #recv(4096)=Empfängt bis zu 4096 Bytes(Diese Größe wird häufig als Empfangspuffer verwendet);decode("utf-8")=Wandelt empfangene Bytes in Text um
+
+    if not user_message:
         break
+    print("Du:", user_message)
 
     request_data = {
         "model": "kilo-auto/free",
@@ -29,18 +44,8 @@ while True:
         api_url,
         headers=headers,
         json=request_data,
-        timeout=30
+        timeout=60
     )
-
-    request_data = {
-        "model": "kilo-auto/free",
-        "messages": [
-            {
-                "role": "user",
-                "content": "Hallo, kannst du mich verstehen?"
-            }
-        ]
-    }
 
     #KI-Antwort auslesen
     response_data = response.json()     #response = Enthält die empfangene HTTP-Antwort,.json() = Wandelt den JSON-Inhalt der HTTP-Antwort in eine Python-Datenstruktur um

@@ -202,7 +202,7 @@ text = "Mit Windows starten
 [node name="ChatWindow" type="Window" parent="." unique_id=1731637888]
 transparent_bg = true
 oversampling_override = 1.0
-position = Vector2i(100, -200)
+position = Vector2i(100, 0)
 size = Vector2i(400, 400)
 borderless = true
 always_on_top = true

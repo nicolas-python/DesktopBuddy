@@ -42,6 +42,31 @@ GDScript:
     - Steuert Bewegungen, Funktionen und Reaktionen
 
 
+## TCP-Kommunikation zwischen Godot und Python
+Unterschied zwischen UDP und TCP
+UDP (User Datagram Protocol)(activity.py)
+    - Verbindungslose Kommunikation zwischen Programmen
+    - Daten werden als einzelne Pakete verschickt
+    - Keine Garantie, dass Nachrichten ankommen oder in der richtigen Reihenfolge empfangen werden
+    - Wird in activity.py für die Aktivitätserkennung und Einstellungen verwendet
+TCP (Transmission Control Protocol)(ki.py)
+    - Verbindungsorientierte Kommunikation zwischen Programmen
+    - Vor der Datenübertragung wird eine Verbindung zwischen Client und Server hergestellt
+    - Gewährleistet eine zuverlässige und geordnete Datenübertragung oder meldet einen Verbindungsfehler
+    - Ermöglicht das Senden und Empfangen von Daten über dieselbe Verbindung
+    - Wird in ki.py für die Kommunikation zwischen Godot und der KI verwendet
+
+socket.SOCK_STREAM = Verwendet das TCP-Protokoll
+bind() = Bindet den Server an eine bestimmte IP-Adresse und einen Port
+listen() = Versetzt den Server in einen Zustand, in dem er Verbindungsanfragen entgegennehmen kann
+accept() = Wartet auf eine eingehende Verbindung und nimmt diese an
+recv(4096) = Empfängt bis zu 4096 Bytes über die bestehende Verbindung
+decode("utf-8") = Wandelt empfangene Bytes in Text um
+strip() = Entfernt Leerzeichen und Zeilenumbrüche am Anfang und Ende eines Textes
+
+
+
+
 KI Anbindung
 Anforderungen:  Vorschläge:    OpenAI      Google Gemini       Groq       OpenRouter      Chatgbt       KI Anbindung
 Kostenlose API-Nutzung          Nein	        Ja	            Ja	          Ja	        Nein            Ja
@@ -214,7 +239,18 @@ remove_absolute() = Löscht eine Datei oder einen leeren Ordner anhand des volls
 FileAccess = Godot-Klasse zum Lesen, Schreiben und Überprüfen von Dateien
 file_exists() = Überprüft, ob eine Datei existiert und gibt true oder false zurück
 
-
+Godot TCP(Transmission Control Protocol) = Netzwerkprotokoll zur zuverlässigen und geordneten Übertragung von Daten zwischen Programmen)
+StreamPeerTCP = Godot-Klasse zum Senden und Empfangen von TCP-Daten
+StreamPeerTCP.new() = Erstellt eine neue TCP-Kommunikationsschnittstelle
+connect_to_host() = Startet den Verbindungsaufbau zu einem Server
+poll() = Aktualisiert den aktuellen Zustand der TCP-Verbindung
+get_status() = Gibt den aktuellen Verbindungszustand zurück
+STATUS_CONNECTED = Verbindung wurde erfolgreich hergestellt
+STATUS_NONE = Es besteht keine Verbindung
+STATUS_ERROR = Ein Verbindungsfehler ist aufgetreten
+disconnect_from_host() = Trennt die bestehende TCP-Verbindung
+to_utf8_buffer() = Wandelt Text in UTF-8-Bytes um
+put_data() = Sendet Bytes über die bestehende TCP-Verbindung
 
 project_folder = Path(__file__).parent
     - Path(...)	Macht aus einem Pfad ein Path-Objekt

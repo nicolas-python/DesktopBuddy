@@ -27,6 +27,11 @@ var activity_port: int = 5000								#PacketPeerUDP.new() = Erstellt einen neuen
 var settings_sender: PacketPeerUDP = PacketPeerUDP.new() #Erstellt eine UDP-Schnittstelle(User Datagram Protocol) zum Senden der Einstellungen
 var settings_port: int = 5001
 
+#Kommunikation mit Python für KI-Nachrichten
+var chat_connection: StreamPeerTCP = StreamPeerTCP.new() #StreamPeerTCP = Godot-Klasse zum Senden und Empfangen von TCP-Daten
+var chat_port: int = 5002
+var reconnect_timer: float = 0.0 #Vergangene Zeit bis zum nächsten Verbindungsversuch
+
 #Benutzereingaben
 var input_count: int = 0 #Tasteneingabe
 var required_inputs: int = 100 #nötigte Tastendrücker
@@ -131,7 +136,28 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 
 #Position der Sprechblase aktualisieren
 func update_chat_position() -> void:
-	$"../ChatWindow".position = get_window().position + Vector2i(100, -200)
+	var chat_position: Vector2i = get_window().position + Vector2i(100, -200)
+
+	if $"../ChatWindow".position != chat_position:
+		$"../ChatWindow".position = chat_position
+
+#Chatnachricht an Python senden
+func send_chat_message() -> void:
+	print("Senden-Button wurde gedrückt")
+	var user_message: String = $"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/HBoxContainer/LineEdit".text #Liest den eingegebenen Text aus
+	if user_message.is_empty():     #Überprüft, ob das Eingabefeld leer ist
+		return
+		
+	   #chat_connection.put_data(user_message.to_utf8_buffer()) #to_utf8_buffer() = Wandelt Text in Bytes um; put_data() = Sendet die Bytes über TCP
+	if chat_connection.get_status() == StreamPeerTCP.STATUS_CONNECTED:      #Überprüft, ob die TCP-Verbindung hergestellt wurde
+		var send_result: Error = chat_connection.put_data(user_message.to_utf8_buffer()) #Sendet die Nachricht als Bytes über TCP
+
+		if send_result == OK:
+			print("Nachricht gesendet:", user_message)
+		else:
+			print("Nachricht konnte nicht gesendet werden")
+	else:
+		print("Keine Verbindung zur KI")
 
 #Auswahl im Rechtsklick-Menü
 func handle_menu_selection(menu_item_id: int) -> void:
@@ -368,7 +394,9 @@ func _ready() -> void:
 	get_window().min_size = Vector2i(256, 256)  #Kleinste erlaubte Fenstergröße
 	get_window().size = Vector2i(256, 256)      #Fenstergröße auf 20 × 20 Pixel
 	position = Vector2(128, 128)
-	
+	$"../ChatWindow".hide() #Blendet das Chatfenster beim Programmstart aus
+
+
 	#blinzeln
 	randomize()
 	next_blink_time = randf_range(3.0, 7.0)   #zufällige Zeit zwischen 3 und 7 Sekunden für unregelmäßiges Blinzeln
@@ -377,6 +405,11 @@ func _ready() -> void:
 	#UDP-Empfänger starten (UDP = User Datagram Protocol, ermöglicht den schnellen Austausch von Nachrichten zwischen den Programmen)
 	activity_receiver.bind(activity_port, "127.0.0.1")
 	settings_sender.connect_to_host("127.0.0.1", settings_port) #UDP-Sender für Einstellungen,Legt die Zieladresse und den Zielport für ausgehende Nachrichten fest
+	
+	#TCP-Verbindung zur KI herstellen
+	chat_connection.connect_to_host("127.0.0.1", chat_port) #Stellt eine TCP-Verbindung zum Python-Server her
+	#Senden-Button mit Funktion verbinden
+	$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/HBoxContainer/SendButton".pressed.connect(send_chat_message)
 	
 	#Rechtsklick-Menü
 	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
@@ -421,6 +454,18 @@ func _ready() -> void:
 	load_autostart()
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
+	#TCP-Verbindung aktualisieren
+	chat_connection.poll() #poll()=Fragt den aktuellen Zustand der TCP-Verbindung ab und aktualisiert ihn
+
+	#TCP-Verbindung erneut herstellen
+	if chat_connection.get_status() == StreamPeerTCP.STATUS_NONE or chat_connection.get_status() == StreamPeerTCP.STATUS_ERROR:
+		reconnect_timer += delta
+
+		if reconnect_timer >= 1.0:
+			reconnect_timer = 0.0
+			chat_connection.disconnect_from_host()
+			chat_connection.connect_to_host("127.0.0.1", chat_port)
+
 	#Sprechblase an Buddy binden
 	if $"../ChatWindow".visible:
 		update_chat_position()
