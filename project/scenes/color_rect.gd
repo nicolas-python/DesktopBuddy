@@ -159,6 +159,10 @@ func send_chat_message() -> void:
 	else:
 		print("Keine Verbindung zur KI")
 
+#Chat mit Enter-Taste senden
+func send_chat_message_with_enter(submitted_text: String) -> void:
+	send_chat_message()
+
 #Auswahl im Rechtsklick-Menü
 func handle_menu_selection(menu_item_id: int) -> void:
 	match menu_item_id:
@@ -396,7 +400,6 @@ func _ready() -> void:
 	position = Vector2(128, 128)
 	$"../ChatWindow".hide() #Blendet das Chatfenster beim Programmstart aus
 
-
 	#blinzeln
 	randomize()
 	next_blink_time = randf_range(3.0, 7.0)   #zufällige Zeit zwischen 3 und 7 Sekunden für unregelmäßiges Blinzeln
@@ -411,6 +414,9 @@ func _ready() -> void:
 	#Senden-Button mit Funktion verbinden
 	$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/HBoxContainer/SendButton".pressed.connect(send_chat_message)
 	
+	#Enter-Taste mit Funktion verbinden
+	$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/HBoxContainer/LineEdit".text_submitted.connect(send_chat_message_with_enter)
+
 	#Rechtsklick-Menü
 	$PopupMenu.id_pressed.connect(handle_menu_selection) #Verbindet die Auswahl eines Menüeintrags mit Funktion
 
