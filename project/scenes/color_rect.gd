@@ -63,7 +63,7 @@ var happy_texture: Texture2D = preload("res://assets/textures/buddy_happy.png")
 var tired_texture: Texture2D = preload("res://assets/textures/buddy_tired.png")
 var sleeping_texture: Texture2D = preload("res://assets/textures/buddy_slepping.png")
 var waking_up_texture: Texture2D = preload("res://assets/textures/buddy_waking_up.png")
-
+var thinking_texture: Texture2D = preload("res://assets/textures/buddy_thinking.png")
 
 #aktuellen Zustand von Buddy
 func update_buddy() -> void:
@@ -81,6 +81,7 @@ func update_buddy() -> void:
 			print("Buddy ist glücklich")
 
 		BuddyState.THINKING:
+			texture = thinking_texture
 			print("Buddy denkt nach")
 
 		BuddyState.TIRED:
@@ -155,6 +156,8 @@ func send_chat_message() -> void:
 
 		if send_result == OK:
 			print("Nachricht gesendet:", user_message)
+			change_state(BuddyState.THINKING)
+			update_buddy()
 		else:
 			print("Nachricht konnte nicht gesendet werden")
 	else:
@@ -186,6 +189,9 @@ func receive_chat_message() -> void:
 				print("Empfangene KI-Antwort: ", answer)
 				#antwort in sprechblase anzeigen/ersetzen
 				$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages".text = str(answer)
+				#Thinking Beenden
+				change_state(BuddyState.IDLE)
+				update_buddy()
 
 				received_response_bytes = received_response_bytes.slice(message_end + 1)   #Löscht die bereits angezeigte Nachricht aus dem Zwischenspeicher, damit sie nicht doppelt angezeigt wird
 				message_end = received_response_bytes.find(10)  #Sucht nach weiteren vollständigen Nachrichten
