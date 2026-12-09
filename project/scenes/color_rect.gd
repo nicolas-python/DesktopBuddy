@@ -52,8 +52,14 @@ var settings_file: ConfigFile = ConfigFile.new()
 const settings_file_path: String = "user://settings.cfg" #Speicherpfad der Konfigurationsdatei
 var is_loading_settings: bool = false	#Speichert ob gerade Einstellungen geladen werden
 
+#speichern ki antwort für thinking
+var is_waiting_for_answer: bool = false 
+
 #ändert den aktuellen Zustand von Buddy   zusand ändern = parameter übergeben 
 func change_state(new_state: BuddyState) -> void:
+	if is_waiting_for_answer and new_state != BuddyState.THINKING:  #Verhindert Zustandsänderungen während Antwortgenerierung
+		return
+
 	current_state = new_state
 	
 #bilder von Buddy
@@ -156,6 +162,7 @@ func send_chat_message() -> void:
 
 		if send_result == OK:
 			print("Nachricht gesendet:", user_message)
+			is_waiting_for_answer = true
 			change_state(BuddyState.THINKING)
 			update_buddy()
 			$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages".text += "\n\n[color=#003399]Du: " + user_message + "[/color]"  #eigene Nachricht zum Chatverlauf hinzufügen/eigene farbe 
@@ -195,6 +202,7 @@ func receive_chat_message() -> void:
 				chat_messages.text += "\n\n" + str(answer)
 				chat_messages.scroll_to_paragraph(answer_start)
 				#Thinking Beenden
+				is_waiting_for_answer = false
 				change_state(BuddyState.IDLE)
 				update_buddy()
 
