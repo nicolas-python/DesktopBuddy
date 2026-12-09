@@ -34,7 +34,7 @@ while True:
         "messages": [
             {
                 "role": "system",
-                "content": "Du bist Buddy, ein freundlicher Desktop-Assistent. Antworte immer auf Deutsch"
+                "content": "Du bist Clippy, ein freundlicher Desktop-Assistent. Antworte immer auf Deutsch. Beantworte Fragen direkt, ohne Begrüßung und ohne dich vorzustellen."
             },
             {
                 "role": "user",

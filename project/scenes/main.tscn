@@ -245,7 +245,7 @@ size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.16470589, 0.4745098, 0.8627451, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_13qdw")
 bbcode_enabled = true
-text = "Hallo, ich bin Clippy!"
+text = "Hallo, ich bin Clippy, dein persönlicher Desktop-Assistent! Wie kann ich dir helfen?"
 scroll_following = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ChatWindow/Sprechblase/MarginContainer/VBoxContainer" unique_id=1889513189]

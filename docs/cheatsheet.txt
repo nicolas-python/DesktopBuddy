@@ -197,7 +197,8 @@ HBoxContainer : Ein Node zur automatischen horizontalen Anordnung untergeordnete
     -Separation bestimmt den Abstand zwischen den einzelnen Einstellungen
 NinePatchRect = Ein UI-Element, mit dem sich Texturen skalieren lassen, ohne dass die festgelegten Randbereiche verzerrt werden. Dadurch kan man beispielsweise eine Sprechblase vergrößern, während ihre Ecken und Kanten ihre ursprüngliche Form behalten(Sprechblase)
 LineEdit = Godot-Node zur Eingabe und Bearbeitung von einzeiligem Text, beispielsweise für Suchfelder, Benutzernamen oder Chatnachrichten
-
+BBCode (Bulletin Board Code) = Eine einfache Auszeichnungssprache zur Formatierung von Text, beispielsweise für Farben, Fettschrift oder Kursivschrift
+BBCode Enabled = Aktiviert die Verarbeitung von BBCode innerhalb eines RichTextLabel in Godot
 
 ### Godot-Befehle
 var = Deklariert eine Variable, deren Wert verändert werden kann
