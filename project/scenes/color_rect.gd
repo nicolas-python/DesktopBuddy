@@ -158,6 +158,8 @@ func send_chat_message() -> void:
 			print("Nachricht gesendet:", user_message)
 			change_state(BuddyState.THINKING)
 			update_buddy()
+			$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages".text += "\n\n[color=#003399]Du: " + user_message + "[/color]"  #eigene Nachricht zum Chatverlauf hinzufügen/eigene farbe 
+			$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/HBoxContainer/LineEdit".clear()  #Eingabefeld leeren
 		else:
 			print("Nachricht konnte nicht gesendet werden")
 	else:
@@ -188,7 +190,10 @@ func receive_chat_message() -> void:
 				var answer = JSON.parse_string(received_message)  #umwandeln (JSON normalen Text)
 				print("Empfangene KI-Antwort: ", answer)
 				#antwort in sprechblase anzeigen/ersetzen
-				$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages".text = str(answer)
+				var chat_messages: RichTextLabel = $"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages"  #Zugriff auf den Chatverlauf
+				var answer_start: int = chat_messages.get_paragraph_count() + 1  #Berechnet den Anfang der neuen Antwort
+				chat_messages.text += "\n\n" + str(answer)
+				chat_messages.scroll_to_paragraph(answer_start)
 				#Thinking Beenden
 				change_state(BuddyState.IDLE)
 				update_buddy()
