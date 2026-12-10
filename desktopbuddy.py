@@ -16,10 +16,9 @@ godot_application = project_folder / "build" / "DesktopBuddy.exe"   #erstellt de
 #Pfad zur Aktivitätserkennung
 keyboard_application = project_folder / "dist" / "activity.exe"
 #Pfad zur KI-Anwendung
-ki_application = project_folder / "ki.py"
-
-#starten                                                                #subprocess.Popen() = Startet ein Programm als eigenständigen Prozess, ohne auf dessen Beendigung zu warten
-ki_process = subprocess.Popen([sys.executable, str(ki_application)])    #sys.executable = Gibt den vollständigen Dateipfad des aktuell verwendeten Python-Interpreters zurück
+ki_application = project_folder / "dist" / "ki.exe"
+#starten                                                #sys.executable = Gibt den vollständigen Dateipfad des aktuell verwendeten Python-Interpreters zurück
+ki_process = subprocess.Popen([str(ki_application)])    #subprocess.Popen() = Startet ein Programm als eigenständigen Prozess, ohne auf dessen Beendigung zu warten
 time.sleep(1)       #Wartet 3 Sekunden auf den Start des KI-Servers
 godot_process = subprocess.Popen([str(godot_application)])  #startet das angegebene Programm
 keyboard_process = subprocess.Popen([str(keyboard_application)])  #startet die Aktivitätserkennung als eigenständige EXE(Tastenerkennung)

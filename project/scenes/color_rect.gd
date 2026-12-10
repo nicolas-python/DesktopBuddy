@@ -234,7 +234,7 @@ func change_buddy_size(selected_size: float) -> void:
 	scale = original_scale * size_multiplier #Verändert die Größe von Buddy
 	position = Vector2(window_size / 2.0, window_size / 2.0) #position buddy
 	save_settings()
-
+	
 #Vordergrundmodus von Buddy verändern
 func change_always_on_top(is_enabled: bool) -> void:
 	get_window().always_on_top = is_enabled
