@@ -445,7 +445,14 @@ func _ready() -> void:
 	get_window().size = Vector2i(256, 256)      #Fenstergröße auf 20 × 20 Pixel
 	position = Vector2(128, 128)
 	$"../ChatWindow".hide() #Blendet das Chatfenster beim Programmstart aus
-	
+	#Mausbereich der Sprechblase festlegen
+	$"../ChatWindow".mouse_passthrough_polygon = PackedVector2Array([		#mouse_passthrough_polygon = Definiert den Bereich eines Fensters, der Mausinteraktionen empfängt
+		Vector2(0, 0),       #Eckpunkt oben links
+		Vector2(400, 0),     #Eckpunkt oben rechts
+		Vector2(400, 250),   #Eckpunkt unten rechts
+		Vector2(0, 250)      #Eckpunkt unten links
+	])
+
 	#blinzeln
 	randomize()
 	next_blink_time = randf_range(3.0, 7.0)   #zufällige Zeit zwischen 3 und 7 Sekunden für unregelmäßiges Blinzeln

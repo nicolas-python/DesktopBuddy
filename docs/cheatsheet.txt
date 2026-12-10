@@ -239,6 +239,8 @@ DirAccess = Godot-Klasse zur Verwaltung von Dateien und Ordnern
 remove_absolute() = Löscht eine Datei oder einen leeren Ordner anhand des vollständigen Dateipfads
 FileAccess = Godot-Klasse zum Lesen, Schreiben und Überprüfen von Dateien
 file_exists() = Überprüft, ob eine Datei existiert und gibt true oder false zurück
+mouse_passthrough_polygon = Definiert den Bereich eines Fensters, der Mausinteraktionen empfängt. Außerhalb dieses Bereichs werden Mausklicks durchgelassen
+PackedVector2Array() = Speichert mehrere zweidimensionale Koordinaten in einem Array
 
 Godot TCP(Transmission Control Protocol) = Netzwerkprotokoll zur zuverlässigen und geordneten Übertragung von Daten zwischen Programmen)
 StreamPeerTCP = Godot-Klasse zum Senden und Empfangen von TCP-Daten
