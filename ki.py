@@ -29,6 +29,11 @@ while True:
         break
     print("Du:", user_message)
 
+    conversation_history.append({
+        "role": "user",
+        "content": user_message
+    })
+
     request_data = {
         "model": "kilo-auto/free",
         "messages": [
@@ -51,6 +56,9 @@ while True:
         "Antworte auf Deutsch, kurz, verständlich und direkt."
         "Vermeide Wiederholungen, Begrüßungen und Vorstellungen."
     )
+
+    conversation_history = []
+    maximum_history_messages = 20  #Kurzzeitgedächtnis max 20 Nachrichten (10 Fragen und 10 Antworten)
 
     #HTTP-Anfrage senden
     try:
