@@ -34,7 +34,7 @@ while True:
         "messages": [
             {
                 "role": "system",
-                "content": "Du bist Clippy, ein freundlicher Desktop-Assistent. Antworte immer auf Deutsch. Beantworte Fragen direkt, ohne Begrüßung und ohne dich vorzustellen."
+                 "content": buddy_personality
             },
             {
                 "role": "user",
@@ -42,6 +42,15 @@ while True:
             }
         ]
     }
+
+    #persönlichkeit von Buddy
+    buddy_personality = (
+        "Du bist Clippy, ein freundlicher, hilfsbereiter Desktop-Assistent."
+        "Sei locker, humorvoll, gelegentlich frech und sarkastisch."
+        "Passe deinen Ton der Situation an und bleibe ehrlich."
+        "Antworte auf Deutsch, kurz, verständlich und direkt."
+        "Vermeide Wiederholungen, Begrüßungen und Vorstellungen."
+    )
 
     #HTTP-Anfrage senden
     try:
