@@ -44,16 +44,28 @@ while True:
     }
 
     #HTTP-Anfrage senden
-    response = requests.post(
-        api_url,
-        headers=headers,
-        json=request_data,
-        timeout=60
-    )
+    try:
+        response = requests.post(
+            api_url,
+            headers=headers,
+            json=request_data,
+            timeout=60
+        )
+        response.raise_for_status()  #Löst bei einem HTTP-Fehler eine Ausnahme aus
 
-    #KI-Antwort auslesen
-    response_data = response.json()     #response = Enthält die empfangene HTTP-Antwort,.json() = Wandelt den JSON-Inhalt der HTTP-Antwort in eine Python-Datenstruktur um
-    answer = response_data["choices"][0]["message"]["content"]   #choices = Liste der generierten Antworten; message = Vollständige Nachricht der KI; content = Eigentlicher Antworttext der KI
+        #KI-Antwort auslesen
+        response_data = response.json()     #response = Enthält die empfangene HTTP-Antwort,.json() = Wandelt den JSON-Inhalt der HTTP-Antwort in eine Python-Datenstruktur um
+        answer = response_data["choices"][0]["message"]["content"]   #choices = Liste der generierten Antworten; message = Vollständige Nachricht der KI; content = Eigentlicher Antworttext der KI
+
+    #Fehler bei der HTTP-Anfrage
+    except requests.exceptions.RequestException:
+        answer = "Die Verbindung zur KI ist fehlgeschlagen. Bitte versuche es erneut"
+
+    #fehler beim Auslesen der Antwort ab
+    except (KeyError, IndexError, ValueError, TypeError):
+        answer = "Die Antwort der KI konnte nicht verarbeitet werden"
+
+    #Antwort oder Fehlermeldung an Godot senden
     connection.sendall((json.dumps(answer) + "\n").encode("utf-8"))
     print("Antwort an Godot gesendet", flush=True)
     print("Buddy:", answer)
