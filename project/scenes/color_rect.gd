@@ -518,6 +518,15 @@ func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf
 
 	#TCP-Verbindung erneut herstellen
 	if chat_connection.get_status() == StreamPeerTCP.STATUS_NONE or chat_connection.get_status() == StreamPeerTCP.STATUS_ERROR:
+
+		#Thinking bei Verbindungsabbruch beenden
+		if is_waiting_for_answer:
+			is_waiting_for_answer = false
+			change_state(BuddyState.IDLE)
+			update_buddy()
+			received_response_bytes.clear()  #Leert den Zwischenspeicher
+			$"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages".text += "\n\nDie Verbindung zur KI wurde unterbrochen"
+
 		reconnect_timer += delta
 
 		if reconnect_timer >= 1.0:
