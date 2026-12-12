@@ -1,13 +1,30 @@
 import requests                     #Ermöglicht das Senden und Empfangen von HTTP-Anfragen
 import socket                       #Ermöglicht die Kommunikation zwischen Programmen
 import json                         #Ermöglicht das Umwandeln von Daten in das JSON-Format
+import sys                          #Ermöglicht den Zugriff auf systemspezifische Funktionen
 
 api_url = "https://api.kilo.ai/api/gateway/chat/completions"
+#Zeichencodierung der Konsolenausgabe,Verwendet UTF-8 und ersetzt nicht darstellbare Zeichen, um Abstürze zu verhindern
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  #reconfigure() = Verändert die Einstellungen der Standardausgabe
+                                                            #encoding = Legt die Zeichencodierung fest
+                                                            #errors="replace" = Ersetzt nicht codierbare Zeichen, um Abstürze zu verhindern
 
 headers = {
     "Authorization": "Bearer anonymous",     #Bearer = Standardisiertes HTTP-Authentifizierungsverfahren mittels Token; anonymous = Anonymer Zugang ohne persönlichen API-Schlüssel
     "Content-Type": "application/json"
 }
+
+#persönlichkeit von Buddy nur 1 mal bei Programmstart erstellen
+buddy_personality = (
+    "Du bist Clippy, ein freundlicher, hilfsbereiter Desktop-Assistent. "   #Leerzeichen nach den Punkten verhindern, dass Python die einzelnen Sätze ohne Abstand miteinander verbindet
+    "Sei locker, humorvoll, gelegentlich frech und sarkastisch. "
+    "Passe deinen Ton der Situation an und bleibe ehrlich. "
+    "Antworte auf Deutsch, kurz, verständlich und direkt. "
+    "Vermeide Wiederholungen, Begrüßungen und Vorstellungen. "
+)
+
+conversation_history = []
+maximum_history_messages = 20  # Kurzzeitgedächtnis max 20 Nachrichten (10 Fragen und 10 Antworten)
 
 #Verbindungsdaten
 host = "127.0.0.1"
@@ -31,34 +48,19 @@ while True:
 
     conversation_history.append({
         "role": "user",
-        "content": user_message
+        "content": user_message             #Übergibt die Benutzereingabe als Nachricht an die KI
     })
 
     request_data = {
         "model": "kilo-auto/free",
         "messages": [
-            {
-                "role": "system",
-                 "content": buddy_personality
-            },
-            {
-                "role": "user",
-                "content": user_message         #Übergibt die Benutzereingabe als Nachricht an die KI
-            }
-        ]
+                        {
+                            "role": "system",
+                            "content": buddy_personality
+                        }
+                    ] + conversation_history
+        # Fügt den bisherigen Gesprächsverlauf einschließlich der aktuellen Benutzernachricht hinzu
     }
-
-    #persönlichkeit von Buddy
-    buddy_personality = (
-        "Du bist Clippy, ein freundlicher, hilfsbereiter Desktop-Assistent."
-        "Sei locker, humorvoll, gelegentlich frech und sarkastisch."
-        "Passe deinen Ton der Situation an und bleibe ehrlich."
-        "Antworte auf Deutsch, kurz, verständlich und direkt."
-        "Vermeide Wiederholungen, Begrüßungen und Vorstellungen."
-    )
-
-    conversation_history = []
-    maximum_history_messages = 20  #Kurzzeitgedächtnis max 20 Nachrichten (10 Fragen und 10 Antworten)
 
     #HTTP-Anfrage senden
     try:
@@ -74,12 +76,23 @@ while True:
         response_data = response.json()     #response = Enthält die empfangene HTTP-Antwort,.json() = Wandelt den JSON-Inhalt der HTTP-Antwort in eine Python-Datenstruktur um
         answer = response_data["choices"][0]["message"]["content"]   #choices = Liste der generierten Antworten; message = Vollständige Nachricht der KI; content = Eigentlicher Antworttext der KI
 
+        #KI-Antwort im Kurzzeitgedächtnis speichern
+        conversation_history.append({
+            "role": "assistant",
+            "content": answer
+        })
+
+        conversation_history = conversation_history[-maximum_history_messages:]  #behält nur die letzten 20 Nachrichten
+
     #Fehler bei der HTTP-Anfrage
     except requests.exceptions.RequestException:
+        conversation_history.pop()  # Entfernt die fehlgeschlagene Benutzernachricht
         answer = "Die Verbindung zur KI ist fehlgeschlagen. Bitte versuche es erneut"
+
 
     #fehler beim Auslesen der Antwort ab
     except (KeyError, IndexError, ValueError, TypeError):
+        conversation_history.pop()  # Entfernt die fehlgeschlagene Benutzernachricht
         answer = "Die Antwort der KI konnte nicht verarbeitet werden"
 
     #Antwort oder Fehlermeldung an Godot senden
