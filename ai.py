@@ -2,6 +2,19 @@ import requests                     #Ermöglicht das Senden und Empfangen von HT
 import socket                       #Ermöglicht die Kommunikation zwischen Programmen
 import json                         #Ermöglicht das Umwandeln von Daten in das JSON-Format
 import sys                          #Ermöglicht den Zugriff auf systemspezifische Funktionen
+from pathlib import Path            #Ermöglicht das Erstellen und Bearbeiten von Dateipfaden
+import os                           #Ermöglicht den Zugriff auf Funktionen des Betriebssystems
+
+#Speicherort des Gesprächsverlaufs
+data_folder = Path(os.environ["LOCALAPPDATA"]) / "DesktopBuddy"    #os.environ["LOCALAPPDATA"]=pfad des ordners
+chat_history_file = data_folder / "chat_history.json"              #/"chat_history.json" = Ergänzt den Pfad um den Dateinamen
+
+#Überprüfen, ob der Speicherordner existiert/erstellen
+if data_folder.exists():            #exists() = Überprüft, ob der angegebene Pfad existiert
+    print("Speicherordner existiert bereits")
+else:                               #Wird ausgeführt, wenn die Bedingung nicht erfüllt ist
+    data_folder.mkdir()             #mkdir() = Erstellt den Ordner (Make Directory)
+    print("Speicherordner wurde erstellt")
 
 api_url = "https://api.kilo.ai/api/gateway/chat/completions"
 #Zeichencodierung der Konsolenausgabe,Verwendet UTF-8 und ersetzt nicht darstellbare Zeichen, um Abstürze zu verhindern
