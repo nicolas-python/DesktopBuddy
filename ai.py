@@ -108,6 +108,22 @@ while True:
 
         conversation_history = conversation_history[-maximum_history_messages:]  #behält nur die letzten 20 Nachrichten
 
+        #frage und Antwort speichern (Langzeitgedächtnis)
+        complete_chat_history.append({
+            "role": "user",
+            "content": user_message
+        })
+
+        complete_chat_history.append({
+            "role": "assistant",
+            "content": answer
+        })
+
+        #Gesprächsverlauf dauerhaft in der JSON-Datei speichern
+        with open(chat_history_file, "w", encoding="utf-8") as file:
+            json.dump(complete_chat_history, file, ensure_ascii=False, indent=4)    #ensure_ascii=False = Erhält Umlaute und Sonderzeichen
+                                                                                    #indent=4 = Rückt die JSON-Daten mit 4 Leerzeichen ein
+
     #Fehler bei der HTTP-Anfrage
     except requests.exceptions.RequestException:
         conversation_history.pop()  # Entfernt die fehlgeschlagene Benutzernachricht
