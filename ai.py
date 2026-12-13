@@ -47,8 +47,10 @@ buddy_personality = (
     "Vermeide Wiederholungen, Begrüßungen und Vorstellungen. "
 )
 
+#gedächnis
 conversation_history = []
 maximum_history_messages = 20  # Kurzzeitgedächtnis max 20 Nachrichten (10 Fragen und 10 Antworten)
+conversation_history = complete_chat_history[-maximum_history_messages:]  #Lädt die letzten 20 gespeicherten Nachrichten in das Kurzzeitgedächtnis
 
 #Verbindungsdaten
 host = "127.0.0.1"
