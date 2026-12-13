@@ -16,6 +16,17 @@ else:                               #Wird ausgeführt, wenn die Bedingung nicht 
     data_folder.mkdir()             #mkdir() = Erstellt den Ordner (Make Directory)
     print("Speicherordner wurde erstellt")
 
+#Überprüfen, ob die JSON-Datei existiert/erstellen
+if chat_history_file.exists():
+    with open(chat_history_file, "r", encoding="utf-8") as file:
+        complete_chat_history = json.load(file)
+    print("Gesprächsverlauf wurde geladen")
+else:
+    complete_chat_history = []
+    with open(chat_history_file, "w", encoding="utf-8") as file:    #encoding  =Zeichenkodierung(UTF-8=Deutsche Umlaute,Sonderzeichen,Emojis)
+        json.dump(complete_chat_history, file)          #json.dump()  =wandelt Python-Daten in das JSON-Format um und schreibt sie direkt in eine geöffnete Datei
+    print("Gesprächsverlauf wurde erstellt")
+
 api_url = "https://api.kilo.ai/api/gateway/chat/completions"
 #Zeichencodierung der Konsolenausgabe,Verwendet UTF-8 und ersetzt nicht darstellbare Zeichen, um Abstürze zu verhindern
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  #reconfigure() = Verändert die Einstellungen der Standardausgabe
