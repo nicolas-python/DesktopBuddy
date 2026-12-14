@@ -319,6 +319,23 @@ func load_autostart() -> void:
 
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/AutostartCheckButton.set_pressed_no_signal(autostart_enabled)
 
+#Gesprächsverlauf löschen
+func clear_chat_history(is_enabled: bool) -> void:
+	if not is_enabled:
+		return
+
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ClearChatHistoryCheckButton.set_pressed_no_signal(false)
+
+	if is_waiting_for_answer:
+		print("Buddy wartet noch auf eine KI-Antwort")
+		return
+
+	if chat_connection.get_status() == StreamPeerTCP.STATUS_CONNECTED:
+		chat_connection.put_data("clear_chat_history".to_utf8_buffer())
+		print("Löschbefehl wurde an Python gesendet")
+	else:
+		print("Keine Verbindung zur KI")
+
 #Standardeinstellungen wiederherstellen
 func reset_settings(is_enabled: bool) -> void:
 	if is_enabled:
@@ -509,6 +526,9 @@ func _ready() -> void:
 	#Standardeinstellungen wiederherstellen
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ResetSettingsCheckButton.toggled.connect(reset_settings)
 
+	#Gesprächsverlauf löschen
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ClearChatHistoryCheckButton.toggled.connect(clear_chat_history)
+	
 	load_settings()
 	load_autostart()
 

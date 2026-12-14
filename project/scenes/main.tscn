@@ -199,6 +199,15 @@ layout_mode = 2
 text = "Mit Windows starten
 (Autostart)"
 
+[node name="LongTermMemoryCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=2047309933]
+layout_mode = 2
+button_pressed = true
+text = "Langzeitgedächtnis"
+
+[node name="ClearChatHistoryCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=128456968]
+layout_mode = 2
+text = "Gesprächsverlauf löschen"
+
 [node name="ChatWindow" type="Window" parent="." unique_id=1731637888]
 transparent_bg = true
 oversampling_override = 1.0

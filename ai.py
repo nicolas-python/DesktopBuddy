@@ -72,6 +72,19 @@ while True:
         break
     print("Du:", user_message)
 
+    #Gesprächsverlauf löschen
+    if user_message == "clear_chat_history":
+        conversation_history.clear()            #Kurzzeitgedächtnis
+        complete_chat_history.clear()           #vollstandiger gesrächsverlauf/Langzeitgedachnis
+
+        with open(chat_history_file, "w", encoding="utf-8") as file:
+            json.dump(complete_chat_history, file)
+
+        print("Kurzzeitgedächtnis:", conversation_history)
+        print("Langzeitgedächtnis:", complete_chat_history)
+        print("Gesprächsverlauf wurde gelöscht")
+        continue                            #Beginnt den nächsten Schleifendurchlauf
+
     conversation_history.append({
         "role": "user",
         "content": user_message             #Übergibt die Benutzereingabe als Nachricht an die KI
