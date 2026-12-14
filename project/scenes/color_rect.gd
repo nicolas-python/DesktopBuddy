@@ -332,6 +332,7 @@ func clear_chat_history(is_enabled: bool) -> void:
 	if not is_enabled:
 		return
 
+	await get_tree().create_timer(0.3).timeout	#Wartet 0,3 Sekunden, ohne das Programm anzuhalten
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ClearChatHistoryCheckButton.set_pressed_no_signal(false)
 
 	if is_waiting_for_answer:
@@ -386,6 +387,7 @@ func reset_settings(is_enabled: bool) -> void:
 		is_loading_settings = false
 		save_settings()
 
+		await get_tree().create_timer(0.3).timeout	#Wartet 0,3 Sekunden, ohne das Programm anzuhalten
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ResetSettingsCheckButton.set_pressed_no_signal(false)
 		print("Standardeinstellungen wiederhergestellt")
 
