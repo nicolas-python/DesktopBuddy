@@ -72,10 +72,10 @@ while True:
         break
     print("Du:", user_message)
 
-    #Gesprächsverlauf löschen
+    # Gesprächsverlauf löschen
     if user_message == "clear_chat_history":
-        conversation_history.clear()            #Kurzzeitgedächtnis
-        complete_chat_history.clear()           #vollstandiger gesrächsverlauf/Langzeitgedachnis
+        conversation_history.clear()  # Kurzzeitgedächtnis
+        complete_chat_history.clear()  # Vollständiger Gesprächsverlauf/Langzeitgedächtnis
 
         with open(chat_history_file, "w", encoding="utf-8") as file:
             json.dump(complete_chat_history, file)
@@ -83,7 +83,11 @@ while True:
         print("Kurzzeitgedächtnis:", conversation_history)
         print("Langzeitgedächtnis:", complete_chat_history)
         print("Gesprächsverlauf wurde gelöscht")
-        continue                            #Beginnt den nächsten Schleifendurchlauf
+
+        connection.sendall(
+            (json.dumps("chat_history_cleared") + "\n").encode("utf-8"))  #Sendet die Bestätigung über TCP an Godot
+
+        continue  # Beginnt den nächsten Schleifendurchlauf
 
     conversation_history.append({
         "role": "user",

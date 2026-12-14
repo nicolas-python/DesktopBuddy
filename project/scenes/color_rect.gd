@@ -199,8 +199,16 @@ func receive_chat_message() -> void:
 				#antwort in sprechblase anzeigen/ersetzen
 				var chat_messages: RichTextLabel = $"../ChatWindow/Sprechblase/MarginContainer/VBoxContainer/ChatMessages"  #Zugriff auf den Chatverlauf
 				var answer_start: int = chat_messages.get_paragraph_count() + 1  #Berechnet den Anfang der neuen Antwort
-				chat_messages.text += "\n\n" + str(answer)
-				chat_messages.scroll_to_paragraph(answer_start)
+
+				#Bestätigung für gelöschten Gesprächsverlauf
+				if answer == "chat_history_cleared":
+					chat_messages.text = "Dein bisheriger Gesprächsverlauf wurde gelöscht"	#Ersetzt den bisherigen sichtbaren Gesprächsverlauf
+					update_chat_position()	#Aktualisiert Sprechblase
+					$"../ChatWindow".show()	#Öffnet die Sprechblase
+				else:
+					chat_messages.text += "\n\n" + str(answer)
+					chat_messages.scroll_to_paragraph(answer_start)
+
 				#Thinking Beenden
 				is_waiting_for_answer = false
 				change_state(BuddyState.IDLE)
