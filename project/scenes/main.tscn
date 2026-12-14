@@ -53,7 +53,7 @@ text = "12345"
 [node name="SettingsWindow" type="Window" parent="Sprite2D" unique_id=599782943]
 oversampling_override = 1.0
 title = "DesktopBuddy – Einstellungen"
-size = Vector2i(350, 300)
+size = Vector2i(375, 300)
 visible = false
 
 [node name="MarginContainer" type="MarginContainer" parent="Sprite2D/SettingsWindow" unique_id=1010094670]
