@@ -50,8 +50,8 @@ buddy_personality = (
 #gedächnis
 conversation_history = []
 maximum_history_messages = 20  # Kurzzeitgedächtnis max 20 Nachrichten (10 Fragen und 10 Antworten)
-conversation_history = complete_chat_history[-maximum_history_messages:]  #Lädt die letzten 20 gespeicherten Nachrichten in das Kurzzeitgedächtnis
-long_term_memory_enabled = True
+long_term_memory_enabled = False
+memory_initialized = False #Speichert, ob die Gedächtniseinstellung beim Programmstart übernommen wurde
 
 #Verbindungsdaten
 host = "127.0.0.1"
@@ -64,13 +64,17 @@ server.listen(1)                    #Wartet auf eingehende Verbindungen mit eine
 
 print("KI-Server wartet auf Godot ...")
 connection, address = server.accept()
-
+connection_reader = connection.makefile("r", encoding="utf-8", newline="\n") #makefile() = Erstellt ein dateiähnliches Objekt aus einer Socket-Verbindung
+                                                                                   #newline = Legt den Zeilenumbruch fest
 
 while True:
-    user_message = connection.recv(4096).decode("utf-8").strip()    #recv(4096)=Empfängt bis zu 4096 Bytes(Diese Größe wird häufig als Empfangspuffer verwendet);decode("utf-8")=Wandelt empfangene Bytes in Text um
-
-    if not user_message:
+    received_message = connection_reader.readline() #readline() = Liest bis zum nächsten Zeilenumbruch oder bis zum Ende des Datenstroms
+    if not received_message:
         break
+
+    user_message = received_message.strip()
+    if not user_message:
+        continue
     print("Du:", user_message)
 
     # Gesprächsverlauf löschen
@@ -93,12 +97,25 @@ while True:
     #langzeitgedächtnis aktivieren/deaktivieren
     if user_message == "long_term_memory:true":
         long_term_memory_enabled = True
+
+        if not memory_initialized:  #überprüft, ob die Gedächtniseinstellung noch nicht übernommen wurde
+            conversation_history = complete_chat_history[-20:]       #Negativer Index = Zählt Listenelemente von hinten; : = Bis zum Ende der Liste
+
+        memory_initialized = True  #Gedächtniseinstellung wurde übernommen
         print("Langzeitgedächtnis aktiviert")
         continue
 
     if user_message == "long_term_memory:false":
         long_term_memory_enabled = False
+        memory_initialized = True
         print("Langzeitgedächtnis deaktiviert")
+        continue
+
+    #chatnachrichten erst nach Übernahme der Gedächtniseinstellung verarbeiten
+    if not memory_initialized:
+        connection.sendall(
+            (json.dumps("Die Gedächtniseinstellung wurde noch nicht geladen. Bitte versuche es erneut.") + "\n").encode(
+                "utf-8"))
         continue
 
     conversation_history.append({

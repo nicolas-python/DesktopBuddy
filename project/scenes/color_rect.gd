@@ -158,7 +158,7 @@ func send_chat_message() -> void:
 		
 	   #chat_connection.put_data(user_message.to_utf8_buffer()) #to_utf8_buffer() = Wandelt Text in Bytes um; put_data() = Sendet die Bytes über TCP
 	if chat_connection.get_status() == StreamPeerTCP.STATUS_CONNECTED:      #Überprüft, ob die TCP-Verbindung hergestellt wurde
-		var send_result: Error = chat_connection.put_data(user_message.to_utf8_buffer()) #Sendet die Nachricht als Bytes über TCP
+		var send_result: Error = chat_connection.put_data((user_message + "\n").to_utf8_buffer()) #Sendet die Nachricht als Bytes über TCP
 
 		if send_result == OK:
 			print("Nachricht gesendet:", user_message)
@@ -340,25 +340,35 @@ func clear_chat_history(is_enabled: bool) -> void:
 		return
 
 	if chat_connection.get_status() == StreamPeerTCP.STATUS_CONNECTED:
-		chat_connection.put_data("clear_chat_history".to_utf8_buffer())
+		chat_connection.put_data("clear_chat_history\n".to_utf8_buffer()) #Sendet den Löschbefehl an Python;\n = Kennzeichnet das Ende der Nachricht
 		print("Löschbefehl wurde an Python gesendet")
 	else:
 		print("Keine Verbindung zur KI")
 
 #langzeitgedächnis
 var long_term_memory_enabled: bool = true
+var long_term_memory_synchronized: bool = false #Gedächtniseinstellung erfolgreich an Python gesendet
 
 #aktivieren/deaktivieren
 func change_long_term_memory(is_enabled: bool) -> void:
 	long_term_memory_enabled = is_enabled
 	print("Langzeitgedächtnis aktiviert: ", long_term_memory_enabled)
-
-	if chat_connection.get_status() == StreamPeerTCP.STATUS_CONNECTED:	#Überprüft, ob die TCP-Verbindung hergestellt wurde
-		chat_connection.put_data(("long_term_memory:" + str(long_term_memory_enabled)).to_utf8_buffer())	#Sendet den aktuellen Zustand an Python
-	else:
-		print("Keine Verbindung zur KI")
-	
+	long_term_memory_synchronized = false #Gedächtniseinstellung muss erneut an Python gesendet werden
 	save_settings()
+
+#Langzeitgedächtnis mit Python synchronisieren
+func synchronize_long_term_memory() -> void:
+	if chat_connection.get_status() != StreamPeerTCP.STATUS_CONNECTED:
+		long_term_memory_synchronized = false	#Gedächtniseinstellung muss bei bestehender Verbindung erneut gesendet werden
+		return
+
+	#Überprüft, ob die Gedächtniseinstellung noch gesendet werden muss
+	if not long_term_memory_synchronized:
+		var send_result: Error = chat_connection.put_data(("long_term_memory:" + str(long_term_memory_enabled) + "\n").to_utf8_buffer())
+
+		if send_result == OK:
+			long_term_memory_synchronized = true	#Verhindert das wiederholte Senden der Gedächtniseinstellung
+			print("Gedächtniseinstellung an Python gesendet")
 
 #Standardeinstellungen wiederherstellen
 func reset_settings(is_enabled: bool) -> void:
@@ -573,6 +583,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 	chat_connection.poll() #TCP-Verbindung aktualisieren;poll()=Fragt den aktuellen Zustand der TCP-Verbindung ab und aktualisiert ihn
+	synchronize_long_term_memory()
 	receive_chat_message() #überprüft, ob eine Antwort von Python angekommen ist
 
 	#TCP-Verbindung erneut herstellen
