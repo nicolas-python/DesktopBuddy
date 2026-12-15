@@ -345,6 +345,19 @@ func clear_chat_history(is_enabled: bool) -> void:
 	else:
 		print("Keine Verbindung zur KI")
 
+#langzeitgedächnis
+var long_term_memory_enabled: bool = true
+
+#aktivieren/deaktivieren
+func change_long_term_memory(is_enabled: bool) -> void:
+	long_term_memory_enabled = is_enabled
+	print("Langzeitgedächtnis aktiviert: ", long_term_memory_enabled)
+
+	if chat_connection.get_status() == StreamPeerTCP.STATUS_CONNECTED:	#Überprüft, ob die TCP-Verbindung hergestellt wurde
+		chat_connection.put_data(("long_term_memory:" + str(long_term_memory_enabled)).to_utf8_buffer())	#Sendet den aktuellen Zustand an Python
+	else:
+		print("Keine Verbindung zur KI")
+
 #Standardeinstellungen wiederherstellen
 func reset_settings(is_enabled: bool) -> void:
 	if is_enabled:
@@ -539,6 +552,10 @@ func _ready() -> void:
 	#Gesprächsverlauf löschen
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ClearChatHistoryCheckButton.toggled.connect(clear_chat_history)
 	
+	#gedächnis an aus
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/LongTermMemoryCheckButton.toggled.connect(change_long_term_memory)
+
+
 	load_settings()
 	load_autostart()
 

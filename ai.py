@@ -51,6 +51,7 @@ buddy_personality = (
 conversation_history = []
 maximum_history_messages = 20  # Kurzzeitgedächtnis max 20 Nachrichten (10 Fragen und 10 Antworten)
 conversation_history = complete_chat_history[-maximum_history_messages:]  #Lädt die letzten 20 gespeicherten Nachrichten in das Kurzzeitgedächtnis
+long_term_memory_enabled = True
 
 #Verbindungsdaten
 host = "127.0.0.1"
@@ -88,6 +89,17 @@ while True:
             (json.dumps("chat_history_cleared") + "\n").encode("utf-8"))  #Sendet die Bestätigung über TCP an Godot
 
         continue  # Beginnt den nächsten Schleifendurchlauf
+
+    #langzeitgedächtnis aktivieren/deaktivieren
+    if user_message == "long_term_memory:true":
+        long_term_memory_enabled = True
+        print("Langzeitgedächtnis aktiviert")
+        continue
+
+    if user_message == "long_term_memory:false":
+        long_term_memory_enabled = False
+        print("Langzeitgedächtnis deaktiviert")
+        continue
 
     conversation_history.append({
         "role": "user",
@@ -128,20 +140,21 @@ while True:
         conversation_history = conversation_history[-maximum_history_messages:]  #behält nur die letzten 20 Nachrichten
 
         #frage und Antwort speichern (Langzeitgedächtnis)
-        complete_chat_history.append({
-            "role": "user",
-            "content": user_message
-        })
+        if long_term_memory_enabled:
+            complete_chat_history.append({
+                "role": "user",
+                "content": user_message
+            })
 
-        complete_chat_history.append({
-            "role": "assistant",
-            "content": answer
-        })
+            complete_chat_history.append({
+                "role": "assistant",
+                "content": answer
+            })
 
-        #Gesprächsverlauf dauerhaft in der JSON-Datei speichern
-        with open(chat_history_file, "w", encoding="utf-8") as file:
-            json.dump(complete_chat_history, file, ensure_ascii=False, indent=4)    #ensure_ascii=False = Erhält Umlaute und Sonderzeichen
-                                                                                    #indent=4 = Rückt die JSON-Daten mit 4 Leerzeichen ein
+            #Gesprächsverlauf dauerhaft in der JSON-Datei speichern
+            with open(chat_history_file, "w", encoding="utf-8") as file:
+                json.dump(complete_chat_history, file, ensure_ascii=False, indent=4)    #ensure_ascii=False = Erhält Umlaute und Sonderzeichen
+                                                                                        #indent=4 = Rückt die JSON-Daten mit 4 Leerzeichen ein
 
     #Fehler bei der HTTP-Anfrage
     except requests.exceptions.RequestException:

@@ -242,7 +242,7 @@ file_exists() = Überprüft, ob eine Datei existiert und gibt true oder false zu
 mouse_passthrough_polygon = Definiert den Bereich eines Fensters, der Mausinteraktionen empfängt. Außerhalb dieses Bereichs werden Mausklicks durchgelassen
 PackedVector2Array() = Speichert mehrere zweidimensionale Koordinaten in einem Array
 
-Godot TCP(Transmission Control Protocol) = Netzwerkprotokoll zur zuverlässigen und geordneten Übertragung von Daten zwischen Programmen)
+Godot TCP(Transmission Control Protocol) = Netzwerkprotokoll zur zuverlässigen und geordneten Übertragung von Daten zwischen Programmen(Überträgt Daten in Form eines Byte-Datenstroms)
 StreamPeerTCP = Godot-Klasse zum Senden und Empfangen von TCP-Daten
 StreamPeerTCP.new() = Erstellt eine neue TCP-Kommunikationsschnittstelle
 connect_to_host() = Startet den Verbindungsaufbau zu einem Server
