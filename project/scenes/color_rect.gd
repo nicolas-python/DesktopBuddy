@@ -357,6 +357,8 @@ func change_long_term_memory(is_enabled: bool) -> void:
 		chat_connection.put_data(("long_term_memory:" + str(long_term_memory_enabled)).to_utf8_buffer())	#Sendet den aktuellen Zustand an Python
 	else:
 		print("Keine Verbindung zur KI")
+	
+	save_settings()
 
 #Standardeinstellungen wiederherstellen
 func reset_settings(is_enabled: bool) -> void:
@@ -397,6 +399,10 @@ func reset_settings(is_enabled: bool) -> void:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterCheckButton.set_pressed_no_signal(true)
 		change_activity_counter_visibility(true)
 
+		#Langzeitgedächtnis
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/LongTermMemoryCheckButton.set_pressed_no_signal(true)
+		change_long_term_memory(true)
+
 		is_loading_settings = false
 		save_settings()
 
@@ -417,6 +423,7 @@ func save_settings() -> void:
 	settings_file.set_value("settings", "waking_up_duration", waking_up_duration)
 	settings_file.set_value("settings", "always_on_top", get_window().always_on_top)
 	settings_file.set_value("settings", "activity_counter_visible", $ActivityLabel.visible)
+	settings_file.set_value("settings", "long_term_memory_enabled", long_term_memory_enabled)
 	
 	var save_result: Error = settings_file.save(settings_file_path)
 	if save_result == OK:
@@ -472,6 +479,11 @@ func load_settings() -> void:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterCheckButton.set_pressed_no_signal(saved_activity_counter_visible)
 		change_activity_counter_visibility(saved_activity_counter_visible)
 
+		#Langzeitgedächtnis
+		var saved_long_term_memory_enabled: bool = settings_file.get_value("settings", "long_term_memory_enabled", true)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/LongTermMemoryCheckButton.set_pressed_no_signal(saved_long_term_memory_enabled)
+		change_long_term_memory(saved_long_term_memory_enabled)
+		
 		is_loading_settings = false
 	else:
 		print("Keine Einstellungen geladen")
