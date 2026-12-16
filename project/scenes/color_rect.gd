@@ -65,6 +65,16 @@ func change_state(new_state: BuddyState) -> void:
 #Charakterauswahl
 var selected_character: String = "clippy"
 
+#Charakter wechseln
+func change_character(selected_index: int) -> void:
+	match selected_index:
+		0:
+			selected_character = "clippy"
+		1:
+			selected_character = "BMW E39"
+
+	load_character_textures()
+
 #bilder von Buddy
 var idle_texture: Texture2D
 var blinking_texture: Texture2D
@@ -594,6 +604,8 @@ func _ready() -> void:
 	#gedächnis an aus
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/LongTermMemoryCheckButton.toggled.connect(change_long_term_memory)
 
+	#charakterauswahl
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.item_selected.connect(change_character)
 
 	load_settings()
 	load_autostart()
