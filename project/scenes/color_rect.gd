@@ -74,6 +74,31 @@ func change_character(selected_index: int) -> void:
 			selected_character = "BMW E39"
 
 	load_character_textures()
+	update_activity_counter_style()
+
+#Design des Aktivitätszählers anpassen
+func update_activity_counter_style() -> void:
+	match selected_character:
+		"clippy":
+			$ActivityLabel.position = Vector2(233.655, -86.091)
+			$ActivityLabel.size = Vector2(256.203, 123.214)
+			$ActivityLabel.rotation_degrees = 4.9
+			$ActivityLabel.add_theme_color_override("font_color", Color("#110000"))
+			$ActivityLabel.remove_theme_stylebox_override("normal")
+		"BMW E39":
+			$ActivityLabel.position = Vector2(-250, 350)
+			$ActivityLabel.size = Vector2(500, 60)
+			$ActivityLabel.rotation_degrees = 0.0
+			$ActivityLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER #Zahl horizontal zentrieren
+			$ActivityLabel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER #Zahl vertikal zentrieren
+			$ActivityLabel.add_theme_color_override("font_color", Color("#ffffff"))
+
+			#Hintergrund des Aktivitätszählers
+			var background_style: StyleBoxFlat = StyleBoxFlat.new()
+			background_style.bg_color = Color("#0055cc80")	#50 % Deckkraft
+			background_style.set_corner_radius_all(40) 			#abgerundete Eckenken ab
+
+			$ActivityLabel.add_theme_stylebox_override("normal", background_style) #Weist dem Aktivitätszähler den neuen Hintergrund zu
 
 #bilder von Buddy
 var idle_texture: Texture2D
