@@ -75,12 +75,13 @@ func change_character(selected_index: int) -> void:
 
 	load_character_textures()
 	update_activity_counter_style()
+	save_settings()
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
 	match selected_character:
 		"clippy":
-			$ActivityLabel.position = Vector2(233.655, -86.091)
+			$ActivityLabel.position = Vector2(218.655, -86.091)
 			$ActivityLabel.size = Vector2(256.203, 123.214)
 			$ActivityLabel.rotation_degrees = 4.9
 			$ActivityLabel.add_theme_color_override("font_color", Color("#110000"))
@@ -465,6 +466,10 @@ func reset_settings(is_enabled: bool) -> void:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/LongTermMemoryCheckButton.set_pressed_no_signal(true)
 		change_long_term_memory(true)
 
+		#Charakterauswahl
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(0)
+		change_character(0)
+
 		is_loading_settings = false
 		save_settings()
 
@@ -486,6 +491,7 @@ func save_settings() -> void:
 	settings_file.set_value("settings", "always_on_top", get_window().always_on_top)
 	settings_file.set_value("settings", "activity_counter_visible", $ActivityLabel.visible)
 	settings_file.set_value("settings", "long_term_memory_enabled", long_term_memory_enabled)
+	settings_file.set_value("settings", "selected_character", selected_character)
 	
 	var save_result: Error = settings_file.save(settings_file_path)
 	if save_result == OK:
@@ -546,6 +552,20 @@ func load_settings() -> void:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/LongTermMemoryCheckButton.set_pressed_no_signal(saved_long_term_memory_enabled)
 		change_long_term_memory(saved_long_term_memory_enabled)
 		
+		#Charakterauswahl
+		var saved_character: String = settings_file.get_value("settings", "selected_character", "clippy") #Lädt den gespeicherten Charakter; Standardwert ist Clippy
+
+		match saved_character:
+			"clippy":
+				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(0)
+				change_character(0)
+			"BMW E39":
+				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(1)
+				change_character(1)
+			_:		##Standardfall innerhalb von match; wird ausgeführt, wenn kein vorheriger Fall zutrifft(wie else if abfragen)
+				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(0)
+				change_character(0)
+
 		is_loading_settings = false
 	else:
 		print("Keine Einstellungen geladen")
