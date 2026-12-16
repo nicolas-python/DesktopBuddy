@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lq3wmckreto4"
-path="res://.godot/imported/buddy_blinzeln.png-14666c3967f1d48216780ddf2166af3c.ctex"
+uid="uid://bhqc0t8mkj284"
+path="res://.godot/imported/buddy_norm.png-93e1cab78d6531f05538a5d3f79699bf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/buddy_blinzeln.png"
-dest_files=["res://.godot/imported/buddy_blinzeln.png-14666c3967f1d48216780ddf2166af3c.ctex"]
+source_file="res://assets/textures/clippy/buddy_norm.png"
+dest_files=["res://.godot/imported/buddy_norm.png-93e1cab78d6531f05538a5d3f79699bf.ctex"]
 
 [params]
 

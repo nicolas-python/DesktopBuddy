@@ -61,15 +61,32 @@ func change_state(new_state: BuddyState) -> void:
 		return
 
 	current_state = new_state
-	
+
+#Charakterauswahl
+var selected_character: String = "clippy"
+
 #bilder von Buddy
 var idle_texture: Texture2D
-var blinking_texture: Texture2D = preload("res://assets/textures/buddy_blinzeln.png")
-var happy_texture: Texture2D = preload("res://assets/textures/buddy_happy.png")
-var tired_texture: Texture2D = preload("res://assets/textures/buddy_tired.png")
-var sleeping_texture: Texture2D = preload("res://assets/textures/buddy_slepping.png")
-var waking_up_texture: Texture2D = preload("res://assets/textures/buddy_waking_up.png")
-var thinking_texture: Texture2D = preload("res://assets/textures/buddy_thinking.png")
+var blinking_texture: Texture2D
+var happy_texture: Texture2D
+var tired_texture: Texture2D
+var sleeping_texture: Texture2D
+var waking_up_texture: Texture2D
+var thinking_texture: Texture2D
+
+#Texturen des ausgewählten Charakters laden
+func load_character_textures() -> void:
+	var texture_path: String = "res://assets/textures/" + selected_character + "/" #Setzt den Dateipfad aus dem Hauptordner und dem ausgewählten Charakterordner zusammen
+
+	idle_texture = load(texture_path + "buddy_norm.png") 			#load() = Lädt eine Ressource während der Laufzeit
+	blinking_texture = load(texture_path + "buddy_blinzeln.png")
+	happy_texture = load(texture_path + "buddy_happy.png")
+	tired_texture = load(texture_path + "buddy_tired.png")
+	sleeping_texture = load(texture_path + "buddy_slepping.png")
+	waking_up_texture = load(texture_path + "buddy_waking_up.png")
+	thinking_texture = load(texture_path + "buddy_thinking.png")
+
+	update_buddy()
 
 #aktuellen Zustand von Buddy
 func update_buddy() -> void:
@@ -500,7 +517,7 @@ func load_settings() -> void:
 
 #start von buddy 
 func _ready() -> void:
-	idle_texture = texture
+	load_character_textures()
 	original_scale = scale #orginale größe Programmstart
 	get_window().mode = Window.MODE_WINDOWED
 	get_window().min_size = Vector2i(256, 256)  #Kleinste erlaubte Fenstergröße

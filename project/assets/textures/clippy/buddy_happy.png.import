@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkpbib4nk8xf3"
-path="res://.godot/imported/buddy_reacting.png-f68760413be9e1bed6581cbb7b03078b.ctex"
+uid="uid://b8jigtf173ras"
+path="res://.godot/imported/buddy_happy.png-092016057525c9b9ef001f1b085a6cb2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/buddy_reacting.png"
-dest_files=["res://.godot/imported/buddy_reacting.png-f68760413be9e1bed6581cbb7b03078b.ctex"]
+source_file="res://assets/textures/clippy/buddy_happy.png"
+dest_files=["res://.godot/imported/buddy_happy.png-092016057525c9b9ef001f1b085a6cb2.ctex"]
 
 [params]
 

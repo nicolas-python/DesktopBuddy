@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxuk0wvsnlfuj"
-path="res://.godot/imported/buddy_slepping.png-54ccb3b175870d98aefc1732d8d484b6.ctex"
+uid="uid://lq3wmckreto4"
+path="res://.godot/imported/buddy_blinzeln.png-39fa2b5aa0328b34bf77fca6141ba335.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/buddy_slepping.png"
-dest_files=["res://.godot/imported/buddy_slepping.png-54ccb3b175870d98aefc1732d8d484b6.ctex"]
+source_file="res://assets/textures/clippy/buddy_blinzeln.png"
+dest_files=["res://.godot/imported/buddy_blinzeln.png-39fa2b5aa0328b34bf77fca6141ba335.ctex"]
 
 [params]
 
