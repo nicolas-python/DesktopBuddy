@@ -10,3 +10,6 @@
 
 #Python-Cache
 __pycache__/
+
+#Geschützte Charaktertexturen (Probleme bei der Bildgenerierung; vorsichtshalber nur lokal verwenden)
+project/assets/textures/scrat/
