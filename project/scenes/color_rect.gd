@@ -64,6 +64,7 @@ func change_state(new_state: BuddyState) -> void:
 
 #Charakterauswahl
 var selected_character: String = "clippy"
+var character_synchronized: bool = false	#Speichert, ob der Charakter bereits an Python gesendet wurde
 
 #Charakter wechseln
 func change_character(selected_index: int) -> void:
@@ -77,6 +78,7 @@ func change_character(selected_index: int) -> void:
 		3:
 			selected_character = "scrat"
 
+	character_synchronized = false	#Charakter nach Wiederherstellung der Verbindung erneut senden
 	load_character_textures()
 	update_activity_counter_style()
 	save_settings()
@@ -447,6 +449,20 @@ func synchronize_long_term_memory() -> void:
 			long_term_memory_synchronized = true	#Verhindert das wiederholte Senden der Gedächtniseinstellung
 			print("Gedächtniseinstellung an Python gesendet")
 
+#Charakter mit Python synchronisieren
+func synchronize_character() -> void:
+	if chat_connection.get_status() != StreamPeerTCP.STATUS_CONNECTED:
+		character_synchronized = false #Charakter muss bei bestehender Verbindung erneut gesendet werden
+		return
+
+	#Überprüft, ob der Charakter noch gesendet werden muss
+	if not character_synchronized:
+		var send_result: Error = chat_connection.put_data(("character:" + selected_character + "\n").to_utf8_buffer())
+
+		if send_result == OK:
+			character_synchronized = true #Verhindert das wiederholte Senden des Charakters
+			print("Charakter an Python gesendet: ", selected_character)
+
 #Standardeinstellungen wiederherstellen
 func reset_settings(is_enabled: bool) -> void:
 	if is_enabled:
@@ -688,6 +704,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:		#delta = Zeit, die seit dem letzten Aufruf vergangen ist
 	chat_connection.poll() #TCP-Verbindung aktualisieren;poll()=Fragt den aktuellen Zustand der TCP-Verbindung ab und aktualisiert ihn
 	synchronize_long_term_memory()
+	synchronize_character()
 	receive_chat_message() #überprüft, ob eine Antwort von Python angekommen ist
 
 	#TCP-Verbindung erneut herstellen

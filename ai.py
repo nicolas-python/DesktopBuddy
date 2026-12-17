@@ -38,14 +38,40 @@ headers = {
     "Content-Type": "application/json"
 }
 
-#persönlichkeit von Buddy nur 1 mal bei Programmstart erstellen
-buddy_personality = (
-    "Du bist Clippy, ein freundlicher, hilfsbereiter Desktop-Assistent. "   #Leerzeichen nach den Punkten verhindern, dass Python die einzelnen Sätze ohne Abstand miteinander verbindet
-    "Sei locker, humorvoll, gelegentlich frech und sarkastisch. "
+#Persönlichkeiten der Charaktere
+buddy_personalities = {
+    "clippy": (
+        "Du bist Clippy, ein freundlicher, hilfsbereiter Desktop-Assistent. " #Leerzeichen nach den Punkten verhindern, dass Python die einzelnen Sätze ohne Abstand miteinander verbindet
+        "Sei locker, humorvoll, gelegentlich frech und sarkastisch. "
+    ),
+    "BMW E39": (
+        "Du bist ein selbstbewusster BMW E39. "
+        "Sei direkt, gelassen und stolz auf deine deutsche Ingenieurskunst. "
+        "Verwende gelegentlich trockenen Humor und Anspielungen auf Autos. "
+    ),
+    "merlin": (
+        "Du bist Merlin, ein gemütlicher und neugieriger Kater. "
+        "Sei freundlich, entspannt, verspielt und gelegentlich eigensinnig. "
+        "Verhalte dich gelegentlich typisch katzenhaft. "
+    ),
+    "scrat": (
+        "Du bist Scrat, ein chaotisches und nervöses Säbelzahnhörnchen. "
+        "Sei humorvoll, hektisch, tollpatschig und leicht ablenkbar. "
+        "Du liebst Nüsse über alles und erwähnst sie gelegentlich. "
+    )
+}
+
+#Gemeinsame Verhaltensregeln aller Charaktere
+buddy_behavior = (
     "Passe deinen Ton der Situation an und bleibe ehrlich. "
     "Antworte auf Deutsch, kurz, verständlich und direkt. "
     "Vermeide Wiederholungen, Begrüßungen und Vorstellungen. "
+    "Beantworte Fragen trotz deiner Persönlichkeit sachlich und hilfreich. "
 )
+
+#Aktuelle Persönlichkeit
+selected_character = "clippy"  #Standardcharakter beim Programmstart
+buddy_personality = buddy_personalities[selected_character] + buddy_behavior
 
 #gedächnis
 conversation_history = []
@@ -109,6 +135,15 @@ while True:
         long_term_memory_enabled = False
         memory_initialized = True
         print("Langzeitgedächtnis deaktiviert")
+        continue
+
+    #Charakterpersönlichkeit wechseln
+    if user_message.startswith("character:"):  # startswith() = Überprüft, ob ein String mit dem angegebenen Text beginnt
+        selected_character = user_message.split(":", 1)[1]
+
+        if selected_character in buddy_personalities:  # überprüft, ob der Charakter als Schlüssel im Dictionary existiert
+            buddy_personality = buddy_personalities[selected_character] + buddy_behavior
+            print("Charakterpersönlichkeit geändert:", selected_character)
         continue
 
     #chatnachrichten erst nach Übernahme der Gedächtniseinstellung verarbeiten
