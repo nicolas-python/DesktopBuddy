@@ -72,6 +72,8 @@ func change_character(selected_index: int) -> void:
 			selected_character = "clippy"
 		1:
 			selected_character = "BMW E39"
+		2:
+			selected_character = "merlin"
 
 	load_character_textures()
 	update_activity_counter_style()
@@ -93,13 +95,21 @@ func update_activity_counter_style() -> void:
 			$ActivityLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER #Zahl horizontal zentrieren
 			$ActivityLabel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER #Zahl vertikal zentrieren
 			$ActivityLabel.add_theme_color_override("font_color", Color("#ffffff"))
-
+		
 			#Hintergrund des Aktivitätszählers
 			var background_style: StyleBoxFlat = StyleBoxFlat.new()
 			background_style.bg_color = Color("#0055cc80")	#50 % Deckkraft
 			background_style.set_corner_radius_all(40) 			#abgerundete Eckenken ab
-
+			
 			$ActivityLabel.add_theme_stylebox_override("normal", background_style) #Weist dem Aktivitätszähler den neuen Hintergrund zu
+		"merlin":
+			$ActivityLabel.position = Vector2(135, 450)
+			$ActivityLabel.size = Vector2(200, 60)
+			$ActivityLabel.rotation_degrees = 0.0
+			$ActivityLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			$ActivityLabel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			$ActivityLabel.add_theme_color_override("font_color", Color("#ffffff"))
+			$ActivityLabel.remove_theme_stylebox_override("normal")
 
 #bilder von Buddy
 var idle_texture: Texture2D
@@ -562,6 +572,9 @@ func load_settings() -> void:
 			"BMW E39":
 				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(1)
 				change_character(1)
+			"merlin":
+				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(2)
+				change_character(2)
 			_:		##Standardfall innerhalb von match; wird ausgeführt, wenn kein vorheriger Fall zutrifft(wie else if abfragen)
 				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(0)
 				change_character(0)
