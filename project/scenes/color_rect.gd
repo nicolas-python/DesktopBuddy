@@ -230,7 +230,9 @@ func update_chat_position() -> void:
 			chat_offset = Vector2i(100, -200)
 		"BMW E39":
 			chat_offset = Vector2i(110, -170)
-
+		"merlin":
+			chat_offset = Vector2i(130, -200)
+			
 	var chat_position: Vector2i = get_window().position + chat_offset
 
 	if $"../ChatWindow".position != chat_position:
