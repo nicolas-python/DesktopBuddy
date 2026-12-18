@@ -228,6 +228,8 @@ func update_chat_position() -> void:
 	match selected_character:
 		"clippy":
 			chat_offset = Vector2i(100, -200)
+		"BMW E39":
+			chat_offset = Vector2i(110, -170)
 
 	var chat_position: Vector2i = get_window().position + chat_offset
 
