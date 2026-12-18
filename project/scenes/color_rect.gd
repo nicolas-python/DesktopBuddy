@@ -223,7 +223,13 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 
 #Position der Sprechblase aktualisieren
 func update_chat_position() -> void:
-	var chat_position: Vector2i = get_window().position + Vector2i(100, -200)
+	var chat_offset: Vector2i = Vector2i(100, -200) #Standardabstand der Sprechblase zum Buddy-Fenster
+
+	match selected_character:
+		"clippy":
+			chat_offset = Vector2i(100, -200)
+
+	var chat_position: Vector2i = get_window().position + chat_offset
 
 	if $"../ChatWindow".position != chat_position:
 		$"../ChatWindow".position = chat_position
