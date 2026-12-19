@@ -77,6 +77,10 @@ func change_character(selected_index: int) -> void:
 			selected_character = "merlin"
 		3:
 			selected_character = "scrat"
+		4:
+			print("Eigenen Charakter erstellen ausgewählt")
+			$CustomCharacterWindow.popup_centered()		#popup_centered() = Öffnet das Fenster und zentriert es automatisch
+			return #Beendet die Funktion, ohne den aktuellen Charakter zu verändern
 
 	character_synchronized = false	#Charakter nach Wiederherstellung der Verbindung erneut senden
 	load_character_textures()
