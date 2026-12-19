@@ -201,6 +201,13 @@ BBCode (Bulletin Board Code) = Eine einfache Auszeichnungssprache zur Formatieru
 BBCode Enabled = Aktiviert die Verarbeitung von BBCode innerhalb eines RichTextLabel in Godot
 
 ### Godot-Befehle
+F1 = Öffnet die integrierte Godot-Dokumentation
+Strg + Leertaste = Öffnet die automatische Codevervollständigung und zeigt verfügbare Befehle und Eigenschaften an
+Properties = Eigenschaften einer Klasse
+Methods = Methoden (Funktionen) einer Klasse
+Signals = Signale, die bei bestimmten Ereignissen ausgelöst werden
+Enumerations (Enum) = Auflistung festgelegter Auswahlmöglichkeiten
+
 var = Deklariert eine Variable, deren Wert verändert werden kann
 const = Deklariert eine Konstante, deren Wert nicht neu zugewiesen werden kann
 ConfigFile = Godot-Klasse zum Speichern und Laden von Konfigurationsdaten
@@ -256,6 +263,12 @@ STATUS_ERROR = Ein Verbindungsfehler ist aufgetreten
 disconnect_from_host() = Trennt die bestehende TCP-Verbindung
 to_utf8_buffer() = Wandelt Text in UTF-8-Bytes um
 put_data() = Sendet Bytes über die bestehende TCP-Verbindung
+
+content_scale_size = Legt die Basisauflösung für die Skalierung des Fensterinhalts fest
+content_scale_mode = Bestimmt, wie der Fensterinhalt skaliert wird
+CONTENT_SCALE_MODE_VIEWPORT = Vergrößert das fertig gerenderte Bild, wodurch es pixelig oder unscharf werden kann
+CONTENT_SCALE_MODE_CANVAS_ITEMS = Rendert die einzelnen UI-Elemente direkt in der Zielauflösung, wodurch insbesondere Texte schärfer bleiben
+size = Legt die tatsächliche Fenstergröße in Pixeln fest
 
 project_folder = Path(__file__).parent
     - Path(...)	Macht aus einem Pfad ein Path-Objekt

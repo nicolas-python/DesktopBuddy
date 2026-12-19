@@ -336,7 +336,7 @@ func change_buddy_size(selected_size: float) -> void:
 	
 	#Sprechblase an die Größe von Buddy anpassen
 	$"../ChatWindow".content_scale_size = Vector2i(400, 400)
-	$"../ChatWindow".content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	$"../ChatWindow".content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	$"../ChatWindow".size = Vector2i(Vector2(400, 400) * size_multiplier)
 
 	#Mausbereich an die Größe der Sprechblase anpassen
