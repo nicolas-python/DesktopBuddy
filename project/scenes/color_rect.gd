@@ -235,7 +235,8 @@ func update_chat_position() -> void:
 		"scrat":
 			chat_offset = Vector2i(140, -190)
 			
-	var chat_position: Vector2i = get_window().position + chat_offset
+	var size_multiplier: float = get_window().size.x / 256.0 #Berechnet den aktuellen Größenfaktor von Buddy
+	var chat_position: Vector2i = get_window().position + Vector2i(Vector2(chat_offset) * size_multiplier) #Passt den Abstand proportional an die Größe von Buddy an
 
 	if $"../ChatWindow".position != chat_position:
 		$"../ChatWindow".position = chat_position
@@ -332,6 +333,20 @@ func change_buddy_size(selected_size: float) -> void:
 	get_window().size = Vector2i(window_size, window_size) #Verändert die Fenstergröße
 	scale = original_scale * size_multiplier #Verändert die Größe von Buddy
 	position = Vector2(window_size / 2.0, window_size / 2.0) #position buddy
+	
+	#Sprechblase an die Größe von Buddy anpassen
+	$"../ChatWindow".content_scale_size = Vector2i(400, 400)
+	$"../ChatWindow".content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	$"../ChatWindow".size = Vector2i(Vector2(400, 400) * size_multiplier)
+
+	#Mausbereich an die Größe der Sprechblase anpassen
+	$"../ChatWindow".mouse_passthrough_polygon = PackedVector2Array([
+		Vector2(0, 0),
+		Vector2(400, 0) * size_multiplier,
+		Vector2(400, 250) * size_multiplier,
+		Vector2(0, 250) * size_multiplier
+	])
+
 	save_settings()
 	
 #Vordergrundmodus von Buddy verändern

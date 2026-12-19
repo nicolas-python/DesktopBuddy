@@ -241,6 +241,8 @@ FileAccess = Godot-Klasse zum Lesen, Schreiben und Überprüfen von Dateien
 file_exists() = Überprüft, ob eine Datei existiert und gibt true oder false zurück
 mouse_passthrough_polygon = Definiert den Bereich eines Fensters, der Mausinteraktionen empfängt. Außerhalb dieses Bereichs werden Mausklicks durchgelassen
 PackedVector2Array() = Speichert mehrere zweidimensionale Koordinaten in einem Array
+Vector2i = Zweidimensionaler Vektor mit ganzzahligen X- und Y-Koordinaten
+Vector2 = Zweidimensionaler Vektor mit X- und Y-Koordinaten als Kommazahlen
 
 Godot TCP(Transmission Control Protocol) = Netzwerkprotokoll zur zuverlässigen und geordneten Übertragung von Daten zwischen Programmen(Überträgt Daten in Form eines Byte-Datenstroms)
 StreamPeerTCP = Godot-Klasse zum Senden und Empfangen von TCP-Daten
