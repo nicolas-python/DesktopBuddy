@@ -392,7 +392,7 @@ text = "❌"
 title = "PNG-Bild auswählen"
 file_mode = 0
 access = 2
-filters = PackedStringArray("*.png")
+filters = PackedStringArray("*.png", "")
 use_native_dialog = true
 
 [node name="ChatWindow" type="Window" parent="." unique_id=1731637888]

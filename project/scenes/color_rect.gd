@@ -98,10 +98,41 @@ func select_character_texture(texture_state: String) -> void:
 	$CustomCharacterWindow/CharacterTextureFileDialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)	#current_dir=Aktuelles Verzeichnis des FileDialogs ;OS.get_system_dir()= Ermittelt den Pfad eines Systemordners
 	$CustomCharacterWindow/CharacterTextureFileDialog.popup_centered() 		#Öffnet den Dateiauswahldialog mittig
 
-#Ausgewählten Bildpfad dem Zustand zuordnen (customCharakter)
+#Ausgewähltes Bild überprüfen und Dateipfad zuordnen (customCharakter)
 func save_selected_texture(file_path: String) -> void:
-	selected_texture_paths[selected_texture_state] = file_path
-	print(selected_texture_paths)	#test
+	var selected_image: Image = Image.new() #Erstellt ein leeres Bildobjekt im Arbeitsspeicher, in das die Bilddaten zur Überprüfung geladen werden
+	var load_result: Error = selected_image.load(file_path)
+
+	if load_result != OK:
+		print("Das Bild konnte nicht geladen werden")
+		return
+		
+	selected_texture_paths[selected_texture_state] = file_path 	#Speichert den Dateipfad im Dictionary
+	print("Bild erfolgreich geladen: ", file_path)
+
+	#Dateiname und Statusanzeige aktualisieren (customCharakter)
+	match selected_texture_state:
+		"idle":
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/IdleTextureContainer/IdleTextureButton.text = file_path.get_file()		#get_file() = Gibt nur den Dateinamen inklusive Dateiendung zurück, ohne den restlichen Dateipfad
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/IdleTextureContainer/IdleTextureStatusLabel.text = "✅"
+		"blinking":
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/BlinkingTextureContainer/BlinkingTextureButton.text = file_path.get_file()
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/BlinkingTextureContainer/BlinkingTextureStatusLabel.text = "✅"
+		"happy":
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyTextureContainer/HappyTextureButton.text = file_path.get_file()
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyTextureContainer/HappyTextureStatusLabel.text = "✅"
+		"tired":
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredTextureContainer/TiredTextureButton.text = file_path.get_file()
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredTextureContainer/TiredTextureStatusLabel.text = "✅"
+		"sleeping":
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepingTextureContainer/SleepingTextureButton.text = file_path.get_file()
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepingTextureContainer/SleepingTextureStatusLabel.text = "✅"
+		"waking_up":
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpTextureContainer/WakingUpTextureButton.text = file_path.get_file()
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpTextureContainer/WakingUpTextureStatusLabel.text = "✅"
+		"thinking":
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureButton.text = file_path.get_file()
+			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureStatusLabel.text = "✅"
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
@@ -711,8 +742,14 @@ func _ready() -> void:
 	#Ausgewähltes Bild zur Verarbeitung weitergeben (customCharakter)
 	$CustomCharacterWindow/CharacterTextureFileDialog.file_selected.connect(save_selected_texture)
 
-	#Dateiauswahl für den Normalzustand verbinden(customCharakter)
+	#Dateiauswahl für den zustand verbinden(customCharakter)
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/IdleTextureContainer/IdleTextureButton.pressed.connect(select_character_texture.bind("idle"))
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/BlinkingTextureContainer/BlinkingTextureButton.pressed.connect(select_character_texture.bind("blinking"))
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyTextureContainer/HappyTextureButton.pressed.connect(select_character_texture.bind("happy"))	
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredTextureContainer/TiredTextureButton.pressed.connect(select_character_texture.bind("tired"))
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepingTextureContainer/SleepingTextureButton.pressed.connect(select_character_texture.bind("sleeping"))
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpTextureContainer/WakingUpTextureButton.pressed.connect(select_character_texture.bind("waking_up"))
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureButton.pressed.connect(select_character_texture.bind("thinking"))
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
