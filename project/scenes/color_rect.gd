@@ -98,6 +98,11 @@ func select_character_texture(texture_state: String) -> void:
 	$CustomCharacterWindow/CharacterTextureFileDialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)	#current_dir=Aktuelles Verzeichnis des FileDialogs ;OS.get_system_dir()= Ermittelt den Pfad eines Systemordners
 	$CustomCharacterWindow/CharacterTextureFileDialog.popup_centered() 		#Öffnet den Dateiauswahldialog mittig
 
+#Ausgewählten Bildpfad dem Zustand zuordnen (customCharakter)
+func save_selected_texture(file_path: String) -> void:
+	selected_texture_paths[selected_texture_state] = file_path
+	print(selected_texture_paths)	#test
+
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
 	match selected_character:
@@ -703,10 +708,11 @@ func _ready() -> void:
 	#CustomCharacterFenster schließen
 	$CustomCharacterWindow.close_requested.connect($CustomCharacterWindow.hide)
 	
+	#Ausgewähltes Bild zur Verarbeitung weitergeben (customCharakter)
+	$CustomCharacterWindow/CharacterTextureFileDialog.file_selected.connect(save_selected_texture)
+
 	#Dateiauswahl für den Normalzustand verbinden(customCharakter)
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/IdleTextureContainer/IdleTextureButton.pressed.connect(select_character_texture.bind("idle"))
-	#Testausgabe bei erfolgreicher Bildauswahl(customCharakter)
-	$CustomCharacterWindow/CharacterTextureFileDialog.file_selected.connect(func(file_path): print("Du hast ein Bild ausgewählt: ", file_path))
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
