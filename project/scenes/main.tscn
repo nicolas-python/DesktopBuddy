@@ -388,6 +388,13 @@ text = "Datei auswählen"
 layout_mode = 2
 text = "❌"
 
+[node name="CharacterTextureFileDialog" type="FileDialog" parent="Sprite2D/CustomCharacterWindow" unique_id=2018123883]
+title = "PNG-Bild auswählen"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png")
+use_native_dialog = true
+
 [node name="ChatWindow" type="Window" parent="." unique_id=1731637888]
 transparent_bg = true
 oversampling_override = 1.0

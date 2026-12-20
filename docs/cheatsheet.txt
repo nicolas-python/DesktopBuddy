@@ -180,6 +180,13 @@ Root Node : Der oberste Node einer Szene, dem weitere Nodes untergeordnet werden
 .tscn : Dateiformat zum Speichern von Szenen in Godot
 Transform -> Size = größe ändern
 UDP (User Datagram Protocol) = Netzwerkprotokoll zum schnellen Austausch von Nachrichten zwischen Programmen oder Computern ohne vorherigen Verbindungsaufbau und ohne garantierte Zustellung
+FileDialog = Öffnet ein Dialogfenster zum Auswählen von Dateien, Ordnern oder Speicherorten
+    File Mode = Legt fest, ob Dateien oder Ordner ausgewählt oder Dateien gespeichert werden sollen
+    Access = Legt fest, auf welche Dateibereiche zugegriffen werden darf
+    Filters = Legt fest, welche Dateitypen angezeigt werden
+    Use Native Dialog = Verwendet den Dateidialog des Betriebssystems
+    PackedStringArray = Ein Array, das ausschließlich Strings enthält und speichereffizient aufgebaut ist
+        *.png = Beliebiger Dateiname mit der Dateiendung .png
 
 ### Node-Typen
 ColorRect : Ein Rechteck, dessen Farbe und Größe man selbst bestimmen kann

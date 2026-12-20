@@ -66,6 +66,11 @@ func change_state(new_state: BuddyState) -> void:
 var selected_character: String = "clippy"
 var character_synchronized: bool = false	#Speichert, ob der Charakter bereits an Python gesendet wurde
 
+#Eigene Charaktere
+const custom_characters_path: String = "user://CustomCharacters/" #Speicherort für eigene Charaktere
+var selected_texture_state: String = ""
+var selected_texture_paths: Dictionary = {} 	#Speichert Dateipfade der Zustandsbilder
+
 #Charakter wechseln
 func change_character(selected_index: int) -> void:
 	match selected_index:
@@ -86,6 +91,12 @@ func change_character(selected_index: int) -> void:
 	load_character_textures()
 	update_activity_counter_style()
 	save_settings()
+
+#Dateiauswahl für ein Zustandsbild öffnen(customCharakter)
+func select_character_texture(texture_state: String) -> void:
+	selected_texture_state = texture_state												#OS.SYSTEM_DIR_DOWNLOADS= Konstante für den Downloads-Ordner
+	$CustomCharacterWindow/CharacterTextureFileDialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)	#current_dir=Aktuelles Verzeichnis des FileDialogs ;OS.get_system_dir()= Ermittelt den Pfad eines Systemordners
+	$CustomCharacterWindow/CharacterTextureFileDialog.popup_centered() 		#Öffnet den Dateiauswahldialog mittig
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
@@ -691,6 +702,11 @@ func _ready() -> void:
 	$SettingsWindow.close_requested.connect(close_settings_window)
 	#CustomCharacterFenster schließen
 	$CustomCharacterWindow.close_requested.connect($CustomCharacterWindow.hide)
+	
+	#Dateiauswahl für den Normalzustand verbinden(customCharakter)
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/IdleTextureContainer/IdleTextureButton.pressed.connect(select_character_texture.bind("idle"))
+	#Testausgabe bei erfolgreicher Bildauswahl(customCharakter)
+	$CustomCharacterWindow/CharacterTextureFileDialog.file_selected.connect(func(file_path): print("Du hast ein Bild ausgewählt: ", file_path))
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
