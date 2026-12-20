@@ -689,7 +689,9 @@ func _ready() -> void:
 
 	#Einstellungsfenster schlißen 
 	$SettingsWindow.close_requested.connect(close_settings_window)
-
+	#CustomCharacterFenster schließen
+	$CustomCharacterWindow.close_requested.connect($CustomCharacterWindow.hide)
+	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
 
