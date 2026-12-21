@@ -285,8 +285,11 @@ size_flags_horizontal = 3
 text = "Normalzustand:"
 
 [node name="IdleTextureButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/IdleTextureContainer" unique_id=4511531]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Datei auswählen"
+text_overrun_behavior = 5
+clip_text = true
 
 [node name="IdleTextureStatusLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/IdleTextureContainer" unique_id=196090626]
 layout_mode = 2
@@ -301,8 +304,11 @@ size_flags_horizontal = 3
 text = "Blinzeln:"
 
 [node name="BlinkingTextureButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/BlinkingTextureContainer" unique_id=607201504]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Datei auswählen"
+text_overrun_behavior = 5
+clip_text = true
 
 [node name="BlinkingTextureStatusLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/BlinkingTextureContainer" unique_id=87080920]
 layout_mode = 2
@@ -317,8 +323,11 @@ size_flags_horizontal = 3
 text = "Glücklich:"
 
 [node name="HappyTextureButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyTextureContainer" unique_id=134010475]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Datei auswählen"
+text_overrun_behavior = 5
+clip_text = true
 
 [node name="HappyTextureStatusLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/HappyTextureContainer" unique_id=1645011878]
 layout_mode = 2
@@ -333,8 +342,11 @@ size_flags_horizontal = 3
 text = "Müde:"
 
 [node name="TiredTextureButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredTextureContainer" unique_id=1000817359]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Datei auswählen"
+text_overrun_behavior = 5
+clip_text = true
 
 [node name="TiredTextureStatusLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/TiredTextureContainer" unique_id=542749590]
 layout_mode = 2
@@ -349,8 +361,11 @@ size_flags_horizontal = 3
 text = "Schlafend:"
 
 [node name="SleepingTextureButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepingTextureContainer" unique_id=35160877]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Datei auswählen"
+text_overrun_behavior = 5
+clip_text = true
 
 [node name="SleepingTextureStatusLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepingTextureContainer" unique_id=1608881894]
 layout_mode = 2
@@ -365,8 +380,11 @@ size_flags_horizontal = 3
 text = "Aufwachen:"
 
 [node name="WakingUpTextureButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpTextureContainer" unique_id=197739649]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Datei auswählen"
+text_overrun_behavior = 5
+clip_text = true
 
 [node name="WakingUpTextureStatusLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpTextureContainer" unique_id=167622853]
 layout_mode = 2
@@ -381,12 +399,21 @@ size_flags_horizontal = 3
 text = "Denken:"
 
 [node name="ThinkingTextureButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer" unique_id=1495733640]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Datei auswählen"
+text_overrun_behavior = 5
+clip_text = true
 
 [node name="ThinkingTextureStatusLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer" unique_id=2121642524]
 layout_mode = 2
 text = "❌"
+
+[node name="CreateCharacterButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=528809288]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+disabled = true
+text = "Charakter erstellen"
 
 [node name="CharacterTextureFileDialog" type="FileDialog" parent="Sprite2D/CustomCharacterWindow" unique_id=2018123883]
 title = "Open a File"

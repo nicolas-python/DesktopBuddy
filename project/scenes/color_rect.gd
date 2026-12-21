@@ -67,9 +67,20 @@ var selected_character: String = "clippy"
 var character_synchronized: bool = false	#Speichert, ob der Charakter bereits an Python gesendet wurde
 
 #Eigene Charaktere
-const custom_characters_path: String = "user://CustomCharacters/" #Speicherort für eigene Charaktere
+const custom_characters_path: String = "user://CustomCharacters/" #Lokaler Speicherort für eigene Charaktere auf dem Benutzer-PC
 var selected_texture_state: String = ""
 var selected_texture_paths: Dictionary = {} 	#Speichert Dateipfade der Zustandsbilder
+
+#Dateinamen der Zustandsbilder festlegen (customCharakter)
+const character_texture_names: Dictionary = {
+	"idle": "buddy_norm.png",
+	"blinking": "buddy_blinzeln.png",
+	"happy": "buddy_happy.png",
+	"tired": "buddy_tired.png",
+	"sleeping": "buddy_slepping.png",
+	"waking_up": "buddy_waking_up.png",
+	"thinking": "buddy_thinking.png"
+}
 
 #Charakter wechseln
 func change_character(selected_index: int) -> void:
@@ -134,6 +145,8 @@ func save_selected_texture(file_path: String) -> void:
 			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureButton.text = file_path.get_file()
 			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureStatusLabel.text = "✅"
 
+	update_create_character_button()
+
 #Charakternamen/Statusanzeige (customCharakter)
 func check_character_name(character_name: String) -> void:
 	character_name = character_name.strip_edges() #Entfernt Leerzeichen am Anfang und Ende
@@ -161,6 +174,70 @@ func check_character_name(character_name: String) -> void:
 		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "❌"
 	else:
 		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "✅"
+
+	update_create_character_button()
+
+#Speicherbutton bei vollständigen Eingaben freischalten (customCharakter)
+func update_create_character_button() -> void:
+	var name_valid: bool = $CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text == "✅"
+	var all_textures_selected: bool = selected_texture_paths.size() == 7
+
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CreateCharacterButton.disabled = not (name_valid and all_textures_selected)
+
+#Eigenen Charakter erstellen und speichern (customCharakter)
+func create_custom_character() -> void:
+	var character_name: String = $CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameLineEdit.text.strip_edges()
+
+	#Eingaben erneut überprüfen
+	check_character_name(character_name)
+	if $CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CreateCharacterButton.disabled:
+		return
+
+	var character_folder: String = custom_characters_path + character_name + "/"
+
+	#Charakterordner erstellen
+	var folder_result: Error = DirAccess.make_dir_recursive_absolute(character_folder)
+
+	if folder_result != OK:
+		print("Charakterordner konnte nicht erstellt werden")
+		return
+	
+	#bilder speichern
+	for texture_state in character_texture_names:
+		var source_path: String = selected_texture_paths[texture_state] #Ursprünglicher Dateipfad
+		var target_path: String = character_folder + character_texture_names[texture_state] #Neuer Dateipfad
+
+		var selected_image: Image = Image.new()
+		var load_result: Error = selected_image.load(source_path)
+
+		if load_result != OK:
+			print("Bild konnte nicht geladen werden: ", source_path)
+			remove_incomplete_character(character_folder)
+			return
+
+		var save_result: Error = selected_image.save_png(target_path) #Speichert das Bild als PNG
+
+		if save_result != OK:
+			print("Bild konnte nicht gespeichert werden: ", target_path)
+			remove_incomplete_character(character_folder)
+			return
+
+		print("Bild erfolgreich gespeichert: ", target_path)
+
+	print("Charakter erfolgreich erstellt: ", ProjectSettings.globalize_path(character_folder))
+	check_character_name(character_name)
+	$CustomCharacterWindow.hide()
+
+
+#Unvollständig gespeicherten Charakter entfernen (customCharakter)
+func remove_incomplete_character(character_folder: String) -> void:
+	for texture_state in character_texture_names:
+		var file_path: String = character_folder + character_texture_names[texture_state]
+
+		if FileAccess.file_exists(file_path):
+			DirAccess.remove_absolute(file_path)
+
+	DirAccess.remove_absolute(character_folder)
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
@@ -781,6 +858,8 @@ func _ready() -> void:
 	
 	#Charaktername (customCharakter)
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameLineEdit.text_changed.connect(check_character_name)
+	#Speicherbutton (customCharakter)
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CreateCharacterButton.pressed.connect(create_custom_character)
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
