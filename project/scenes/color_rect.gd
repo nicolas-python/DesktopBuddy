@@ -134,6 +134,34 @@ func save_selected_texture(file_path: String) -> void:
 			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureButton.text = file_path.get_file()
 			$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureStatusLabel.text = "✅"
 
+#Charakternamen/Statusanzeige (customCharakter)
+func check_character_name(character_name: String) -> void:
+	character_name = character_name.strip_edges() #Entfernt Leerzeichen am Anfang und Ende
+
+	#Reservierte Windows-Gerätenamen, die nicht als Datei- oder Ordnernamen verwendet werden dürfen (Details im Cheatsheet)
+	var reserved_names: Array[String] = [
+		"CON", "PRN", "AUX", "NUL",
+		"COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+		"LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+		"COM¹", "COM²", "COM³", "LPT¹", "LPT²", "LPT³"
+	]
+
+	#reservierten Buddy Namen
+	var existing_characters: Array[String] = ["clippy", "bmw e39", "merlin", "scrat"]
+
+	if character_name.is_empty() or not character_name.is_valid_filename():
+		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "❌"
+	elif character_name.get_slice(".", 0).strip_edges().to_upper() in reserved_names:	#to_upper() = Wandelt alle Buchstaben einer Zeichenkette in Großbuchstaben um;get_slice() = Teilt eine Zeichenkette anhand eines Trennzeichens auf und gibt den Abschnitt am angegebenen Index zurück
+		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "❌"
+	elif character_name.ends_with("."):
+		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "❌"
+	elif character_name.to_lower() in existing_characters:	#to_lower() = Wandelt alle Buchstaben einer Zeichenkette in Kleinbuchstaben um
+		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "❌"
+	elif DirAccess.dir_exists_absolute(custom_characters_path + character_name):	#dir_exists_absolute() = Überprüft, ob ein Ordner unter dem angegebenen Pfad existiert
+		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "❌"
+	else:
+		$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameStatusLabel.text = "✅"
+
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
 	match selected_character:
@@ -750,6 +778,9 @@ func _ready() -> void:
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/SleepingTextureContainer/SleepingTextureButton.pressed.connect(select_character_texture.bind("sleeping"))
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/WakingUpTextureContainer/WakingUpTextureButton.pressed.connect(select_character_texture.bind("waking_up"))
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/ThinkingTextureContainer/ThinkingTextureButton.pressed.connect(select_character_texture.bind("thinking"))
+	
+	#Charaktername (customCharakter)
+	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameLineEdit.text_changed.connect(check_character_name)
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)

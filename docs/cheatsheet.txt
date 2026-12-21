@@ -145,6 +145,25 @@ py -m PyInstaller --version = Installierte PyInstaller-Version anzeigen
 dist = Standardordner für fertig erstellte Programme
 
 
+### Reservierte Windows-Gerätenamen
+Diese Namen dürfen unter Windows nicht als normale Datei-oder Ordnernamen verwendet werden
+Groß- und Kleinschreibung spielen dabei keine Rolle
+
+Name | Bedeutung
+
+CON = Konsole
+PRN = Drucker
+AUX = Hilfsgerät
+NUL = Nullgerät (verwirft Daten)
+COM1–COM9 = Serielle Schnittstellen
+LPT1–LPT9 = Parallele Schnittstellen, beispielsweise für Drucker
+COM¹–COM³ = Alternative reservierte Schreibweisen
+LPT¹–LPT³ = Alternative reservierte Schreibweisen
+
+DesktopBuddy:
+Diese Namen werden bei der Erstellung eigener Charaktere  überprüft, um Fehler beim Erstellen der Charakterordner
+zu verhindern
+
 ### DesktopBuddy als EXE erstellen
 1. PyInstaller installieren:
 py -m pip install pyinstaller
