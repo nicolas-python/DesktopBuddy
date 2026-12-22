@@ -53,7 +53,7 @@ text = "12345"
 [node name="SettingsWindow" type="Window" parent="Sprite2D" unique_id=599782943]
 oversampling_override = 1.0
 title = "DesktopBuddy – Einstellungen"
-size = Vector2i(375, 300)
+size = Vector2i(410, 300)
 visible = false
 
 [node name="MarginContainer" type="MarginContainer" parent="Sprite2D/SettingsWindow" unique_id=1010094670]
@@ -230,6 +230,11 @@ text = "Langzeitgedächtnis"
 [node name="ClearChatHistoryCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=128456968]
 layout_mode = 2
 text = "Gesprächsverlauf löschen"
+
+[node name="CustomizeActivityCounterCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=2069655022]
+layout_mode = 2
+disabled = true
+text = "Aktivitätszähler anpassen (CustomCharakter)"
 
 [node name="CustomCharacterWindow" type="Window" parent="Sprite2D" unique_id=774100628]
 oversampling_override = 1.0

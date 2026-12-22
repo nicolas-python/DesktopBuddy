@@ -71,6 +71,7 @@ const custom_characters_path: String = "user://CustomCharacters/" #Lokaler Speic
 var selected_texture_state: String = ""			#Merkt sich, für welchen Zustand ein Bild ausgewählt wird
 var selected_texture_paths: Dictionary = {} 	#Speichert Dateipfade der Zustandsbilder
 var custom_character_names: Array[String] = []  #Speichert die Namen eigener Charaktere
+var activity_counter_edit_mode: bool = false	#Aktivitätszähler bearbeiten (customCharakter)
 
 #Dateinamen der Zustandsbilder festlegen (customCharakter)
 const character_texture_names: Dictionary = {
@@ -100,7 +101,9 @@ func change_character(selected_index: int) -> void:
 			return #Beendet die Funktion, ohne den aktuellen Charakter zu verändern
 		_:
 			selected_character = custom_character_names[selected_index - 5] #Wählt den eigenen Charakter aus
-
+	#nur bei custom charakteren erlauben
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeActivityCounterCheckButton.disabled = not (selected_character in custom_character_names)
+	
 	character_synchronized = false	#Charakter nach Wiederherstellung der Verbindung erneut senden
 	load_character_textures()
 	update_activity_counter_style()
@@ -266,6 +269,11 @@ func find_custom_characters() -> void:
 
 	for character_name in custom_character_names:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.add_item(character_name)	#add_item() = Fügt den jeweiligen wert als neuen Eintrag zum Auswahlmenü hinzu
+
+#Bearbeitungsmodus des Aktivitätszählers ändern (customCharakter)
+func change_activity_counter_edit_mode(is_enabled: bool) -> void:
+	activity_counter_edit_mode = is_enabled
+	print("Aktivitätszähler bearbeiten: ", activity_counter_edit_mode) #Test
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
@@ -918,6 +926,8 @@ func _ready() -> void:
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameLineEdit.text_changed.connect(check_character_name)
 	#Speicherbutton (customCharakter)
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CreateCharacterButton.pressed.connect(create_custom_character)
+	#Aktivitätszähler bearbeiten (customCharakter)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeActivityCounterCheckButton.toggled.connect(change_activity_counter_edit_mode)
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
