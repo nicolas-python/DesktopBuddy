@@ -844,8 +844,14 @@ func load_settings() -> void:
 				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(3)
 				change_character(3)
 			_:		##Standardfall innerhalb von match; wird ausgeführt, wenn kein vorheriger Fall zutrifft(wie else if abfragen)
-				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(0)
-				change_character(0)
+				#Gespeicherten eigenen Charakter wiederherstellen (customCharakter)
+				if saved_character in custom_character_names:
+					var character_index: int = custom_character_names.find(saved_character) + 5	#find() = Sucht einen Wert innerhalb einer Liste und gibt dessen Index zurück
+					$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(character_index)
+					change_character(character_index)
+				else:
+					$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(0)
+					change_character(0)
 
 		is_loading_settings = false
 	else:
