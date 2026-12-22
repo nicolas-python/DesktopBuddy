@@ -239,6 +239,26 @@ func remove_incomplete_character(character_folder: String) -> void:
 
 	DirAccess.remove_absolute(character_folder)
 
+#Gespeicherte Charaktere suchen (customCharakter)
+func find_custom_characters() -> void:
+	if not DirAccess.dir_exists_absolute(custom_characters_path):
+		return
+
+	var character_folders: PackedStringArray = DirAccess.get_directories_at(custom_characters_path)	#get_directories_at()= Gibt alle Unterordner eines angegebenen Ordners zurück
+
+	for character_name in character_folders:
+		var character_folder: String = custom_characters_path + character_name + "/"
+		var all_textures_exist: bool = true
+
+		#Überprüft, ob alle sieben Bilder vorhanden sind
+		for texture_state in character_texture_names:
+			if not FileAccess.file_exists(character_folder + character_texture_names[texture_state]):
+				all_textures_exist = false
+				break
+
+		if all_textures_exist:
+			print("Eigener Charakter gefunden: ", character_name) #Test
+
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
 	match selected_character:
@@ -900,6 +920,7 @@ func _ready() -> void:
 	#charakterauswahl
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.item_selected.connect(change_character)
 
+	find_custom_characters()
 	load_settings()
 	load_autostart()
 
