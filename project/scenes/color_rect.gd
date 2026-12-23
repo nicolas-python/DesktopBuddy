@@ -277,6 +277,28 @@ func find_custom_characters() -> void:
 func change_activity_counter_edit_mode(is_enabled: bool) -> void:
 	activity_counter_edit_mode = is_enabled
 
+#Position des Aktivitätszählers speichern (customCharakter)
+func save_custom_activity_counter_position() -> void:
+	if selected_character not in custom_character_names:
+		return
+
+	var character_settings_path: String = custom_characters_path + selected_character + "/settings.cfg"
+	var character_settings: ConfigFile = ConfigFile.new()
+
+	character_settings.load(character_settings_path) #vorhandene Einstellungen laden
+	character_settings.set_value("activity_counter", "position", $ActivityLabel.position) #Speichert die Position des Aktivitätszählers
+	character_settings.save(character_settings_path) #Speichert die Einstellungen in der Datei
+
+#Position des Aktivitätszählers laden (customCharakter)
+func load_custom_activity_counter_position() -> void:
+	var character_settings_path: String = custom_characters_path + selected_character + "/settings.cfg"
+	var character_settings: ConfigFile = ConfigFile.new()
+
+	if character_settings.load(character_settings_path) == OK:
+		$ActivityLabel.position = character_settings.get_value("activity_counter", "position", Vector2(0, 0))
+	else:
+		$ActivityLabel.position = Vector2(0, 0)#Standardposition
+
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
 	match selected_character:
@@ -320,6 +342,16 @@ func update_activity_counter_style() -> void:
 			background_style.bg_color = Color("#65432180")
 			background_style.set_corner_radius_all(40)
 			$ActivityLabel.add_theme_stylebox_override("normal", background_style)
+		#Aktivitätszähler für eigene Charaktere anpassen (customCharakter)
+		_:
+			if selected_character in custom_character_names:
+				$ActivityLabel.rotation_degrees = 0.0
+				$ActivityLabel.size = Vector2(250, 60)
+				$ActivityLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				$ActivityLabel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				$ActivityLabel.add_theme_color_override("font_color", Color("#000000"))
+				$ActivityLabel.remove_theme_stylebox_override("normal")
+				load_custom_activity_counter_position()
 
 #bilder von Buddy
 var idle_texture: Texture2D
@@ -430,6 +462,7 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 				else:
 					if activity_counter_dragging:
 						activity_counter_dragging = false
+						save_custom_activity_counter_position() #Position (customCharakter) speichern
 						return
 
 		if input_event is InputEventMouseMotion and activity_counter_dragging:
