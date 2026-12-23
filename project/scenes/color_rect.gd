@@ -71,7 +71,10 @@ const custom_characters_path: String = "user://CustomCharacters/" #Lokaler Speic
 var selected_texture_state: String = ""			#Merkt sich, für welchen Zustand ein Bild ausgewählt wird
 var selected_texture_paths: Dictionary = {} 	#Speichert Dateipfade der Zustandsbilder
 var custom_character_names: Array[String] = []  #Speichert die Namen eigener Charaktere
+#Aktivitätszähler bearbeiten (customCharakter)
 var activity_counter_edit_mode: bool = false	#Aktivitätszähler bearbeiten (customCharakter)
+var activity_counter_dragging: bool = false #Speichert, ob der Aktivitätszähler gerade verschoben wird
+var activity_counter_drag_offset: Vector2 = Vector2.ZERO #Speichert den Abstand zwischen Maus und Aktivitätszähler beim Anklicken
 
 #Dateinamen der Zustandsbilder festlegen (customCharakter)
 const character_texture_names: Dictionary = {
@@ -273,7 +276,6 @@ func find_custom_characters() -> void:
 #Bearbeitungsmodus des Aktivitätszählers ändern (customCharakter)
 func change_activity_counter_edit_mode(is_enabled: bool) -> void:
 	activity_counter_edit_mode = is_enabled
-	print("Aktivitätszähler bearbeiten: ", activity_counter_edit_mode) #Test
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
@@ -416,6 +418,25 @@ func count_input() -> void:
 	
 #Fenster Verschieben	
 func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gibt void = keine rückgabe
+	#Aktivitätszähler mit der Maus verschieben (customCharakter)
+	if activity_counter_edit_mode:
+		if input_event is InputEventMouseButton:
+			if input_event.button_index == MOUSE_BUTTON_LEFT:
+				if input_event.pressed:
+					if $ActivityLabel.get_rect().has_point(to_local(input_event.position)):
+						activity_counter_dragging = true
+						activity_counter_drag_offset = to_local(input_event.position) - $ActivityLabel.position
+						return
+				else:
+					if activity_counter_dragging:
+						activity_counter_dragging = false
+						return
+
+		if input_event is InputEventMouseMotion and activity_counter_dragging:
+			$ActivityLabel.position = to_local(input_event.position) - activity_counter_drag_offset
+			return
+
+	#Normale Mausinteraktionen
 	if input_event is InputEventMouseButton:
 		if input_event.button_index == MOUSE_BUTTON_LEFT and input_event.pressed:
 			if get_rect().has_point(to_local(input_event.position)):
