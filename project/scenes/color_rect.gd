@@ -104,6 +104,10 @@ func change_character(selected_index: int) -> void:
 			return #Beendet die Funktion, ohne den aktuellen Charakter zu verändern
 		_:
 			selected_character = custom_character_names[selected_index - 5] #Wählt den eigenen Charakter aus
+	#Bearbeitungsmodus beim Charakterwechsel deaktivieren (customCharakter)
+	change_activity_counter_edit_mode(false)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeActivityCounterCheckButton.set_pressed_no_signal(false)
+	
 	#nur bei custom charakteren erlauben
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeActivityCounterCheckButton.disabled = not (selected_character in custom_character_names)
 	
@@ -276,6 +280,9 @@ func find_custom_characters() -> void:
 #Bearbeitungsmodus des Aktivitätszählers ändern (customCharakter)
 func change_activity_counter_edit_mode(is_enabled: bool) -> void:
 	activity_counter_edit_mode = is_enabled
+	
+	if not is_enabled:
+		activity_counter_dragging = false
 
 #Position des Aktivitätszählers speichern (customCharakter)
 func save_custom_activity_counter_position() -> void:
