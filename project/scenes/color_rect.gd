@@ -284,7 +284,27 @@ func change_activity_counter_edit_mode(is_enabled: bool) -> void:
 	if not is_enabled:
 		activity_counter_dragging = false
 
+#Schriftfarbe des Aktivitätszählers ändern (customCharakter)
+func change_activity_counter_font_color(selected_color: Color) -> void:
+	if selected_character not in custom_character_names:
+		return
+
+	$ActivityLabel.add_theme_color_override("font_color", selected_color)
+	save_custom_activity_counter_font_color()
+
+#Schriftfarbe des Aktivitätszählers speichern (customCharakter)
+func save_custom_activity_counter_font_color() -> void:
+	if selected_character not in custom_character_names:
+		return
+
+	var character_settings_path: String = custom_characters_path + selected_character + "/settings.cfg"
+	var character_settings: ConfigFile = ConfigFile.new()
+
+	character_settings.load(character_settings_path)
+	character_settings.set_value("activity_counter", "font_color", $ActivityLabel.get_theme_color("font_color")) #Aktuelle Schriftfarbe speichern
+	character_settings.save(character_settings_path)
 #Position des Aktivitätszählers speichern (customCharakter)
+
 func save_custom_activity_counter_position() -> void:
 	if selected_character not in custom_character_names:
 		return
@@ -305,6 +325,17 @@ func load_custom_activity_counter_position() -> void:
 		$ActivityLabel.position = character_settings.get_value("activity_counter", "position", Vector2(0, 0))
 	else:
 		$ActivityLabel.position = Vector2(0, 0)#Standardposition
+
+#Schriftfarbe des Aktivitätszählers laden (customCharakter)
+func load_custom_activity_counter_font_color() -> void:
+	var character_settings_path: String = custom_characters_path + selected_character + "/settings.cfg"
+	var character_settings: ConfigFile = ConfigFile.new()
+
+	if character_settings.load(character_settings_path) == OK:
+		var saved_font_color: Color = character_settings.get_value("activity_counter", "font_color", Color("#000000"))
+		$ActivityLabel.add_theme_color_override("font_color", saved_font_color)
+	else:
+		$ActivityLabel.add_theme_color_override("font_color", Color("#000000")) #Standardfarbe
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
@@ -359,6 +390,10 @@ func update_activity_counter_style() -> void:
 				$ActivityLabel.add_theme_color_override("font_color", Color("#000000"))
 				$ActivityLabel.remove_theme_stylebox_override("normal")
 				load_custom_activity_counter_position()
+				load_custom_activity_counter_font_color()
+
+				#Schriftfarbe in die Farbauswahl übernehmen (customCharakter)
+				$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer/ActivityCounterFontColorPickerButton.color = $ActivityLabel.get_theme_color("font_color")
 
 #bilder von Buddy
 var idle_texture: Texture2D
@@ -989,6 +1024,8 @@ func _ready() -> void:
 	$CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CreateCharacterButton.pressed.connect(create_custom_character)
 	#Aktivitätszähler bearbeiten (customCharakter)
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeActivityCounterCheckButton.toggled.connect(change_activity_counter_edit_mode)
+	#Schriftfarbe des Aktivitätszählers (customCharakter)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer/ActivityCounterFontColorPickerButton.color_changed.connect(change_activity_counter_font_color)
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)

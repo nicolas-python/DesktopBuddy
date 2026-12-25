@@ -236,6 +236,20 @@ layout_mode = 2
 disabled = true
 text = "Aktivitätszähler anpassen (CustomCharakter)"
 
+[node name="ActivityCounterFontColorContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=815116522]
+custom_minimum_size = Vector2(40, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer" unique_id=1473348495]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Schriftfarbe des Aktivitätszählers"
+
+[node name="ActivityCounterFontColorPickerButton" type="ColorPickerButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer" unique_id=1946024984]
+custom_minimum_size = Vector2(30, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+
 [node name="CustomCharacterWindow" type="Window" parent="Sprite2D" unique_id=774100628]
 oversampling_override = 1.0
 title = "Eigenen Charakter erstellen"
