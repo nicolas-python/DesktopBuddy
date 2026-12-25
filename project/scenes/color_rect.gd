@@ -78,6 +78,8 @@ var activity_counter_drag_offset: Vector2 = Vector2.ZERO #Speichert den Abstand 
 #Sprechblase bearbeiten (customCharakter)
 var chat_window_edit_mode: bool = false
 var chat_window_dragging: bool = false
+var chat_window_drag_offset: Vector2i = Vector2i.ZERO #Abstand zwischen Maus und Sprechblase beim Anklicken
+var chat_window_position_offset: Vector2 = Vector2(100, -200) #Abstand zwischen Buddy und Sprechblase
 
 #Dateinamen der Zustandsbilder festlegen (customCharakter)
 const character_texture_names: Dictionary = {
@@ -122,7 +124,6 @@ func change_character(selected_index: int) -> void:
 	load_character_textures()
 	update_activity_counter_style()
 	save_settings()
-	print("Sprechblase bearbeiten: ", chat_window_edit_mode)
 
 #Dateiauswahl für ein Zustandsbild öffnen(customCharakter)
 func select_character_texture(texture_state: String) -> void:
@@ -300,12 +301,28 @@ func change_activity_counter_font_color(selected_color: Color) -> void:
 	$ActivityLabel.add_theme_color_override("font_color", selected_color)
 	save_custom_character_settings()
 
-#Bearbeitungsmodus Sprechblase ändern (customCharakter)
+#Bearbeitungsmodus der Sprechblase ändern (customCharakter)
 func change_chat_window_edit_mode(is_enabled: bool) -> void:
 	chat_window_edit_mode = is_enabled
-	
+
 	if not is_enabled:
 		chat_window_dragging = false
+
+#Sprechblase verschieben (customCharakter)
+func handle_chat_window_input(input_event: InputEvent) -> void:
+	if not chat_window_edit_mode:
+		return
+
+	if input_event is InputEventMouseButton:
+		if input_event.button_index == MOUSE_BUTTON_LEFT:
+			if input_event.pressed:
+				chat_window_dragging = true
+				chat_window_drag_offset = DisplayServer.mouse_get_position() - $"../ChatWindow".position
+			else:
+				chat_window_dragging = false
+
+	if input_event is InputEventMouseMotion and chat_window_dragging:
+		$"../ChatWindow".position = DisplayServer.mouse_get_position() - chat_window_drag_offset
 
 #Einstellungen des eigenen Charakters speichern (customCharakter)
 func save_custom_character_settings() -> void:
@@ -537,6 +554,10 @@ func _input(input_event: InputEvent) -> void:			#-> was die funktion zurück gib
 
 #Position der Sprechblase aktualisieren
 func update_chat_position() -> void:
+	#Automatische Positionierung im Bearbeitungsmodus verhindern (customCharakter)
+	if chat_window_edit_mode:
+		return
+
 	var chat_offset: Vector2i = Vector2i(100, -200) #Standardabstand der Sprechblase zum Buddy-Fenster
 
 	match selected_character:
@@ -1029,7 +1050,8 @@ func _ready() -> void:
 	#Schriftfarbe des Aktivitätszählers (customCharakter)
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer/ActivityCounterFontColorPickerButton.color_changed.connect(change_activity_counter_font_color)
 	#sprechblase bearbeiten (customCharakter)
-	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer.toggled.connect(change_chat_window_edit_mode)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer/CustomizeChatWindowCheckButton.toggled.connect(change_chat_window_edit_mode)
+	$"../ChatWindow".window_input.connect(handle_chat_window_input)
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)
