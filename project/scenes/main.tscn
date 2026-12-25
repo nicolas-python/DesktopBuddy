@@ -250,6 +250,18 @@ custom_minimum_size = Vector2(30, 25)
 layout_mode = 2
 size_flags_horizontal = 8
 
+[node name="CustomizeChatWindowContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=744387041]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer" unique_id=788744468]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sprechblase anpassen"
+
+[node name="CustomizeChatWindowCheckButton" type="CheckButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer" unique_id=1609595581]
+layout_mode = 2
+disabled = true
+
 [node name="CustomCharacterWindow" type="Window" parent="Sprite2D" unique_id=774100628]
 oversampling_override = 1.0
 title = "Eigenen Charakter erstellen"
