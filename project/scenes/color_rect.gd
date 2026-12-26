@@ -319,8 +319,12 @@ func handle_chat_window_input(input_event: InputEvent) -> void:
 				chat_window_dragging = true
 				chat_window_drag_offset = DisplayServer.mouse_get_position() - $"../ChatWindow".position
 			else:
-				chat_window_dragging = false
-
+				if chat_window_dragging:
+					chat_window_dragging = false
+					var size_multiplier: float = get_window().size.x / 256.0
+					chat_window_position_offset = Vector2($"../ChatWindow".position - get_window().position) / size_multiplier
+					save_custom_character_settings()
+		
 	if input_event is InputEventMouseMotion and chat_window_dragging:
 		$"../ChatWindow".position = DisplayServer.mouse_get_position() - chat_window_drag_offset
 
@@ -340,7 +344,8 @@ func save_custom_character_settings() -> void:
 	#Schriftfarbe des Aktivitätszählers speichern
 	character_settings.set_value("activity_counter", "font_color", $ActivityLabel.get_theme_color("font_color"))
 
-	#Sprechblase 
+	#Position der Sprechblase speichern (customCharakter)
+	character_settings.set_value("chat_window", "position_offset", chat_window_position_offset)
 	character_settings.save(character_settings_path)
 
 #Einstellungen des eigenen Charakters laden (customCharakter)
@@ -356,6 +361,9 @@ func load_custom_character_settings() -> void:
 	#Schriftfarbe des Aktivitätszählers laden
 	var saved_font_color: Color = character_settings.get_value("activity_counter", "font_color", Color("#000000"))
 	$ActivityLabel.add_theme_color_override("font_color", saved_font_color)
+
+	#Position der Sprechblase laden (customCharakter)
+	chat_window_position_offset = character_settings.get_value("chat_window", "position_offset", Vector2(100, -200))
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
@@ -569,6 +577,9 @@ func update_chat_position() -> void:
 			chat_offset = Vector2i(130, -200)
 		"scrat":
 			chat_offset = Vector2i(140, -190)
+		_:
+			if selected_character in custom_character_names:
+				chat_offset = chat_window_position_offset
 			
 	var size_multiplier: float = get_window().size.x / 256.0 #Berechnet den aktuellen Größenfaktor von Buddy
 	var chat_position: Vector2i = get_window().position + Vector2i(Vector2(chat_offset) * size_multiplier) #Passt den Abstand proportional an die Größe von Buddy an
