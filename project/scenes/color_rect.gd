@@ -103,12 +103,14 @@ func change_character(selected_index: int) -> void:
 			selected_character = "merlin"
 		3:
 			selected_character = "scrat"
-		4:
-			print("Eigenen Charakter erstellen ausgewählt")
-			$CustomCharacterWindow.popup_centered()		#popup_centered() = Öffnet das Fenster und zentriert es automatisch
-			return #Beendet die Funktion, ohne den aktuellen Charakter zu verändern
 		_:
-			selected_character = custom_character_names[selected_index - 5] #Wählt den eigenen Charakter aus
+			#Menüeintrag zum Erstellen eines Charakters erkennen (customCharakter)
+			if selected_index == custom_character_names.size() + 4:
+				print("Eigenen Charakter erstellen ausgewählt")
+				$CustomCharacterWindow.popup_centered()
+				return
+
+			selected_character = custom_character_names[selected_index - 4]
 	
 	#Bearbeitungsmodus beim Charakterwechsel deaktivieren (customCharakter)
 	change_activity_counter_edit_mode(false)
@@ -283,8 +285,15 @@ func find_custom_characters() -> void:
 		if all_textures_exist:
 			custom_character_names.append(character_name) #Fügt den Charakternamen zur Liste hinzu
 
+	#Menüeintrag zum Erstellen eines Charakters entfernen (customCharakter)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.remove_item(4)
+
+	#Eigene Charaktere zum Auswahlmenü hinzufügen (customCharakter)
 	for character_name in custom_character_names:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.add_item(character_name)	#add_item() = Fügt den jeweiligen wert als neuen Eintrag zum Auswahlmenü hinzu
+
+	#Menüeintrag zum Erstellen eines Charakters zuletzt hinzufügen (customCharakter)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.add_item("Eigenen Charakter erstellen")
 
 #Bearbeitungsmodus des Aktivitätszählers ändern (customCharakter)
 func change_activity_counter_edit_mode(is_enabled: bool) -> void:
@@ -984,7 +993,7 @@ func load_settings() -> void:
 			_:		##Standardfall innerhalb von match; wird ausgeführt, wenn kein vorheriger Fall zutrifft(wie else if abfragen)
 				#Gespeicherten eigenen Charakter wiederherstellen (customCharakter)
 				if saved_character in custom_character_names:
-					var character_index: int = custom_character_names.find(saved_character) + 5	#find() = Sucht einen Wert innerhalb einer Liste und gibt dessen Index zurück
+					var character_index: int = custom_character_names.find(saved_character) + 4	#find() = Sucht einen Wert innerhalb einer Liste und gibt dessen Index zurück
 					$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterSelectionContainer/CharacterOptionButton.select(character_index)
 					change_character(character_index)
 				else:
