@@ -75,6 +75,7 @@ var custom_character_names: Array[String] = []  #Speichert die Namen eigener Cha
 var activity_counter_edit_mode: bool = false	#Aktivitätszähler bearbeiten (customCharakter)
 var activity_counter_dragging: bool = false #Speichert, ob der Aktivitätszähler gerade verschoben wird
 var activity_counter_drag_offset: Vector2 = Vector2.ZERO #Speichert den Abstand zwischen Maus und Aktivitätszähler beim Anklicken
+var activity_counter_background_color: Color = Color(0, 0, 0, 0)
 #Sprechblase bearbeiten (customCharakter)
 var chat_window_edit_mode: bool = false
 var chat_window_dragging: bool = false
@@ -320,6 +321,9 @@ func change_activity_counter_background_color(selected_color: Color) -> void:
 	background_style.bg_color = selected_color
 	background_style.set_corner_radius_all(40)
 	$ActivityLabel.add_theme_stylebox_override("normal", background_style)
+	
+	activity_counter_background_color = selected_color
+	save_custom_character_settings()
 
 
 #Bearbeitungsmodus der Sprechblase ändern (customCharakter)
@@ -361,9 +365,10 @@ func save_custom_character_settings() -> void:
 
 	#Position des Aktivitätszählers speichern
 	character_settings.set_value("activity_counter", "position", $ActivityLabel.position)
-
 	#Schriftfarbe des Aktivitätszählers speichern
 	character_settings.set_value("activity_counter", "font_color", $ActivityLabel.get_theme_color("font_color"))
+	#Hintergrund Aktuvutätszahler
+	character_settings.set_value("activity_counter", "background_color", activity_counter_background_color)
 	
 	#Position der Sprechblase speichern (customCharakter)
 	character_settings.set_value("chat_window", "position_offset", chat_window_position_offset)
@@ -378,11 +383,16 @@ func load_custom_character_settings() -> void:
 
 	#Position des Aktivitätszählers laden
 	$ActivityLabel.position = character_settings.get_value("activity_counter", "position", Vector2(0, 0))
-
 	#Schriftfarbe des Aktivitätszählers laden
 	var saved_font_color: Color = character_settings.get_value("activity_counter", "font_color", Color("#000000"))
 	$ActivityLabel.add_theme_color_override("font_color", saved_font_color)
-
+	#Hintergrundfarbe Aktivitätszahler laden (customCharakter)
+	activity_counter_background_color = character_settings.get_value("activity_counter", "background_color", Color(0, 0, 0, 0))
+	var background_style: StyleBoxFlat = StyleBoxFlat.new()
+	background_style.bg_color = activity_counter_background_color
+	background_style.set_corner_radius_all(40)
+	$ActivityLabel.add_theme_stylebox_override("normal", background_style)
+	
 	#Position der Sprechblase laden (customCharakter)
 	chat_window_position_offset = character_settings.get_value("chat_window", "position_offset", Vector2(100, -200))
 
