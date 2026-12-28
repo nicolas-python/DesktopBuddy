@@ -106,7 +106,6 @@ func change_character(selected_index: int) -> void:
 		_:
 			#Menüeintrag zum Erstellen eines Charakters erkennen (customCharakter)
 			if selected_index == custom_character_names.size() + 4:
-				print("Eigenen Charakter erstellen ausgewählt")
 				$CustomCharacterWindow.popup_centered()
 				return
 
@@ -310,6 +309,19 @@ func change_activity_counter_font_color(selected_color: Color) -> void:
 	$ActivityLabel.add_theme_color_override("font_color", selected_color)
 	save_custom_character_settings()
 
+#Hintergrundfarbe des Aktivitätszählers ändern (customCharakter)
+func change_activity_counter_background_color(selected_color: Color) -> void:
+	
+	if selected_character not in custom_character_names:
+		return
+	
+	var background_style: StyleBoxFlat = StyleBoxFlat.new()
+		
+	background_style.bg_color = selected_color
+	background_style.set_corner_radius_all(40)
+	$ActivityLabel.add_theme_stylebox_override("normal", background_style)
+
+
 #Bearbeitungsmodus der Sprechblase ändern (customCharakter)
 func change_chat_window_edit_mode(is_enabled: bool) -> void:
 	chat_window_edit_mode = is_enabled
@@ -352,7 +364,7 @@ func save_custom_character_settings() -> void:
 
 	#Schriftfarbe des Aktivitätszählers speichern
 	character_settings.set_value("activity_counter", "font_color", $ActivityLabel.get_theme_color("font_color"))
-
+	
 	#Position der Sprechblase speichern (customCharakter)
 	character_settings.set_value("chat_window", "position_offset", chat_window_position_offset)
 	character_settings.save(character_settings_path)
@@ -1072,6 +1084,8 @@ func _ready() -> void:
 	#sprechblase bearbeiten (customCharakter)
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer/CustomizeChatWindowCheckButton.toggled.connect(change_chat_window_edit_mode)
 	$"../ChatWindow".window_input.connect(handle_chat_window_input)
+	#Hintergrundfarbe des Aktivitätszählers (customCharakter)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer/ActivityCounterBackgroundColorPickerButton.color_changed.connect(change_activity_counter_background_color)
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)

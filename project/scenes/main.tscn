@@ -250,6 +250,20 @@ custom_minimum_size = Vector2(30, 25)
 layout_mode = 2
 size_flags_horizontal = 8
 
+[node name="ActivityCounterBackgroundColorContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1467623208]
+custom_minimum_size = Vector2(40, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer" unique_id=1841759080]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hintergrundfarbe des Aktivitätszählers"
+
+[node name="ActivityCounterBackgroundColorPickerButton" type="ColorPickerButton" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer" unique_id=776428869]
+custom_minimum_size = Vector2(30, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+
 [node name="CustomizeChatWindowContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=744387041]
 layout_mode = 2
 
