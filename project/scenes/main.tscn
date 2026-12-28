@@ -237,6 +237,7 @@ disabled = true
 text = "Aktivitätszähler anpassen (CustomCharakter)"
 
 [node name="ActivityCounterFontColorContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=815116522]
+modulate = Color(1, 1, 1, 0.4)
 custom_minimum_size = Vector2(40, 25)
 layout_mode = 2
 
@@ -249,8 +250,10 @@ text = "Schriftfarbe des Aktivitätszählers"
 custom_minimum_size = Vector2(30, 25)
 layout_mode = 2
 size_flags_horizontal = 8
+disabled = true
 
 [node name="ActivityCounterBackgroundColorContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1467623208]
+modulate = Color(1, 1, 1, 0.4)
 custom_minimum_size = Vector2(40, 25)
 layout_mode = 2
 
@@ -263,6 +266,7 @@ text = "Hintergrundfarbe des Aktivitätszählers"
 custom_minimum_size = Vector2(30, 25)
 layout_mode = 2
 size_flags_horizontal = 8
+disabled = true
 
 [node name="CustomizeChatWindowContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=744387041]
 layout_mode = 2
