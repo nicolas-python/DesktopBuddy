@@ -269,6 +269,7 @@ size_flags_horizontal = 8
 disabled = true
 
 [node name="CustomizeChatWindowContainer" type="HBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=744387041]
+modulate = Color(1, 1, 1, 0.4)
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer" unique_id=788744468]

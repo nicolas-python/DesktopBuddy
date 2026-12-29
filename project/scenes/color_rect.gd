@@ -128,13 +128,15 @@ func change_character(selected_index: int) -> void:
 	
 	#Schriftfarbauswahl nur bei eigenen Charakteren erlauben (customCharakter)
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer/ActivityCounterFontColorPickerButton.disabled = not (selected_character in custom_character_names)
-	#Farbauswahl optisch deaktivieren (customCharakter)
+	#Bearbeitungseinstellungen optisch anpassen (customCharakter)
 	if selected_character in custom_character_names:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer.modulate = Color(1, 1, 1, 1)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer.modulate = Color(1, 1, 1, 1)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer.modulate = Color(1, 1, 1, 1)
 	else:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer.modulate = Color(1, 1, 1, 0.4)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer.modulate = Color(1, 1, 1, 0.4)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer.modulate = Color(1, 1, 1, 0.4)
 	load_character_textures()
 	update_activity_counter_style()
 	save_settings()
