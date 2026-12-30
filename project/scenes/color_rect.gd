@@ -353,7 +353,12 @@ func update_activity_counter_border() -> void:
 	background_style.bg_color = activity_counter_background_color
 	background_style.set_corner_radius_all(40)
 	background_style.border_color = activity_counter_border_color
-	background_style.set_border_width_all(5)
+	
+	if activity_counter_edit_mode:
+		background_style.set_border_width_all(5)
+	else:
+		background_style.set_border_width_all(0)
+		
 	$ActivityLabel.add_theme_stylebox_override("normal", background_style)
 
 
