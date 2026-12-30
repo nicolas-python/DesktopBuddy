@@ -315,6 +315,8 @@ func change_activity_counter_edit_mode(is_enabled: bool) -> void:
 	
 	if not is_enabled:
 		activity_counter_dragging = false
+	
+	update_activity_counter_border()
 
 #Schriftfarbe des Aktivitätszählers ändern (customCharakter)
 func change_activity_counter_font_color(selected_color: Color) -> void:
@@ -338,6 +340,21 @@ func change_activity_counter_background_color(selected_color: Color) -> void:
 	
 	activity_counter_background_color = selected_color
 	save_custom_character_settings()
+
+#Umrandung des Aktivitätszählers im Bearbeitungsmodus (customCharakter)
+func update_activity_counter_border() -> void:
+	if selected_character not in custom_character_names:
+		$ActivityLabel.remove_theme_stylebox_override("normal")
+		return
+
+	var background_style: StyleBoxFlat = StyleBoxFlat.new()
+	var activity_counter_border_color: Color = Color("#ffffff")
+	
+	background_style.bg_color = activity_counter_background_color
+	background_style.set_corner_radius_all(40)
+	background_style.border_color = activity_counter_border_color
+	background_style.set_border_width_all(5)
+	$ActivityLabel.add_theme_stylebox_override("normal", background_style)
 
 
 #Bearbeitungsmodus der Sprechblase ändern (customCharakter)
