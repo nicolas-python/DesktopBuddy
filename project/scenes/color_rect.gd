@@ -368,7 +368,7 @@ func change_chat_window_edit_mode(is_enabled: bool) -> void:
 
 	if not is_enabled:
 		chat_window_dragging = false
-
+		
 #Sprechblase verschieben (customCharakter)
 func handle_chat_window_input(input_event: InputEvent) -> void:
 	if not chat_window_edit_mode:
