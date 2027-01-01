@@ -368,7 +368,18 @@ func change_chat_window_edit_mode(is_enabled: bool) -> void:
 
 	if not is_enabled:
 		chat_window_dragging = false
-		
+
+	update_chat_window_border()
+
+#Umrandung der Sprechblase im Bearbeitungsmodus aktualisieren
+func update_chat_window_border() -> void:
+	var border_enabled: bool = false
+
+	if selected_character in custom_character_names:
+		border_enabled = chat_window_edit_mode
+
+	$"../ChatWindow/Sprechblase".material.set_shader_parameter("border_enabled", border_enabled)
+
 #Sprechblase verschieben (customCharakter)
 func handle_chat_window_input(input_event: InputEvent) -> void:
 	if not chat_window_edit_mode:

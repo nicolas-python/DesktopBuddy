@@ -2,7 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dide5gspfdqcc" path="res://scenes/color_rect.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://bhqc0t8mkj284" path="res://assets/textures/clippy/buddy_norm.png" id="1_sugp2"]
+[ext_resource type="Shader" uid="uid://rbld6nar74xd" path="res://chat_window_border.gdshader" id="3_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://hwk8n180ew4x" path="res://assets/textures/Sprechblase.png" id="3_sugp2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1oa1p"]
+shader = ExtResource("3_jyhfs")
+shader_parameter/border_enabled = false
+shader_parameter/border_color = Color(1, 1, 1, 1)
+shader_parameter/border_width = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
 bg_color = Color(0.8352941, 0.8352941, 0.8352941, 1)
@@ -483,6 +490,7 @@ max_size = Vector2i(0, 0)
 
 [node name="Sprechblase" type="NinePatchRect" parent="ChatWindow" unique_id=1908403034]
 modulate = Color(0.8352941, 0.8352941, 0.8352941, 1)
+material = SubResource("ShaderMaterial_1oa1p")
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
