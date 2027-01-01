@@ -466,6 +466,19 @@ clip_text = true
 layout_mode = 2
 text = "❌"
 
+[node name="PersonalityContainer" type="VBoxContainer" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1226175404]
+layout_mode = 2
+
+[node name="PersonalityLabel" type="Label" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer" unique_id=535846673]
+layout_mode = 2
+text = "Persönlichkeit"
+
+[node name="PersonalityTextEdit" type="TextEdit" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer" unique_id=1781231405]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+placeholder_text = "Freundlich, humorvoll, sarkastisch ..."
+wrap_mode = 1
+
 [node name="CreateCharacterButton" type="Button" parent="Sprite2D/CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=528809288]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
@@ -473,6 +486,7 @@ disabled = true
 text = "Charakter erstellen"
 
 [node name="CharacterTextureFileDialog" type="FileDialog" parent="Sprite2D/CustomCharacterWindow" unique_id=2018123883]
+oversampling_override = 1.0
 title = "Open a File"
 file_mode = 0
 access = 2

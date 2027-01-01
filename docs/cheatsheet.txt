@@ -42,6 +42,39 @@ GDScript:
     - Steuert Bewegungen, Funktionen und Reaktionen
 
 
+## Shader & ShaderMaterial
+Ein Shader ist ein Programm, das auf der Grafikkarte ausgeführt wird und die Darstellung eines Objekts verändert, ohne die ursprüngliche Grafik zu bearbeiten.
+
+Shader erstellen
+
+1 - Gewünschten Node im Szenenbaum auswählen
+2 - Inspector → CanvasItem → Material → New ShaderMaterial
+3 - ShaderMaterial öffnen → Shader → New Shader
+4 - Shader als .gdshader-Datei speichern
+5 - Shader-Code im Shader-Editor bearbeiten
+
+shader_type canvas_item; = Shader für 2D-Objekte und UI-Elemente
+uniform = Von außen veränderbare Variable
+void vertex() = Verarbeitung der Eckpunkte
+void fragment() = Verarbeitung der dargestellten Fragmente (Pixel)
+COLOR = Aktuelle Farbe
+UV = das Position innerhalb der Textur
+TEXTURE = Verwendete Grafik
+TEXTURE_PIXEL_SIZE = Größe eines Texturpixels in UV-Koordinaten
+.a = Alpha-Wert (Transparenz)
+
+### Shader-Parameter definieren
+
+uniform bool border_enabled = false;
+uniform vec4 border_color : source_color = vec4(1.0);
+uniform float border_width = 5.0;
+bool = Wahrheitswert (true oder false)
+vec4 = Vier Werte (Rot, Grün, Blau, Alpha)
+source_color = Kennzeichnet den Parameter als Farbe
+float = Gleitkommazahl
+
+set_shader_parameter("parameter_name", value) = Verändert einen Shader-Parameter über GDScript
+
 ## TCP-Kommunikation zwischen Godot und Python
 Unterschied zwischen UDP und TCP
 UDP (User Datagram Protocol)(activity.py)
@@ -63,8 +96,6 @@ accept() = Wartet auf eine eingehende Verbindung und nimmt diese an
 recv(4096) = Empfängt bis zu 4096 Bytes über die bestehende Verbindung
 decode("utf-8") = Wandelt empfangene Bytes in Text um
 strip() = Entfernt Leerzeichen und Zeilenumbrüche am Anfang und Ende eines Textes
-
-
 
 
 KI Anbindung
