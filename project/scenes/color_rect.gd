@@ -225,7 +225,8 @@ func update_create_character_button() -> void:
 #Eigenen Charakter erstellen und speichern (customCharakter)
 func create_custom_character() -> void:
 	var character_name: String = $CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CharacterNameContainer/CharacterNameLineEdit.text.strip_edges()
-
+	var character_personality: String = $CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityTextEdit.text
+	
 	#Eingaben erneut überprüfen
 	check_character_name(character_name)
 	if $CustomCharacterWindow/MarginContainer/ScrollContainer/VBoxContainer/CreateCharacterButton.disabled:
@@ -262,6 +263,11 @@ func create_custom_character() -> void:
 
 		print("Bild erfolgreich gespeichert: ", target_path)
 
+	#Konfigurationsdatei für die Charakterpersönlichkeit erstellen
+	var character_settings: ConfigFile = ConfigFile.new()
+	character_settings.set_value("character", "personality", character_personality)
+	character_settings.save(character_folder + "settings.cfg")
+	
 	print("Charakter erfolgreich erstellt: ", ProjectSettings.globalize_path(character_folder))
 	check_character_name(character_name)
 	$CustomCharacterWindow.hide()
@@ -399,6 +405,26 @@ func handle_chat_window_input(input_event: InputEvent) -> void:
 		
 	if input_event is InputEventMouseMotion and chat_window_dragging:
 		$"../ChatWindow".position = DisplayServer.mouse_get_position() - chat_window_drag_offset
+
+#Persönlichkeit speichern (customCharakter)
+func save_character_personality() -> void:
+	if selected_character not in custom_character_names:
+		return
+
+	var character_settings_path: String = custom_characters_path + selected_character + "/settings.cfg"
+	var character_settings: ConfigFile =  ConfigFile.new()
+
+	#Bestehende Konfigurationsdatei laden
+	character_settings.load(character_settings_path)
+
+	#Eingegebene Persönlichkeit auslesen
+	var character_personality: String = $SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityTextEdit.text
+
+	#Persönlichkeit in der Konfiguration hinterlegen
+	character_settings.set_value("character", "personality", character_personality)
+
+	#Konfigurationsdatei speichern
+	character_settings.save(character_settings_path)
 
 #Einstellungen des eigenen Charakters speichern (customCharakter)
 func save_custom_character_settings() -> void:
@@ -1143,6 +1169,8 @@ func _ready() -> void:
 	$"../ChatWindow".window_input.connect(handle_chat_window_input)
 	#Hintergrundfarbe des Aktivitätszählers (customCharakter)
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer/ActivityCounterBackgroundColorPickerButton.color_changed.connect(change_activity_counter_background_color)
+	#Persönlichkeit (customCharakter)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/SavePersonalityButton.pressed.connect(save_character_personality)
 	
 	#Größeneinstellung
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/SizeSpinBox.value_changed.connect(change_buddy_size)

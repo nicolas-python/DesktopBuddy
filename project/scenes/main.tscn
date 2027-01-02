@@ -288,6 +288,23 @@ text = "Sprechblase anpassen"
 layout_mode = 2
 disabled = true
 
+[node name="PersonalityContainer" type="VBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=444917304]
+layout_mode = 2
+
+[node name="PersonalityLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer" unique_id=560253134]
+layout_mode = 2
+text = "Persönlichkeit"
+
+[node name="PersonalityTextEdit" type="TextEdit" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer" unique_id=1000778011]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+placeholder_text = "Du bist ein Freundlich, humorvoll, sarkastisch ..."
+wrap_mode = 1
+
+[node name="SavePersonalityButton" type="Button" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer" unique_id=1573003363]
+layout_mode = 2
+text = "Persönlichkeit speichern"
+
 [node name="CustomCharacterWindow" type="Window" parent="Sprite2D" unique_id=774100628]
 oversampling_override = 1.0
 title = "Eigenen Charakter erstellen"
