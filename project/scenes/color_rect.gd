@@ -137,6 +137,8 @@ func change_character(selected_index: int) -> void:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer.modulate = Color(1, 1, 1, 0.4)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer.modulate = Color(1, 1, 1, 0.4)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer.modulate = Color(1, 1, 1, 0.4)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityTextEdit.text = ""		#Persönlichkeitsfeld bei Standardcharakteren leeren
+	
 	load_character_textures()
 	update_activity_counter_style()
 	save_settings()
@@ -471,6 +473,11 @@ func load_custom_character_settings() -> void:
 	
 	#Position der Sprechblase laden (customCharakter)
 	chat_window_position_offset = character_settings.get_value("chat_window", "position_offset", Vector2(100, -200))
+
+	#Persönlichkeit laden 
+	var character_personality: String = character_settings.get_value("character", "personality", "")
+	#Geladene Persönlichkeit im Textfeld anzeigen
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityTextEdit.text = character_personality
 
 #Design des Aktivitätszählers anpassen
 func update_activity_counter_style() -> void:
