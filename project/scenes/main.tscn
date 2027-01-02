@@ -289,6 +289,7 @@ layout_mode = 2
 disabled = true
 
 [node name="PersonalityContainer" type="VBoxContainer" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer" unique_id=444917304]
+modulate = Color(1, 1, 1, 0.4)
 layout_mode = 2
 
 [node name="PersonalityLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer" unique_id=560253134]

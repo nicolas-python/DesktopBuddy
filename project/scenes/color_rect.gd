@@ -122,6 +122,8 @@ func change_character(selected_index: int) -> void:
 	#nur bei custom charakteren erlauben
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeActivityCounterCheckButton.disabled = not (selected_character in custom_character_names)
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer/CustomizeChatWindowCheckButton.disabled = not (selected_character in custom_character_names)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityTextEdit.editable = (selected_character in custom_character_names)
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/SavePersonalityButton.disabled = not (selected_character in custom_character_names)
 	character_synchronized = false	#Charakter nach Wiederherstellung der Verbindung erneut senden
 	#Hintergrundfarbauswahl customCharakter
 	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer/ActivityCounterBackgroundColorPickerButton.disabled = not (selected_character in custom_character_names)
@@ -133,12 +135,15 @@ func change_character(selected_index: int) -> void:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer.modulate = Color(1, 1, 1, 1)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer.modulate = Color(1, 1, 1, 1)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer.modulate = Color(1, 1, 1, 1)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer.modulate = Color(1, 1, 1, 1)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer.modulate = Color(1, 1, 1, 1)
 	else:
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterFontColorContainer.modulate = Color(1, 1, 1, 0.4)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/ActivityCounterBackgroundColorContainer.modulate = Color(1, 1, 1, 0.4)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/CustomizeChatWindowContainer.modulate = Color(1, 1, 1, 0.4)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer.modulate = Color(1, 1, 1, 0.4)
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer.modulate = Color(1, 1, 1, 0.4)
 		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityTextEdit.text = ""		#Persönlichkeitsfeld bei Standardcharakteren leeren
-	
 	load_character_textures()
 	update_activity_counter_style()
 	save_settings()
