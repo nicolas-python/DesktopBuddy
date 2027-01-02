@@ -305,6 +305,10 @@ wrap_mode = 1
 layout_mode = 2
 text = "Persönlichkeit speichern"
 
+[node name="PersonalityStatusLabel" type="Label" parent="Sprite2D/SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer" unique_id=638419912]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+
 [node name="CustomCharacterWindow" type="Window" parent="Sprite2D" unique_id=774100628]
 oversampling_override = 1.0
 title = "Eigenen Charakter erstellen"

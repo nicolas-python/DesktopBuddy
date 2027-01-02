@@ -424,7 +424,10 @@ func save_character_personality() -> void:
 	character_settings.set_value("character", "personality", character_personality)
 
 	#Konfigurationsdatei speichern
-	character_settings.save(character_settings_path)
+	var save_result: Error = character_settings.save(character_settings_path)
+	
+	if save_result == OK:		#OK entspricht dem Wert 0 und bedeutet, dass kein Fehler aufgetreten ist
+		$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityStatusLabel.text = "Persönlichkeit erfolgreich gespeichert"
 
 #Einstellungen des eigenen Charakters speichern (customCharakter)
 func save_custom_character_settings() -> void:
@@ -771,6 +774,12 @@ func handle_menu_selection(menu_item_id: int) -> void:
 #Einstellungsfenster schließen
 func close_settings_window() -> void:
 	$SettingsWindow.hide()
+
+	#Bestätigungsmeldung zurücksetzen
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityStatusLabel.text = ""
+	#Persönlichkeitsfeld leeren
+	$SettingsWindow/MarginContainer/ScrollContainer/VBoxContainer/PersonalityContainer/PersonalityTextEdit.text = ""
+
 
 var original_scale: Vector2 #ursprüngliche Skalierung von Buddy
 
